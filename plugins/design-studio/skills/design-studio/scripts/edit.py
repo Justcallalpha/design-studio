@@ -925,7 +925,13 @@ window.__timelines=window.__timelines||{{}};window.__timelines.main=tl;</script>
     P.look["plan"] = plan_path; return shots, total, dur, look
 def frames(*a):
     npx = shutil.which("npx") or sys.exit("Node is missing: install it from nodejs.org."); e = {**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1", "DO_NOT_TRACK": "1", "HYPERFRAMES_FFMPEG_PATH": ffmpeg()}
-    p = subprocess.run([npx, "hyperframes", *a], capture_output=True, env=e); 
+    import tempfile; top = os.path.join(tempfile.gettempdir(), "design-studio-frames"); os.makedirs(top, exist_ok=True)   # the renderer unpacks the clip into pictures, several GB for one minute, and never deletes them: they get a place of their own, gone after each run
+    for q in os.scandir(top):
+        if time.time() - q.stat().st_mtime > 86400: shutil.rmtree(q.path, ignore_errors=True)   # left by a run that was stopped
+    if a[0] == "render" and shutil.disk_usage(top).free < 12e9: sys.exit("Less than 12 GB free on the disk: a render needs that for a short time. Tell the user, and ask before deleting anything.")
+    e["HYPERFRAMES_EXTRACT_CACHE_DIR"] = d = tempfile.mkdtemp(dir=top)
+    try: p = subprocess.run([npx, "hyperframes", *a], capture_output=True, env=e)
+    finally: shutil.rmtree(d, ignore_errors=True)
     if p.returncode: sys.exit("HyperFrames stopped:\n" + (p.stdout + p.stderr).decode("utf-8", errors="replace")[-1500:])
 
 still = lambda s: round(min(s["t1"] - (.36 if s["t1"] - s["t0"] > .9 else .17), max(s["t0"] + .3, s["words"][-1]["t"] + s["words"][-1]["d"] + (.45 if s["shot"] in ("ring", "news", "strike", "ask") else .22))), 2)
@@ -1028,16 +1034,16 @@ if __name__ == "__main__":
         if a.clip: print("Main colours of the clip: " + " ".join(colours(a.clip)))
         sys.exit()
     if a.do == "try":
-        import cv2; rows = []; plan = json.load(open(a.plan, encoding="utf-8-sig")); here = os.path.dirname(os.path.abspath(a.plan)); names = a.looks.split(","); cut = a.cutout; done = None
+        import cv2; rows = []; plan = json.load(open(a.plan, encoding="utf-8-sig")); here = os.path.dirname(os.path.abspath(a.plan)); names = a.looks.split(","); cut = a.cutout; done = None; made = []
         for k in names:
-            st, _, n = k.partition(":"); proj = os.path.join(a.proj, st + n); os.makedirs(proj, exist_ok=True); logo = {q: v for q, v in (plan.get("look") or {}).items() if q == "logo"}; pp = os.path.join(here, f".try-{st}{n}.json")
+            st, _, n = k.partition(":"); proj = os.path.join(a.proj, st + n); os.path.exists(proj) or made.append(proj); os.makedirs(proj, exist_ok=True); logo = {q: v for q, v in (plan.get("look") or {}).items() if q == "logo"}; pp = os.path.join(here, f".try-{st}{n}.json")
             json.dump({**plan, "look": {**logo, "style": st, **({"palette": int(n)} if n else {})}}, open(pp, "w", encoding="utf-8"), ensure_ascii=False)
             if done and not cut and os.path.isdir(os.path.join(done, "assets/cut")): shutil.copytree(os.path.join(done, "assets/cut"), os.path.join(proj, "assets/cut"), dirs_exist_ok=True)   # the person is cut out once
             try: shots, total, dur, look = build(a.clip, pp, proj, cut)
             finally: os.remove(pp)
             done = proj; c = [s for s in shots if not s.get("auto")]; pickd = [c[int(q * (len(c) - 1) / (min(5, len(c)) - 1 or 1))] for q in range(min(5, len(c)))]
             ims = shoot(proj, [still(s) for s in pickd] + ([round(total - .6, 2)] if total > dur else [])); tag = np.full((44, 324 * len(ims), 3), 255, np.uint8); cv2.putText(tag, f"{st} {look['palette']}", (12, 31), cv2.FONT_HERSHEY_SIMPLEX, .9, (20, 20, 20), 2, cv2.LINE_AA); rows += [tag, np.hstack(ims)]
-        out = os.path.join(a.proj, "looks.jpg"); keep(out, np.vstack(rows)); print(f"One row for each look: {out}"); sys.exit()
+        out = os.path.join(a.proj, "looks.jpg"); keep(out, np.vstack(rows)); [shutil.rmtree(q, ignore_errors=True) for q in made]; print(f"One row for each look: {out}"); sys.exit()
     shots, total, dur, look = build(a.clip, a.plan, a.proj, a.cutout)
     if a.do == "stills":
         import cv2; ims = shoot(a.proj, [still(s) for s in shots] + ([round(total - .6, 2)] if total > dur else []))

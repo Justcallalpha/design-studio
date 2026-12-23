@@ -76,6 +76,7 @@ If a script really has a mistake: keep a copy, change the smallest thing, then *
 | Typing sounded like heels and ice cubes | small sounds were taken from a mixed list | typing takes keyboard sounds; words get soft, nameless touches, never a thing nobody sees |
 | A render ran to the end and then failed at the sound | the sound list was read last | it is read before the render |
 | Objects looked like pictures | their action came once, in the first second, and was small | every action repeats and is large enough for a phone; the object test measures the movement after the first second |
+| The disk lost 40 GB in a day | the renderer keeps every clip it unpacks (6 GB for a 49 s film), test browsers and look tests stayed behind | `edit.py` deletes the frames after each run and the look projects after the sheet. When you render by hand, set `HYPERFRAMES_EXTRACT_CACHE_DIR` to a folder of your own and delete it afterwards. Close a job by deleting the test files you made yourself; never the user's files, and ask when unsure |
 | New parts worked alone and failed together | each was tested by itself | new parts are tested in every combination |
 
 When the user points out a mistake: repair it, find **why** it was possible, and save one general rule for it in your memory, not a note about that one film.
