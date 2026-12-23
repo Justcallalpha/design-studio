@@ -1,0 +1,8 @@
+dev/
+__pycache__/
+*.pyc
+*.words.json
+*_clips/
+*.cut.webm
+.env
+*.env

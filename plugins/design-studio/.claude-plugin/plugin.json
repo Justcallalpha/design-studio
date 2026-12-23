@@ -1,0 +1,20 @@
+{
+  "name": "design-studio",
+  "displayName": "Design Studio",
+  "description": "Design partner for websites, apps, posters, logos, slides, video editing and animation.",
+  "author": { "name": "Justcallalpha" },
+  "keywords": ["design", "animation", "video", "poster", "ui"],
+  "dependencies": [
+    "frontend-design",
+    "emil",
+    "impeccable",
+    "gsap-skills",
+    "unslop",
+    "hyperframes",
+    "hallmark",
+    "web-perf",
+    "cinetic",
+    "reanimate",
+    "video-agent-skills"
+  ]
+}

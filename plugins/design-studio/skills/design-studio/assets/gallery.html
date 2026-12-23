@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Motion kit gallery</title>
+<link rel="stylesheet" href="motion-kit.css"><style>
+:root{--surface:#fff;--ground:#eef1f0;--ink:#13201d;--soft:#53635e;--line:#d5dcd9;--accent:#0b6b57;--on-accent:#fff;color-scheme:light}
+:root.dark{--surface:#17211f;--ground:#0c1312;--ink:#ecf3f0;--soft:#9db0aa;--line:#2c3a36;--accent:#5fd3b4;--on-accent:#06231c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{padding:72px 24px 40px;max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(38px,7vw,76px);line-height:1;letter-spacing:-.035em;margin:0;max-width:12ch;font-weight:650}
+main{max-width:1180px;margin:auto;padding:0 24px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.d{background:var(--surface);border-radius:26px;padding:20px;display:flex;flex-direction:column;min-width:0}.d.wide{grid-column:1/-1}
+.d h2{font-size:17px;margin:0;font-weight:640}.d p{margin:2px 0 0;color:var(--soft);font-size:14px}.d code{font-size:13px;color:var(--accent)}
+.st{flex:1;min-height:190px;display:grid;place-items:center;position:relative;margin-top:12px;min-width:0}
+.b{position:relative;border:0;border-radius:99px;min-height:50px;padding:0 26px;background:var(--accent);color:var(--on-accent);font-weight:600;cursor:pointer}.b.q{background:var(--line);color:var(--ink)}
+.pic{background:radial-gradient(circle at 30% 25%,#ffd9a8 0 13%,transparent 13.6%),linear-gradient(165deg,transparent 58%,#0b4a3e 58.4%),linear-gradient(200deg,transparent 52%,#2d8d73 52.4%),#f28f6b}
+.pic.two{background:radial-gradient(circle at 72% 28%,#fff3cf 0 10%,transparent 10.6%),linear-gradient(195deg,transparent 60%,#132f4c 60.4%),linear-gradient(160deg,transparent 50%,#3f7ea6 50.4%),#a9d3e2}
+.pic.three{background:radial-gradient(circle at 50% 40%,#e8475b 0 18%,transparent 18.5%),linear-gradient(180deg,transparent 66%,#5a1f2b 66.4%),#f6c9bd}
+.card{width:180px;height:140px;border-radius:22px;position:relative}
+#tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff80,transparent 45%)}
+#spot{width:230px;height:130px;border-radius:22px;padding:2px;background:radial-gradient(160px circle at var(--mx,-200px) var(--my,-200px),var(--accent),transparent),var(--line)}#spot>div{height:100%;border-radius:20px;background:var(--surface);display:grid;place-items:center}
+.k-tabs{background:var(--line)}
+#hold{overflow:hidden;touch-action:none;user-select:none}#hold i{position:absolute;inset:0;background:#c22f3d;transform:scaleX(0);transform-origin:0 50%}#hold b{position:relative;color:var(--ink)}
+.k-menu{width:210px;padding:6px;border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 12px 44px #0003,0 0 0 1px var(--line)}.k-menu button{display:block;width:100%;min-height:44px;border:0;background:none;text-align:left;padding:0 14px;border-radius:14px}.k-menu button:is(:hover,:focus){background:var(--line);outline:0}
+.k-search{width:min(280px,100%);height:52px}.k-field{background:var(--line)}.k-field input{width:100%;height:100%;border:0;background:none;padding:0 60px 0 22px;outline:0}.k-search button{border:0;border-radius:99px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+#skel{width:240px}.ln{height:16px;margin-top:10px}.k-real strong{display:block;margin-top:8px;line-height:20px}
+#sheet,#page{position:fixed;z-index:50;background:var(--surface);color:var(--ink)}#sheet{left:0;right:0;bottom:-60px;margin:auto;width:min(100%,520px);height:380px;border-radius:32px 32px 0 0;padding:14px 26px;box-shadow:0 -10px 60px #0003}#sheet::before{content:"";display:block;width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 20px}
+#bd{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;z-index:49}
+#page{inset:0;margin:auto;width:min(100%,560px);height:min(100%,760px);overflow:hidden;outline:0}#page .pic{height:62%}#page div+div{padding:24px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,52px));gap:8px}.grid i{height:52px;border-radius:16px;font-style:normal;display:grid;place-items:center;background:var(--line);font-weight:650}.grid i:nth-child(3n+1){background:var(--accent);color:var(--on-accent)}
+.k-island{background:#050807;color:#fff;width:min(300px,100%);height:112px}.k-island [data-state]{display:flex;gap:12px;align-items:center;padding:9px 18px}.k-island [data-state=open]{padding:20px 24px;width:100%;height:112px;justify-content:space-between}
+.k-odo{font-size:52px;font-weight:660;letter-spacing:-.03em}
+.k-deck{width:170px;height:150px}.k-deck>*{border-radius:22px;touch-action:pan-y}
+.dock{display:flex;gap:clamp(4px,2vw,10px);padding:10px}.dock button{width:clamp(34px,11vw,46px);aspect-ratio:1;border:0;border-radius:14px;padding:0}
+.rv{display:grid;gap:8px;width:100%}.rv div{background:var(--line);border-radius:14px;padding:11px 16px}
+#split{font-size:34px;line-height:1.05;letter-spacing:-.03em;font-weight:650;margin:0;color:var(--ink)}
+.k-slider{width:100%}.k-row{width:100%;border-radius:18px;background:#c22f3d;color:#fff}.k-row>button{position:absolute;right:0;top:0;bottom:0;width:84px;border:0;background:none}.k-front{background:var(--line);color:var(--ink);padding:18px;border-radius:18px}
+.bag{position:absolute;right:0;top:0;width:52px;height:52px;border-radius:99px;background:var(--line);display:grid;place-items:center;font-weight:700}
+.k-run{gap:44px;padding-right:44px;font-size:clamp(34px,6vw,64px);font-weight:660;letter-spacing:-.03em;white-space:nowrap}
+.ac{width:100%;overflow:hidden}.ac>div{background:var(--surface);border-top:1px solid var(--line)}.ac button{width:100%;min-height:50px;border:0;background:none;text-align:left;font-weight:600;padding:0;cursor:pointer}.ac .k-body{padding:0 0 16px;color:var(--soft)}
+.k-commit{width:min(270px,100%);height:62px;border-radius:99px;background:var(--line);display:grid;place-items:center}.k-commit::before{content:"";position:absolute;inset:0;background:var(--accent);opacity:var(--p,0)}.k-knob{width:52px;height:52px;border:0;border-radius:99px;background:var(--surface);box-shadow:0 2px 10px #0003;font-weight:700;color:var(--ink)}.k-hint{position:relative;padding-left:44px}
+.k-compare{width:100%;height:190px;border-radius:20px}.k-compare .pic{position:absolute;inset:0}
+.gl{width:100%;height:300px;border-radius:22px;overflow:hidden;background-size:auto}.gl span{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(50px,11vw,130px);font-weight:700;color:#fff;letter-spacing:-.05em}.lens{position:absolute;left:calc(50% - 95px);top:110px;width:190px;height:80px;border-radius:99px;background:#ffffff1c;box-shadow:inset 1px 1px 1px #fffc,inset -1px -1px 1px #fff6,0 8px 30px #0003;cursor:grab;touch-action:none}
+.stk{width:100%}.stk section{position:sticky;top:70px;height:320px;margin-bottom:24px}.stk section>div{height:100%;border-radius:30px;transform-origin:50% 0;padding:28px;font-size:34px;font-weight:660;color:#fff;letter-spacing:-.02em}
+</style></head><body>
+<header><h1>Touch everything.</h1><button class="b q" id="theme">Change theme</button></header><main id="m"></main>
+<div id="bd"></div><div id="sheet" role="dialog" aria-label="Sheet demo"><h2>Throw me down</h2><p>Or catch me on the way.</p><button class="b" id="shc">Close</button></div>
+<div id="page" role="dialog" aria-label="Page demo" tabindex="-1"><div class="pic"></div><div><h2>The card became the page</h2><p>Swipe down or press Escape to put it back.</p></div></div>
+<script src="motion-kit.js"></script><script>
+const K=Kit,$=s=>document.querySelector(s),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const add=(t,use,fn,html,wide)=>{m.insertAdjacentHTML('beforeend',`<article class="d${wide?' wide':''}"><h2>${t}</h2><p>${use}</p><p><code>Kit.${fn}</code></p><div class="st">${html}</div></article>`)};
+const m=$('#m');
+add('Liquid glass','Floating controls over a photo. Drag the lens.','glass',`<div class="gl pic"><span>Refract</span></div><div class="lens" id="lens"></div>`,1);
+add('Press squash','Every button','press','<button class="b" id="press">Press me</button>');
+add('Magnetic','One main button, mouse only','magnetic','<button class="b" id="mag">Come closer</button>');
+add('Tilt with glare','Product or ticket card','tilt','<div class="card pic" id="tilt"></div>');
+add('Spotlight border','Pricing or feature card','spotlight','<div id="spot"><div>Follow the light</div></div>');
+add('Tab pill glide','Two to five views','tabs','<div class="k-tabs" id="tabs" role="tablist"><button role="tab" aria-selected="true">Day</button><button role="tab">Week</button><button role="tab">Month</button></div>');
+add('Toggle squash','Settings. Tap or drag','toggle','<button class="k-switch" id="tog" role="switch" aria-checked="false" aria-label="Demo switch"><span class="k-thumb"></span></button>');
+add('Hold to confirm','Delete, pay, send','hold','<button class="b q" id="hold"><i></i><b>Hold to delete</b></button>');
+add('Button to progress','Save, upload, order','progress','<button class="b" id="prog">Save changes</button>');
+add('Slide to commit','One serious action','slideCommit','<div class="k-commit" id="com"><span class="k-hint">Slide to pay</span><button class="k-knob" aria-label="Slide to pay, or press Enter">›</button></div>');
+add('Origin-aware menu','Any dropdown','menu','<button class="b q" id="mb">Options</button><div class="k-menu" id="mp" role="menu"><button role="menuitem">Rename</button><button role="menuitem">Duplicate</button><button role="menuitem">Share</button></div>');
+add('Search expand','Tight headers','search','<div class="k-search" id="se"><div class="k-field"><input aria-label="Search" placeholder="Search"></div><button aria-label="Toggle search" aria-expanded="false">⌕</button></div>');
+add('Skeleton handoff','Loading content','skeleton','<div id="skel" class="k-swap"><div class="k-skel"><div class="k-bone" style="height:90px"></div><div class="k-bone ln" style="width:70%"></div></div><div class="k-real"><div class="pic" style="height:90px;border-radius:8px"></div><strong>Loaded in place</strong></div></div><button class="b q" id="skb">Load again</button>');
+add('Bottom sheet','Details, filters, cart','sheet','<button class="b" id="shb">Open sheet</button>');
+add('Card to page','Product, project, story','morph','<button class="card pic" id="mc" style="border:0;cursor:pointer" aria-label="Open the card"></button>');
+add('Layout glide','Sort, filter, reorder','flip','<div class="grid" id="fl">'+[1,2,3,4,5,6,7,8].map(i=>`<i>${i}</i>`).join('')+'</div><button class="b q" id="flb">Shuffle</button>');
+add('Dynamic island','Cart, player, live status','island','<div class="k-island" id="isl"><div data-state="mini"><b>2 items</b></div><div data-state="added"><b>Added to bag</b><span>Rs 4,490</span></div><div data-state="open"><div><b>Your bag</b><br>2 items, Rs 8,980</div><b>View</b></div></div><button class="b q" id="isb">Next state</button>');
+add('Rolling number','Totals, stats, prices','odometer','<span class="k-odo" id="od"></span><button class="b q" id="odb">Change</button>');
+add('Swipe deck','Looks, reviews, flashcards','deck','<div class="k-deck" id="dk"><div class="pic"></div><div class="pic two"></div><div class="pic three"></div><div class="pic two"></div></div>');
+add('Dock magnify','Desktop-style nav','dock','<div class="dock k-dock" id="dock">'+['','two','three','','two'].map((c,i)=>`<button class="pic ${c}" aria-label="App ${i+1}"></button>`).join('')+'</div>');
+add('Queued reveal','Lists entering the screen','reveal','<div class="rv" id="rv"><div>First</div><div>Second</div><div>Third</div></div>');
+add('Masked headline','One headline per page','split','<h3 id="split">Words rise out of the line</h3>');
+add('Elastic slider','Volume, budget, size','slider','<div class="k-slider" id="sl" aria-label="Demo amount"><div class="k-track"><div class="k-fill"></div></div></div>');
+add('Swipe row','Inbox, cart lines','swipeRow','<div class="k-row" id="row"><button>Delete</button><div class="k-front">Swipe me left</div></div>');
+add('Toast stack','Saved, sent, undone','toast','<button class="b q" id="tb">Show toast</button>');
+add('Fly to bag','Add to cart','fly','<div class="bag" id="bag">0</div><div class="pic" id="fp" style="width:96px;height:96px;border-radius:20px"></div><button class="b" id="fb">Add</button>');
+add('Scramble','Short technical labels','scramble','<button class="b q" id="scr" style="min-width:210px">Download files</button>');
+add('Accordion','Questions, specs','accordion','<div class="ac" id="ac">'+['Is it smooth?','Does it work on phones?','Can I change it?'].map(t=>`<div><button aria-expanded="false">${t}</button><div class="k-body" hidden>Yes. Neighbours glide while this unrolls.</div></div>`).join('')+'</div>');
+add('Before and after','Edits, renders, retouching','compare','<div class="k-compare" id="cmp" aria-label="Before and after"><div class="pic"></div><div class="pic two k-after"></div><div class="k-bar"></div></div>');
+add('Velocity marquee','One line, once per page','marquee','<div class="k-marquee" id="mq" style="width:100%"><div class="k-run"><span>Scroll faster</span><span>and I lean</span><span>into it</span></div></div>',1);
+add('Stacking cards','Case studies, steps','stack','<div class="stk" id="stk"><section><div style="background:#0b6b57">One</div></section><section><div style="background:#b4442f">Two</div></section><section><div style="background:#1d4668">Three</div></section></div>',1);
+document.querySelectorAll('.b').forEach(b=>K.press(b));
+K.glass($('#lens'),{depth:36,blur:1.2,bezel:26});let lx=0,ly=0,ox,oy;const LX=new K.Spring(0,v=>{lx=v;$('#lens').style.translate=`${lx}px ${ly}px`},{damping:.7}),LY=new K.Spring(0,v=>{ly=v;$('#lens').style.translate=`${lx}px ${ly}px`},{damping:.7});K.drag($('#lens'),{start:()=>{ox=lx;oy=ly},move:g=>{LX.set(ox+g.dx);LY.set(oy+g.dy)},end:g=>{const w=$('.gl').offsetWidth/2-100;LX.to(K.clamp(lx+K.project(g.vx)*.3,-w,w),{velocity:g.vx});LY.to(K.clamp(ly+K.project(g.vy)*.3,-105,105),{velocity:g.vy})}});
+K.magnetic($('#mag'));K.tilt($('#tilt'),{max:14});K.spotlight($('#spot'));K.tabs($('#tabs'));K.toggle($('#tog'));
+const H=K.hold($('#hold'),{onProgress:p=>$('#hold i').style.transform=`scaleX(${p})`,onDone:()=>{$('#hold b').textContent='Deleted';setTimeout(()=>{H.reset();$('#hold b').textContent='Hold to delete'},1200)}});
+K.progress($('#prog'),async r=>{for(let i=1;i<5;i++){await wait(220);r(i/4)}});const C=K.slideCommit($('#com'),()=>setTimeout(()=>C.reset(),1300));
+K.menu($('#mb'),$('#mp'));K.search($('#se'));const sk=()=>K.skeleton($('#skel'),wait(1300));sk();$('#skb').onclick=sk;
+const SH=K.sheet($('#sheet'),{backdrop:$('#bd')});$('#shb').onclick=SH.open;$('#shc').onclick=SH.close;K.morph($('#mc'),$('#page'),{radius:32});
+$('#flb').onclick=()=>K.flip($('#fl'),()=>[...$('#fl').children].sort(()=>Math.random()-.5).forEach(c=>$('#fl').append(c)));
+const I=K.island($('#isl'));let is=0;$('#isb').onclick=()=>I.to(['mini','added','open'][++is%3]);const O=K.odometer($('#od'),1290);$('#odb').onclick=()=>O.set(Math.floor(Math.random()*9000)+800);
+K.deck($('#dk'));K.dock($('#dock'));K.reveal($('#rv').children);K.split($('#split'));K.slider($('#sl'),{value:40});K.swipeRow($('#row'),{onCommit:()=>K.toast('Row deleted')});let tn=0;$('#tb').onclick=()=>K.toast('Saved, version '+ ++tn);let n=0;$('#fb').onclick=()=>K.fly($('#fp'),$('#bag'),{onLand:()=>$('#bag').textContent=++n});
+$('#scr').onclick=()=>K.scramble($('#scr'),$('#scr').textContent==='All done'?'Download files':'All done');K.accordion($('#ac'));K.compare($('#cmp'));document.fonts.ready.then(()=>{K.marquee($('#mq'));K.stack($('#stk'))});
+$('#theme').onclick=e=>K.circle(e,()=>document.documentElement.classList.toggle('dark'));
+</script></body></html>

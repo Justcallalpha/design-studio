@@ -1,0 +1,129 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "design-studio",
+  "description": "Design Studio and the design skills it works with, each fetched from its own author's repository.",
+  "owner": { "name": "Justcallalpha" },
+  "plugins": [
+    {
+      "name": "design-studio",
+      "displayName": "Design Studio",
+      "description": "Design partner for websites, apps, posters, logos, slides, video editing and animation.",
+      "source": "./plugins/design-studio",
+      "category": "design"
+    },
+    {
+      "name": "frontend-design",
+      "description": "Distinctive visual direction for new interfaces. By Anthropic.",
+      "author": { "name": "Anthropic" },
+      "homepage": "https://github.com/anthropics/skills",
+      "license": "Apache-2.0",
+      "source": { "source": "git-subdir", "url": "https://github.com/anthropics/skills.git", "path": "skills/frontend-design" },
+      "category": "design"
+    },
+    {
+      "name": "emil",
+      "description": "Animation, motion, gestures and interface polish. By Emil Kowalski.",
+      "author": { "name": "Emil Kowalski" },
+      "homepage": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "source": { "source": "github", "repo": "emilkowalski/skills" },
+      "category": "design"
+    },
+    {
+      "name": "impeccable",
+      "description": "Design critique, audit and polish. By Paul Bakaus.",
+      "author": { "name": "Paul Bakaus" },
+      "homepage": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "source": { "source": "git-subdir", "url": "https://github.com/pbakaus/impeccable.git", "path": "plugin" },
+      "category": "design"
+    },
+    {
+      "name": "gsap-skills",
+      "description": "Official GSAP animation skills. By GreenSock.",
+      "author": { "name": "GreenSock" },
+      "homepage": "https://github.com/greensock/gsap-skills",
+      "license": "MIT",
+      "source": { "source": "github", "repo": "greensock/gsap-skills" },
+      "category": "design"
+    },
+    {
+      "name": "unslop",
+      "description": "Turns AI-looking screens into a design with its own character. By Damir Sokolovsky.",
+      "author": { "name": "Damir Sokolovsky" },
+      "homepage": "https://github.com/heydamir/unslop",
+      "license": "CC-BY-4.0",
+      "source": { "source": "github", "repo": "heydamir/unslop" },
+      "category": "design"
+    },
+    {
+      "name": "hyperframes",
+      "description": "Create and render videos from HTML. By HeyGen.",
+      "author": { "name": "HeyGen" },
+      "homepage": "https://github.com/heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "source": { "source": "git-subdir", "url": "https://github.com/heygen-com/hyperframes.git", "path": "skills" },
+      "skills": [
+        "./hyperframes",
+        "./hyperframes-cli",
+        "./hyperframes-registry",
+        "./media-use",
+        "./reverse-any-video",
+        "./style-sampling",
+        "./figma",
+        "./slideshow",
+        "./remotion-to-hyperframes"
+      ],
+      "category": "design"
+    },
+    {
+      "name": "hallmark",
+      "description": "Design skill for new pages that do not look generated. By Nutlope.",
+      "author": { "name": "Nutlope" },
+      "homepage": "https://github.com/Nutlope/hallmark",
+      "license": "MIT",
+      "source": { "source": "git-subdir", "url": "https://github.com/Nutlope/hallmark.git", "path": "skills" },
+      "skills": ["./hallmark"],
+      "category": "design"
+    },
+    {
+      "name": "web-perf",
+      "description": "Checks how fast a web page loads and responds. By Cloudflare.",
+      "author": { "name": "Cloudflare" },
+      "homepage": "https://github.com/cloudflare/skills",
+      "license": "Apache-2.0",
+      "source": { "source": "git-subdir", "url": "https://github.com/cloudflare/skills.git", "path": "skills/web-perf" },
+      "category": "design"
+    },
+    {
+      "name": "cinetic",
+      "description": "Launch films, motion graphics and kinetic type from a short brief. By Leonxlnx.",
+      "author": { "name": "Leonxlnx" },
+      "homepage": "https://github.com/Leonxlnx/cinetic",
+      "license": "MIT",
+      "source": { "source": "git-subdir", "url": "https://github.com/Leonxlnx/cinetic.git", "path": "skills" },
+      "skills": ["./cinetic-studio"],
+      "category": "design"
+    },
+    {
+      "name": "reanimate",
+      "description": "Rebuilds an animation from a site, video or gif and checks it frame by frame. By Niaz Morshed.",
+      "author": { "name": "Niaz Morshed" },
+      "homepage": "https://github.com/NiazMorshed2007/reanimate",
+      "license": "MIT",
+      "source": { "source": "git-subdir", "url": "https://github.com/NiazMorshed2007/reanimate.git", "path": "skills" },
+      "skills": ["./reanimate"],
+      "category": "design"
+    },
+    {
+      "name": "video-agent-skills",
+      "description": "Paper-style shorts, YouTube edits from screen and camera, scripts, B-roll. By Melvyn Malherbe.",
+      "author": { "name": "Melvyn Malherbe" },
+      "homepage": "https://github.com/Melvynx/video-agent-skills",
+      "license": "MIT",
+      "source": { "source": "git-subdir", "url": "https://github.com/Melvynx/video-agent-skills.git", "path": "skills" },
+      "skills": ["./studio-setup", "./short-editing", "./youtube-editing", "./steal", "./broll", "./studio-script"],
+      "category": "design"
+    }
+  ]
+}
