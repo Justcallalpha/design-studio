@@ -35,7 +35,7 @@ def info(path):
     t = run("-i", path).stderr.decode(errors="replace"); d = re.search(r"Duration: (\d+):(\d+):([\d.]+)", t)
     if not d: sys.exit(f"This is not a video that can be read: {path}")
     v = re.search(r"Stream .*Video: .*", t); v = v[0] if v else ""
-    return dict(dur=int(d[1]) * 3600 + int(d[2]) * 60 + float(d[3]), video=bool(v), audio=" Audio: " in t, hdr=bool(re.search("arib-std-b67|smpte2084", v)), tagged=bool(re.search(r"bt709|bt2020|smpte170m|bt470bg", v)))
+    return dict(dur=int(d[1]) * 3600 + int(d[2]) * 60 + float(d[3]), video=bool(v), audio=" Audio: " in t, hdr="hlg" if "arib-std-b67" in v else "pq" if "smpte2084" in v else "", tagged=bool(re.search(r"bt709|bt2020|smpte170m|bt470bg", v)))
 def secs(x):
     if isinstance(x, (int, float)): return float(x)
     try: return sum(float(p) * 60 ** i for i, p in enumerate(reversed(str(x).strip().split(":"))))
@@ -207,7 +207,8 @@ def export(video, v, parts, out, shape, focus, cuts, net):
     """parts: frame-exact stretches [(first frame, last frame)] counted in 1/30 s of the source"""
     import cv2
     vf = "scale=iw*sar:ih,setsar=1"
-    if v["hdr"]: vf = "zscale=t=linear:npl=203,tonemap=hable:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p," + vf
+    # Phone HDR (HLG) is made so that its curve can be read as a normal one: skin stays bright and natural. Tone mapping it turned skin dark and pink neon. PQ has no such curve and is tone mapped after its colours fit.
+    if v["hdr"]: vf = ("zscale=pin=bt2020:tin=bt2020-10:min=bt2020nc:p=bt709:t=bt709:m=bt709:r=tv" if v["hdr"] == "hlg" else "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=2,zscale=t=bt709:m=bt709:r=tv") + ",format=yuv420p," + vf
     W, H = size(video, vf); tag = "" if v["tagged"] or H < 720 else ":in_color_matrix=bt709"
     if shape == "original": ow, oh = W // 2 * 2, H // 2 * 2
     else: ow, oh = SIZES[shape]

@@ -50,4 +50,4 @@ Design Studio installs these skills from their authors' own repositories. Each b
 | [reanimate](https://github.com/NiazMorshed2007/reanimate) | Niaz Morshed | MIT |
 | [video-agent-skills](https://github.com/Melvynx/video-agent-skills) | Melvyn Malherbe | MIT |
 
-The 100 interface sounds in `assets/sfx` are by [Kenney](https://kenney.nl), public domain (CC0). Film sounds are made by [Earshot](https://github.com/Leonxlnx/earshot) (MIT), which is installed separately.
+The 100 interface sounds in `assets/sfx` are by [Kenney](https://kenney.nl), public domain (CC0). Film sounds are made by [Earshot](https://github.com/Leonxlnx/earshot) (MIT), which is installed separately. The face finder in `assets/face` is [YuNet](https://github.com/opencv/opencv_zoo) by Shiqi Yu (MIT).

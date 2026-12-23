@@ -111,7 +111,7 @@ Run it in a browser and look at screenshots yourself.
 2. Every button, form, empty, loading and error state. Tap, mouse and keyboard. Targets at least 44 px, text contrast at least 4.5:1.
 3. Grab moving things, reverse them, tap twice quickly. No console errors.
 4. Smoothness while the heaviest animation runs, with the processor slowed 4x. Aim for 60 frames a second. If it drops, simplify it.
-5. Compare with section 5 and the chosen option. Fix what a strict reviewer would circle, then look again.
+5. **One harsh review**, on the screenshots you already have: compare with section 5 and the chosen option, and look as a stranger who owes this work nothing. Name the five weakest places (what looks cheap, generic, empty, repeated, hard to read?). "Looks good" is not an answer. Repair the real ones together, look once more, done. Videos: `references/keep-it-right.md`.
 
 Report what was tested and what was not. A browser test is not a real phone test, so say so.
 

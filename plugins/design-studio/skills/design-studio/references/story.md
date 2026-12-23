@@ -58,6 +58,7 @@ No turn in a small ad is fine. An invented one is not.
 - Same line twice: keep the one with life in it, not the one with fewer mistakes.
 - Keep the short breath before something hard to say. Cut all others.
 - A sentence that begins with "he", "that" or "but" after a jump: is it clear who or what? If not, take the line before it too, or leave it.
+- **A wrong or missing line:** look for it in the other files before giving up. The first words of one take and the rest of another make one good sentence, if the join falls in a breath. Tell the user which words of the script were never said.
 - A sentence may run on from the end of one file into the next. Join the two halves in order, and read the text that `join` prints: it is exactly what is heard. A scrap of a word there means the part is one word too long.
 - Cut inside a sentence only at a real pause. Half sentences must sound finished.
 - 30 to 45 seconds for most reels. Longer only while questions keep opening. If the raw material holds 20 good seconds, the film is 20 seconds.

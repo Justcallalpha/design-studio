@@ -93,6 +93,19 @@ def check(home):
     used = {i for p in P for i in p["ids"]}; allw = sum(len(c["lines"]) for c in book["clips"]); print(f"\n{at:.0f} s before pauses are tightened, {len(used)} of {allw} sentences used.")
     if notes: print("\nLook at:"); [print("- " + x) for x in dict.fromkeys(notes)]
 
+def skin(f, n):
+    """The usual colour of the face in one piece, or None. Two clips are compared by the face: whole pictures differ because other things are in them."""
+    import cv2; net = clips.person(); cap = cv2.VideoCapture(f); got = []
+    for k in np.linspace(.06, .94, 7) if net else []:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * k)); ok, im = cap.read()
+        if not ok: continue
+        rgb = im[:, :, ::-1]; x = cv2.resize(rgb, (320, 320), interpolation=cv2.INTER_AREA); q = x.astype("float32"); q = (q / max(q.max(), 1) - [.485, .456, .406]) / [.229, .224, .225]
+        m = net.run(None, {net.get_inputs()[0].name: q.transpose(2, 0, 1)[None].astype("float32")})[0][0, 0] > .5; w = m.sum(1); at = np.flatnonzero(w > 16)
+        if not len(at): continue
+        t = at[0]; b = next((b for b in range(t + 6, 320) if b - t >= 1.3 * np.median(w[t:b]) * im.shape[1] / im.shape[0]), 0)   # the head: from the hair down, 1.3 times as high as wide
+        if not b: continue
+        wide = np.median(w[t:b]); mid = np.median([np.flatnonzero(r).mean() for r in m[t:b] if r.any()]); got.append(np.median(x[int(t + (b - t) * .4):int(t + (b - t) * .8), int(mid - wide * .2):int(mid + wide * .2) + 1].reshape(-1, 3), axis=0))
+    return np.median(got, axis=0) if len(got) >= 2 else None
 def join(a):
     book, st, P = plan(a.story); out = os.path.abspath(a.out)
     if any(os.path.normcase(out) == os.path.normcase(os.path.abspath(c["file"])) for c in book["clips"]) or os.path.isfile(out) and not os.path.isfile(out[:-4] + ".joins.json"): sys.exit(f"{out} exists already. Choose another name; originals are never replaced.")
@@ -108,14 +121,14 @@ def join(a):
         if r["talk"]: clips.cut(opt, [{"name": f"{i:02}", "parts": r["parts"]}], tmp, f"{i:02}"); w = json.load(open(f[:-4] + ".words.json", encoding="utf-8"))
         else: v = info(r["file"]); clips.export(r["file"], v, [(round(r["parts"][0][0] * 30), round(min(r["parts"][0][1], v["dur"]) * 30))], f, a.shape, r["focus"], [], None); w = []
         n = round(info(f)["dur"] * 30); x = np.frombuffer(run("-v", "error", "-i", f, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-").stdout, "<i2"); lv = clips.levels(x, 16000) if len(x) > 400 else np.zeros(1) - 90
-        px = np.frombuffer(run("-v", "error", "-i", f, "-an", "-vf", "fps=2,scale=24:42:flags=area,format=rgb24", "-f", "rawvideo", "-").stdout, np.uint8).reshape(-1, 3).astype(float)
-        segs.append(dict(f=f, n=n, loud=float(np.percentile(lv, 85)), rgb=np.percentile(px, 60, axis=0), talk=r["talk"], clip=r["clip"])); words += [dict(text=q["text"], start=round(q["start"] + at, 3), end=round(q["end"] + at, 3)) for q in w]
+        segs.append(dict(f=f, n=n, loud=float(np.percentile(lv, 85)), rgb=skin(f, n), talk=r["talk"], clip=r["clip"])); words += [dict(text=q["text"], start=round(q["start"] + at, 3), end=round(q["end"] + at, 3)) for q in w]
         if i: joins.append(dict(t=round(at, 3), into=r["beats"][0], clip=r["clip"], same_camera=r["clip"] == runs[i - 1]["clip"]))
         at += n / 30
-    ref = np.median([s["loud"] for s in segs if s["talk"]] or [-20]); most = max({s["clip"] for s in segs}, key=lambda c: sum(s["n"] for s in segs if s["clip"] == c)); base = np.mean([s["rgb"] for s in segs if s["clip"] == most], axis=0); g = []; fc = ""
+    ref = np.median([s["loud"] for s in segs if s["talk"]] or [-20]); most = max({s["clip"] for s in segs}, key=lambda c: sum(s["n"] for s in segs if s["clip"] == c)); base = [s["rgb"] for s in segs if s["clip"] == most and s["rgb"] is not None]; base = np.mean(base, axis=0) if base else None; g = []; fc = ""
     for i, s in enumerate(segs):
-        db = float(np.clip(ref - s["loud"], -10, 12)) if s["talk"] else -8.0; k = np.clip(base / np.maximum(s["rgb"], 8), .86, 1.18) if s["clip"] != most and not a.keep_colour else np.ones(3)
+        db = float(np.clip(ref - s["loud"], -10, 12)) if s["talk"] else -8.0; k = np.clip(base / np.maximum(s["rgb"], 8), .9, 1.12) if s["clip"] != most and base is not None and s["rgb"] is not None and not a.keep_colour else np.ones(3)
         fc += f"[{i}:v]fps=30,scale={W}:{H},setsar=1,colorchannelmixer=rr={k[0]:.3f}:gg={k[1]:.3f}:bb={k[2]:.3f},trim=end_frame={s['n']},setpts=PTS-STARTPTS[v{i}];[{i}:a]aresample=48000,volume={db:.1f}dB,apad,atrim=end={s['n'] / 30:.5f},asetpts=PTS-STARTPTS[a{i}];"; g.append(f"[v{i}][a{i}]")
+        if abs(k - 1).max() > .02: print(f"  piece {i + 1} ({s['clip']}): colour matched by the face, red {k[0]:.2f} green {k[1]:.2f} blue {k[2]:.2f}")
         if abs(db) > 3 and s["talk"]: print(f"  piece {i + 1} ({s['clip']}): voice {db:+.0f} dB to match the others")
     fc += "".join(g) + f"concat=n={len(segs)}:v=1:a=1[v][a0];[a0]alimiter=limit=0.9:level=0[a]"; ins = [x for s in segs for x in ("-i", s["f"])]
     q = run("-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "-g", "30", "-threads", "6", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)

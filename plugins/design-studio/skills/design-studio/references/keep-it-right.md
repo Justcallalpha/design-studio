@@ -6,15 +6,35 @@ For every video. The order below is what makes a film quick: mistakes are found 
 |---|---|---|
 | `edit.py check` | about a second | words that match nothing, shots too short, missing facts for a panel |
 | test before the render, done by `edit.py film` itself | a few seconds | a scene that shows too early or comes back, words over each other or outside the picture |
+| **harsh review 1**: `edit.py stills`, one picture of every shot | under a minute | covered words, hidden things, empty or repeated shots, dirty edges |
 | render | the slow part, **once** | |
 | verdict after the render, done by itself | seconds | felt cuts, stillness, sounds nobody hears |
-| your own look at `NAME.check.jpg` | one picture | colour, taste, sense |
+| **harsh review 2**: `NAME.check.jpg`, the film twice a second | one picture | boring stretches, sameness, whatever only movement shows |
 
 - Repair every `LOOK:` line of the first two steps **before** rendering. Never render "to see what it looks like"; `edit.py stills` shows that.
 - Change several things in one go, then render once.
 - Faces, cutouts, letters and sounds are kept after the first time. Do not delete the files beside the clip while the job runs (`.words.json`, `.faces.json`, `.cut.webm`, `.joins.json`).
 - **Speed never comes from quality.** Not allowed: lower resolution or frame rate, no motion blur, skipped checks, fewer sounds, a simpler shot because it is quicker.
 - `NOT READY` is not finished. Repair what it names. The same line twice after a repair: use another shot or another way in, do not try a third time the same way, and tell the user if something stays.
+
+## The harsh review
+
+"Is anything broken?" finds nothing. Look as a stranger with a thumb on the screen who owes this film nothing. Two times only, one picture each, never a third round:
+
+**1. On the stills, before the render. This is the important one.** For every shot:
+- Does each word read at once, on a phone? Does anything cover a word, the face or the hands? Is anything half hidden behind hair?
+- Hands, hair, edges: clean, or cut by a machine?
+- Is there something to look at besides words? Does the first shot stop the thumb?
+- Put next to its neighbours: the same layout again? Three times "one thing left, one thing right" is a template.
+
+**2. On the finished film, once.** Go along the seconds: where would I scroll away? What feels cheap, late, empty, the same as before?
+
+Rules for both:
+- **Write down the five weakest places with their times.** "Looks good" is not an answer. There are always five weakest; then decide which of them are real mistakes.
+- Repair all real ones **together**, in the plan where possible. After review 1 draw the stills once more only if something moved. After review 2 at most one more render. A small thing not worth a render is told to the user honestly.
+- **A fresh reviewer, only when the user asks for one** ("fresh review"). Never start one by yourself; for a paid job you may offer it in one line. It takes the place of your own review 2: one agent, one time, given only the `NAME.check.jpg` and the script, not the plan and not what you meant. Ask it for the five weakest places with their times and why a stranger would leave there. Check each one yourself, then repair the real ones together. It sees pictures, not movement or sound: say so. Without agents, skip it.
+- `PASSED` from the computer is the beginning of the review, not its result.
+- A mistake that a script could have seen becomes a check in the script or a row in the table below.
 
 ## Do not touch the scripts for one film
 
@@ -40,6 +60,22 @@ If a script really has a mistake: keep a copy, change the smallest thing, then *
 | The screen was nearly empty before an object came | the words waiting there were small | words that stand alone fill the screen, in two lines at most |
 | A small panel hung lost, far from its words | everything had the same place | small panels and their words stand together near the middle |
 | A test complained about good scenes | it jumped back and forth in the film | a warning must be true; repair the test as carefully as the film |
+| iPhone clips looked neon and dark | they are HDR and were squeezed like film HDR | `clips.py` converts them by their own curve. Look at skin and flowers in the first picture before planning |
+| Joined clips jumped from warm to cold | colours were matched by the whole picture, and the backgrounds differ | matched by the face; the rooms may differ, the skin may not |
+| A line ran across the forehead | the place of the face was guessed from the outline, and long hair spoils that | a real face finder, asked at five moments of each shot. No word ever crosses a face |
+| A big word lost its middle behind the head | it stood too low | the head covers only the feet of the letters. A long word needs room above the head; without it, take another shot |
+| Words vanished in a busy, bright place | the look left the room as it was | busy ground (flowers, shelves, windows): darken the room behind the person, keep the person bright, light words. Keep the place itself; do not swap it for black when it is pretty |
+| Light words were lost on light clothes | nothing lay between them | a soft shade under the words on the chest, put there by itself |
+| Captions were misspelt | the listener is weak in some languages | with a script: put the script's spelling on the heard times, word by word. Never show a word that was not said |
+| The first fifteen seconds had only words | a rule allowed two to four objects in a film, and only on full screens | no limit; objects also stand round the person (`"with"`). First one within a second, no gap over 3 s |
+| Fingers and half a hand went dark | the photo cutout model saw each picture alone and lost spread fingers | a video model cuts out the person, the photo model only helps with the legs. After a cutout look at the hands at several moments, not only at the face |
+| A reflection in a mirror stood in full light | the model takes it for a second person | a figure without a face of its own is left out |
+| "Passed" was said of a boring film | the test measures movement, not interest | before showing a film, go through it second by second and ask: would I scroll on here? |
+| The strongest effects came after second 14 | they were placed where the story had its turn, not where people leave | the first fifteen seconds are planned first, with a full change of world before second 3 and about every 4-5 seconds |
+| Three things made the same little pop | several objects shared one sound | every object has its own real sound and another one when it comes back; the mixer also compares how sounds are shaped and exchanges two that sound alike |
+| Typing sounded like heels and ice cubes | small sounds were taken from a mixed list | typing takes keyboard sounds; words get soft, nameless touches, never a thing nobody sees |
+| A render ran to the end and then failed at the sound | the sound list was read last | it is read before the render |
+| Objects looked like pictures | their action came once, in the first second, and was small | every action repeats and is large enough for a phone; the object test measures the movement after the first second |
 | New parts worked alone and failed together | each was tested by itself | new parts are tested in every combination |
 
 When the user points out a mistake: repair it, find **why** it was possible, and save one general rule for it in your memory, not a note about that one film.

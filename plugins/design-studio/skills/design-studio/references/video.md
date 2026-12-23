@@ -26,7 +26,7 @@ Remotion, and Video-Shotcraft which runs on it, are free for individuals, non-pr
 3. `npx hyperframes doctor` shows what is missing. If its own browser will not download, set `HYPERFRAMES_BROWSER_PATH` to the installed Chrome or Edge.
 4. Its Whisper `transcribe` needs build tools on Windows and by default turns other languages into English, and its `remove-background` can hang while installing. Use `scripts/words.py` and `scripts/cutout.py` instead.
 
-The first video needs internet: person finder (168 MB), speech model, fonts, and HyperFrames with its browser. Say so once. Later films need none.
+The first video needs internet: person finders (270 MB), speech model, fonts, and HyperFrames with its browser. Say so once. Later films need none.
 
 **Where to work:** `%USERPROFILE%\Videos\Design Studio\JOB\`, not Desktop or Documents when OneDrive copies them. Copy the raw clips there and leave the originals alone; put only the finished film where the user wants it. Put every path in quotes.
 
@@ -44,6 +44,7 @@ When the user gives a talking video and says little more than "edit this", do al
 2. **Read** `references/craft.md` and `references/edit-style.md` once: how word, camera, cut and sound work together, the rhythm, which shot fits which sentence, and the mistakes. Then `python scripts/edit.py words clip.mp4`. Correct wrong names in `clip.words.json`.
 3. **`python scripts/edit.py draft clip.mp4 plan.json`** writes a first plan from the speech and starts cutting the person out in the background. Now improve it by meaning, that is your real work: which word is big, which place fits what is said, which look (`references/video-looks.md`). `edit.py -h` shows the format. If they are there to choose, show three or four looks with `edit.py try`.
 4. **`python scripts/edit.py check clip.mp4 plan.json`** after every change of the plan. It takes a second and repairs what would go wrong: shots too short to read, a big word that comes just before the cut, a missing number or picture, a shot that does not begin where two clips meet. Change what it marks with LOOK. Never render to find such mistakes.
+   - **Plan the first fifteen seconds first**, and find the one line for `eyes`: `references/craft.md`.
 5. **`python scripts/edit.py film clip.mp4 plan.json proj finished.mp4 [--music m.mp3]`** builds, renders, adds the sound and judges its own film: PASSED, or a list with the second and the fix. To change effects, copy `proj/cues.txt` to `proj/cues_mine.txt`, edit it, end every line you chose yourself with `| keep` (without it the sound and any + volume are replaced), and run the same line again.
 6. Look once at `finished.check.jpg` (every shot at its best moment). **Collect everything you want to change, change it in one go, render once more.** Then hand it over with one line on what to listen to.
 
@@ -53,7 +54,7 @@ When the user gives a talking video and says little more than "edit this", do al
 
 **Fast without losing quality, and what went wrong before:** `references/keep-it-right.md`. Read it before the first render.
 
-**Quick by habit.** At most two renders for a normal film. No render to try one detail, no second cutout (it is made once per clip and kept beside it), no `stills` round unless they are choosing. Write the plan while the cutout runs. A film that passes and reads well is finished: do not polish on. If something fails that these tools should have caught, tell the user in one line and work round it.
+**Quick by habit.** At most two renders for a normal film. No render to try one detail, no second cutout (it is made once per clip and kept beside it). Always one round of `stills` with the harsh review before the render, and one harsh review of the finished film (`references/keep-it-right.md`). Write the plan while the cutout runs. A film that has gone through both is finished: do not polish on. If something fails that these tools should have caught, tell the user in one line and work round it.
 
 The render is slow: run it in the background and tell the user it is working. One heavy job at a time.
 
@@ -112,7 +113,7 @@ The tool starts each file early enough, sets each role's level against the voice
 
 **Where sounds come from**, in this order:
 - **Earshot** (free, MIT, runs on this computer): hundreds of sounds, most rebuilt from public domain recordings. If `python -m earshot --help` fails, ask, then install: `python -m pip install https://github.com/Leonxlnx/earshot/archive/refs/tags/v1.0.0.zip` (about 350 MB). Without it the mixer uses the simple built-in kit, which sounds more artificial: say so.
-- **Openverse**, for a thing Earshot lacks: `python scripts/sound.py search "glass shatter" --get 2` finds public domain recordings only and saves them with a `credits.txt`. Then `file:found_sounds/NAME.mp3` in the cue. It allows few searches a day without an account. If it says no, use other words in Earshot.
+- **Openverse**, only when the real thing is missing in Earshot (a shopping cart, a dart board, a paint brush). Not for whooshes, clicks and hits: its recordings are often 5-25 s long, uneven and noisy, so take a short one, and ask before downloading. `python scripts/sound.py search "glass shatter" --get 2` finds public domain recordings only and saves them with a `credits.txt`. Then `file:found_sounds/NAME.mp3` in the cue. It allows few searches a day without an account. If it says no, use other words in Earshot.
 - **Interface sounds in this skill**: `kit:click_002`, `kit:switch_003`, `kit:bell-E5`; `python scripts/sfx.py --list` shows 100 (CC0).
 - The user's own files: `file:PATH`.
 

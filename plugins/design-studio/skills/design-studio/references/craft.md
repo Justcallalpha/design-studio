@@ -23,6 +23,24 @@ A word belongs to the place, not to the screen. Choose by meaning, and change th
 
 The head may cover up to a third of a word behind it. Hair, hands and shoulders in front of letters are what make it look filmed. Curved text is never closer to the face than a hand's width and always reads left to right.
 
+## The first fifteen seconds come first
+
+They decide whether anyone sees the rest, so **the biggest things go there**, not after them. Plan them before everything else:
+
+- The first full change of world (a solid object alone on the screen, a solid word) within the **first 3 seconds**, on the first strong word.
+- Then another about every 4-5 seconds until second 15, always **between** shots of the person. The jump between face and other world is the surprise; objects without the face in between tire just as fast as a face alone.
+- No two of these openings alike: a solid object, eye to eye, a solid word, a panel.
+- `edit.py check` says `LOOK` when the opening is late or goes flat. Repair that first.
+
+## Eye to eye
+
+Shot `eyes`: the room goes dark, everything falls away, the camera jumps to the face and creeps nearer, one short line, a low sound. It feels like being spoken to alone.
+
+- For a sentence said **straight to the viewer**: a question ("do you even know?"), a hard truth, the last line. Not for facts or lists.
+- **Once or twice in a film.** The third time it is only a zoom.
+- The person must look into the camera there. Look at the still: eyes open, not turned away. Otherwise choose another line.
+- Nothing beside the face. A loud, full shot before it makes it stronger.
+
 ## Type
 
 - **Two voices in one phrase**: the hit word heavy and very large, the words around it small and light or in italic or script. Large to small is 4:1 or more. 2:1 looks like a mistake.
@@ -86,4 +104,4 @@ Watch it once without sound: is the story still clear? Listen once without pictu
 
 ## Objects that arrive on their word
 
-Someone says "clock" and a real, lit, solid clock comes through the words before it. In the strongest films this happens two to four times, only for what the story turns on, and each object does its own small thing: hands turn, days are ringed, a watch closes layer by layer. All of it, how to choose and how to make a new one: `references/objects.md`.
+Someone says "clock" and a real, lit, solid clock comes through the words before it. In a lively film this happens all the time: full screen for what the story turns on, beside the person for everything else, from the first second on. Each object does its own small thing: hands turn, days are ringed, a watch closes layer by layer. All of it, how to choose and how to make a new one: `references/objects.md`.

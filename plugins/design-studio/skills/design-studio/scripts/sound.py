@@ -53,11 +53,12 @@ MORE = (   # when the world has used its own sounds, these follow: real things f
     "whoosh/airy cloth/rustle page/turn drawer/wood swish/soft paper/page blow/puff zipper/jacket swipe/velvet cloth/flag open/drawer whoosh/sweep paper/rip curtain/draw back/leaf slide/panel swoosh/in broom/sweep "
     "flick/paper swipe/hand tape/peel whoosh/soft wings/flap cards/shuffle swish/fast sweep/noise slide/paper dash/air door/slide jump/soft swipe/glide whoosh_big/cape next/page swoosh/out golf/swing paper/crumple "
     "pass/air whoosh/cloth reverse_swell/breath swish/cane zipper/pull whoosh_fast/sleeve flick/thin close/drawer whoosh/low swipe/cloth whoosh/pass drawer/slide whoosh_big/gust rise/breath swish/bright",
-    "tap/fingertip pen/cap switch/small tick/wood pop/soft click/trackpad glass/tap toggle/up dial/click bubblewrap/pop tick/glass keyboard/laptop pen/ballpoint ui_pop/soft clip/snap tap/soft lock/key snap/finger "
-    "drip/tiny switch/panel tick/metal pop/mouth scissors/snip step/wood click/mouse coin/flip toggle/latch pro_pop/thup hover/tone tap/glass water/plop stopwatch/tick switch/lamp glass/clink keyboard/space "
-    "select/chip tock/wood pop/bubble chips/stack rim/click tap/knuckle switch/push tick/soft lighter/flick coin/soft cutlery/plate typewriter/key pop/pluck hover_tick/air tap/table shaker/tick "
-    "typing_key/deep toggle/rocker clave/click step/stone dice/throw match/strike tock/glass like/pop scissors/cut knock/desk cards/shuffle drip/plink success/click tap/finger cork/pop pro_tap/soft "
-    "bottle/open keys/jingle switch/wall sticks/count click/soft spoon/stir ui_pop/step step/heels ice/cubes menu/move tick/switch switch/electronic shine/glint")
+    # small touches: soft and nameless, because they sit on words. Never a thing nobody sees (heels, ice, dice)
+    "tap/fingertip pen/cap switch/small tick/wood pop/soft click/trackpad glass/tap toggle/up dial/click bubblewrap/pop tick/glass pen/ballpoint ui_pop/soft clip/snap tap/soft lock/key snap/finger drip/tiny switch/panel tick/metal pop/mouth click/mouse "
+    "toggle/latch pro_pop/thup hover/tone tap/glass stopwatch/tick switch/lamp glass/clink select/chip tock/wood pop/bubble rim/click tap/knuckle switch/push tick/soft coin/soft pop/pluck hover_tick/air tap/table shaker/tick clave/click tock/glass tap/finger "
+    "pro_tap/soft switch/wall click/soft spoon/stir ui_pop/step menu/move tick/switch switch/electronic pro_click/soft pro_tap/double pro_tap/glass pro_tap/finger hover_tick/mid hover_tick/high hover_tick/detent pro_hover_tick/soft pro_hover_tick/air pro_pop/tink click/thock click/tink click/double tap/tone "
+    "switch/light toggle/key_up toggle/key_down toggle/micro ui_pop/boop knock/soft pro_hover_tick/detent")
+KEYS = "typing_key/light keyboard/laptop typing_key/crisp typing_key/laptop typing_key/clicky typing_key/thock keyboard/mechanical typing_key/deep pro_typing_key/soft pro_typing_key/tick".split()   # typing sounds like typing
 def library():
     """The names Earshot really has, so a missing one is never asked for."""
     try: return set(re.findall(r"^(\w+/\w+)\s", subprocess.run([ear() or sys.executable, "-m", "earshot", "sounds"], capture_output=True, env={**os.environ, "PYTHONUTF8": "1"}).stdout.decode("utf-8", "replace"), re.M))
@@ -75,7 +76,7 @@ def choose(cs, world, dur, seed="", every=.62):
         kept.append(c)
     taken = {c["want"]: c["t"] for c in mine}; recent = [c["want"].split("/")[0] for c in mine][-3:]; again = 0
     for c in sorted((c for c in kept if not c["keep"]), key=lambda c: c["t"]):
-        pool = pools[part(c)]; fresh = [x for x in pool if x not in taken]
+        pool = [x for x in KEYS if not have or x in have] if c["role"] == "type" else pools[part(c)]; c["pool"] = pool; fresh = [x for x in pool if x not in taken]
         if not fresh: fresh = sorted(pool, key=lambda x: taken[x])[:12]; again += 1   # a very long film: the one heard longest ago
         pick = next((x for x in fresh if x.split("/")[0] not in recent), fresh[0]); c["want"] = pick; c["gain"] = min(c["gain"], 0); taken[pick] = c["t"]; recent = (recent + [pick.split("/")[0]])[-4:]
     print(f"World: {world}. {len(kept)} of {len(cs)} moments sound, {'all different' if not again else f'{again} used a second time, far apart'}."); return sorted(kept, key=lambda c: c["t"])
@@ -165,7 +166,7 @@ def ear():
         if os.name == "nt":
             try: more = re.findall(r"(\S:.*?python\.exe)", subprocess.run(["py", "-0p"], capture_output=True, timeout=10).stdout.decode(errors="replace"), re.I)
             except Exception: pass
-        EAR = sys.executable if importlib.util.find_spec("earshot") else next((q for q in [os.environ.get("DESIGN_STUDIO_EARSHOT", ""), own, *more] if q and os.path.isfile(q) and not subprocess.run([q, "-c", "import earshot"], capture_output=True).returncode), "")
+        EAR = sys.executable if (own_ := importlib.util.find_spec("earshot")) and own_.origin else next((q for q in [os.environ.get("DESIGN_STUDIO_EARSHOT", ""), own, *more] if q and os.path.isfile(q) and not subprocess.run([q, "-c", "import earshot"], capture_output=True).returncode), "")
     return EAR
 EAR = None
 def make(cs, folder):
@@ -196,6 +197,15 @@ def make(cs, folder):
         print("Earshot's answer (a \"guess\" or \"nearest\" means it does not have that sound):\n" + said.strip())
         missing = [j.get("want") or j.get("sound") for n, j in jobs.items() if not os.path.isfile(os.path.join(folder, n + ".wav"))]
         if missing: sys.exit(f"Not made: {', '.join(missing)}. Look for a design with:  python -m earshot sounds --search WORD")
+def shape(c):
+    """What the ear keeps of a short sound: how its pitches rise and fade, without how loud it is."""
+    y, land = load(c)
+    if y is None: return None
+    x = y.mean(1)[max(0, land - R // 50):][:int(.32 * R)]; x = np.pad(x, (0, int(.32 * R) - len(x))); f = np.abs(np.fft.rfft(np.lib.stride_tricks.sliding_window_view(x, 2048)[::1024] * np.hanning(2048), axis=1)) ** 2
+    edge = np.geomspace(90, 14000, 25); q = np.fft.rfftfreq(2048, 1 / R); m = 10 * np.log10(np.stack([f[:, (q >= a) & (q < max(b, a + 24))].sum(1) for a, b in zip(edge, edge[1:])]) + 1e-12); m = np.maximum(m, m.max() - 45); m = (m - m.mean()).ravel(); return m / (np.linalg.norm(m) + 1e-9)
+def alike(cs, near=9.0, limit=.93):
+    """Pairs that carry different names but sound the same to the ear, close together."""
+    v = [(c, shape(c)) for c in cs if c["role"] not in ("type", "bed")]; return [(a, b, float(x @ y)) for i, (a, x) in enumerate(v) for b, y in v[i + 1:] if x is not None and y is not None and b["t"] - a["t"] < near and x @ y > limit]
 def load(c):
     if c.get("kit"):
         try: y = np.repeat(np.asarray(sfx.sound(c["kit"])[0])[:, None], 2, 1)
@@ -238,7 +248,16 @@ def mix(a):
         c["from"] = a.cues
         if c["t"] > dur or c["t"] < 0: sys.exit(f"{a.cues} line {c['line']}: {c['t']} s is outside the film ({dur:.2f} s).")
     if a.world: cs = choose(cs, a.world, dur, os.path.basename(a.out))
-    make(cs, os.path.splitext(a.out)[0] + "_sounds"); fx = np.zeros((n, 2)); under = env(heard(base), .1); rows = []
+    make(cs, folder := os.path.splitext(a.out)[0] + "_sounds")
+    if a.world:
+        for _ in range(4):   # two names, one sound: the freer one is exchanged
+            taken = {c["want"] for c in cs}; new = set()
+            for x, y, _s in alike(cs):
+                c = next((c for c in (y, x) if c.get("pool") and id(c) not in new), None); w = c and next((w for w in c["pool"] if w not in taken and w.split("/")[0] not in (x["want"].split("/")[0], y["want"].split("/")[0])), None)
+                if w and not {id(x), id(y)} & new: c["want"] = w; taken.add(w); new.add(id(c))
+            if not new: break
+            make(cs, folder)
+    same = alike(cs); fx = np.zeros((n, 2)); under = env(heard(base), .1); rows = []
     for c in cs:
         y, land = load(c)
         if y is None: continue
@@ -275,6 +294,7 @@ def mix(a):
     if len(rows) / dur > 1.9: print(f"{len(rows)} effects in {dur:.0f} s is a rattle. Leave out the smallest.")
     again = {}; [again.setdefault(c["want"] or ROLES[c["role"]][1], []).append(c["t"]) for c, _ in rows if c["role"] not in ("type", "bed")]; again = {k: v for k, v in again.items() if len(v) > 1}
     if again: print("REPEATS, the listener will notice: " + "; ".join(f"{k} x{len(v)}" for k, v in again.items()) + ". Use --world, or name other sounds.")
+    if same: print("SOUND ALIKE, close together: " + "; ".join(f"{x['t']:.1f} {x['want']} and {y['t']:.1f} {y['want']}" for x, y, _ in same) + ". Name another sound for one of them.")
     I, P = loudness(a.out); print(f"\n{a.out}: {info(a.out)[0]:.2f} s, {I:.1f} LUFS (goal {goal:g}), true peak {P:.1f} dB{'  TOO HOT' if P > -.5 else ''}\nEffects alone: {stem}_effects.wav")
     if abs(I - goal) > 2: print("The loudness goal was not reached: the sound is mostly short peaks. That is normal for effects without music or voice.")
 

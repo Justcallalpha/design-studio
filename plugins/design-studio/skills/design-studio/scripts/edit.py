@@ -6,7 +6,7 @@ Quick way, three commands:
   python edit.py film clip.mp4 plan.json proj out.mp4 [--music m.mp3]     builds, renders, adds sound, checks itself: PASSED or a list of what to change
 
   python edit.py words clip.mp4                    the spoken words with times
-  python edit.py stills clip.mp4 plan.json proj    one picture of every shot without rendering (only when they are there to choose)
+  python edit.py stills clip.mp4 plan.json proj    one picture of every shot, for the harsh review before the render
   python edit.py looks [clip.mp4]                  the looks, what was used last, the colours in the clip
   python edit.py try clip.mp4 plan.json proj --looks print,film:2,swiss     the same plan in several looks, on one sheet
 
@@ -21,9 +21,10 @@ plan.json:
 "end" is {"title": "...", "line": "..."} only when the user gave that name or line; copy it exactly, never make one up.
 say = the words as spoken, in order. *big word*, _script word_, [shown|spoken]. Words you leave out become small captions.
 Look: a style from looks.py and one of its colour sets. "accent" "alt" "light" "dark" (brand colours) and "fonts" change it.
-Shots: behind arc orbit (over the head and round the chest, 4-8 words) stack chips caption outline floor count band ring pair glow speech note strike ask (on the person) - silhouette studio window ticker poster (person cut out on a new world)
+Shots: behind arc orbit (over the head and round the chest, 4-8 words) stack chips caption outline floor count band ring pair glow speech note strike ask (on the person) - eyes (the room goes dark, the camera jumps close to the face, one short line: for the one or two sentences said straight to the viewer, never more) - silhouette studio window ticker poster (person cut out on a new world)
 - panel (full screen: a piece of interface made of code; "panel" names it, its texts and numbers come from what was said or given: list and options: python panels.py)
 - object (full screen: a solid 3D thing arrives on its word: list: edit.py thing; "object": "words" makes the *big* word itself solid; "object" names it if the word does not; "text" on the coin or calendar, "days" ringed) card panels torn menu news (full screen; card needs media: a picture or a clip, news can have it).
+- "with" on any shot with the person: solid things standing round them, as many as the line names: [{"object": "camera", "at": left right topleft topright top lowleft lowright, "on": word it arrives with, "off": word it falls on, "size": 1, "wait": 0}]
 Options per shot: "in": glide (default: the camera swings over, old words leave as new ones come) slide dive whip push zoom flash wipe blink dip bubble pixels cut (hard, felt) | "cam": in out punch hold up down open (starts close, pulls back fast: the first shot does it by itself) | "media" | "at"/"to" seconds | "sound": "none" or words
 """
 import plain
@@ -35,22 +36,32 @@ from sound import ffmpeg, info
 from looks import LOOKS
 import panels
 W, H, FPS = 1080, 1920, 30
-ON_PERSON = {"orbit", "ring", "pair", "glow", "speech", "note", "strike", "ask", "behind", "arc", "stack", "chips", "caption", "outline", "floor", "count", "band"}
+ON_PERSON = {"orbit", "ring", "pair", "glow", "speech", "note", "strike", "ask", "behind", "arc", "stack", "chips", "caption", "outline", "floor", "count", "band", "eyes"}
 WORLD = {"silhouette", "studio", "window", "ticker", "poster"}   # a new world, the person cut out on it
-CUT = {"behind", "orbit", "arc", "count", "ring", "pair", "glow"} | WORLD          # shots where the person has to be cut out
+CUT = {"behind", "orbit", "arc", "count", "ring", "pair", "glow", "eyes"} | WORLD          # shots where the person has to be cut out
 FULL = {"card", "panels", "torn", "menu", "news", "object", "panel"}
 # the solid objects in things.js, and the spoken words (English, Roman Urdu/Hindi) that call them
 THINGS = {   # name: (its own sound, spoken words that call it). A name that is not here or in the user's own objects is never drawn
-    "clock": ("clock/mechanical", "clock alarm deadline late minutes hours ghari waqt"), "watch": ("clock/mechanical", "watch watches luxury ghadi"), "hourglass": ("glass/cheers", "waiting patience wait intezar"),
+    "clock": ("clock/mechanical", "clock alarm deadline late minutes hours ghari waqt"), "watch": ("clock/mechanical", "watch watches luxury ghadi"), "hourglass": ("shaker/roll", "waiting patience wait intezar"),
     "pillow": ("cloth/rustle", "pillow pillows cushion sleep takiya neend"), "phone": ("phone/vibrate", "phone phones mobile notification notifications whatsapp instagram"), "calendar": ("pencil/write", "calendar weeks month months days schedule haftay mahina"),
     "coins": ("coins/handful", "coin coins money cash dollar dollars rupees salary paisa paise paisay"), "gift": ("gem/sparkle", "gift gifts surprise giveaway tohfa"), "heart": ("heart/beat", "heart love loved dil pyaar pyar"),
-    "house": ("door/shut", "house home houses property ghar makaan"), "laptop": ("lock/latch", "laptop computer website"), "medal": ("coin/bright", "medal winner win won champion award"), "chart": ("notify/lift", "growth grow grew sales revenue profit"),
-    "envelope": ("next/page", "email emails letter invitation inbox"), "book": ("book/close", "books kitaab"), "bulb": ("switch/lamp", "idea ideas bulb"), "person": ("notify/pop", "customer client person employee"), "eiffel": ("land/concrete", "paris eiffel"), "words": ("slam/title", ""),
-    "car": ("bicycle/freewheel", "car cars vehicle gaadi gari"), "trophy": ("crowd/cheer", "trophy trophies championship victory jeet inaam"), "camera": ("camera/shutter", "camera cameras photo photos photography tasveer"), "key": ("lock/key", "keys chabi chaabi unlock"),
-    "magnifier": ("whoosh/soft", "magnifier investigate research talash dhoondo"), "globe": ("whoosh/spin", "globe global worldwide international duniya"), "cart": ("shutter/snap", "shopping checkout ecommerce groceries kharidari"), "bell": ("note/hand_bell", "bell bells reminder subscribe ghanti"),
-    "lock": ("click/snap", "lock locked password security privacy taala"), "rocket": ("rocket/launch", "rocket launch launched launching skyrocket raket"), "plane": ("pass/jet", "plane airplane flight flights airport travel jahaz safar"), "cup": ("cup/set", "coffee tea chai cafe cappuccino"),
+    "house": ("door/shut", "house home houses property ghar makaan"), "laptop": ("keyboard/laptop", "laptop computer website"), "medal": ("coin/bright", "medal winner win won champion award"), "chart": ("notify/lift", "growth grow grew sales revenue profit"),
+    "envelope": ("envelope/tear", "email emails letter invitation inbox"), "book": ("book/close", "books kitaab"), "bulb": ("switch/lamp", "idea ideas bulb"), "person": ("step/floorboard", "customer client person employee"), "eiffel": ("land/concrete", "paris eiffel"), "words": ("slam/title", ""),
+    "car": ("car_engine/start", "car cars vehicle gaadi gari"), "trophy": ("note/metal_ping", "trophy trophies championship victory jeet inaam"), "camera": ("camera/shutter", "camera cameras photo photos photography tasveer"), "key": ("lock/key", "keys chabi chaabi unlock"),
+    "magnifier": ("glass/set", "magnifier investigate research talash dhoondo"), "globe": ("whoosh/spin", "globe global worldwide international duniya"), "cart": ("office_chair/roll", "shopping checkout ecommerce groceries kharidari"), "bell": ("note/hand_bell", "bell bells reminder subscribe ghanti"),
+    "lock": ("lock/latch", "lock locked password security privacy taala"), "rocket": ("rocket/launch", "rocket launch launched launching skyrocket raket"), "plane": ("pass/jet", "plane airplane flight flights airport travel jahaz safar"), "cup": ("cup/set", "coffee tea chai cafe cappuccino"),
     "mic": ("toggle/micro", "mic microphone podcast podcasts interview"), "pie": ("knife/slice", "percentage portion fraction hissa"), "signpost": ("land/wood", "directions crossroads raasta rasta"), "puzzle": ("clip/snap", "puzzle puzzles jigsaw paheli"),
-    "brain": ("heartbeat/pulse", "brain brains psychology memory dimaag dimagh"), "flipboard": ("cards/shuffle", "departure departures scoreboard timetable countdown"), "hand": ("whoosh/airy", "hello goodbye salaam")}
+    "brain": ("heartbeat/pulse", "brain brains psychology memory dimaag dimagh"), "flipboard": ("cards/shuffle", "departure departures scoreboard timetable countdown"), "hand": ("whoosh/airy", "hello goodbye salaam"),
+    "quote": ("pop/bubble", "quote quotes quotation quotations saying kahawat"), "palette": ("marker/whiteboard", "art artist design designer creative painting"), "tools": ("ratchet/wrench", "tool tools repair skill skills hunar"), "target": ("dart/hit", "target goal goals focus maqsad"),
+    "dumbbell": ("dumbbell/place", "practice training gym exercise workout mehnat mashq"), "diamond": ("gem/sparkle", "diamond valuable premium precious qeemti"), "loop": ("bicycle/freewheel", "cycle loop repeat routine"), "question": ("note/wood_block", "question questions why sawal sawaal kyun"),
+    "door": ("door/open", "door doors opportunity opportunities mauqa chance darwaza"), "gradcap": ("cloth/flag", "degree graduate graduation university expertise expert education taleem")}
+AGAIN = {"eyes": "boom/deep heart/beat pro_sub_drop/soft",   # the same thing a second time, or its sound is already taken: another real sound of the same thing, never the same one twice
+    "camera": "shutter/dslr shutter/mirror shutter/film", "book": "page/turn book/open paper/page", "question": "tock/glass clave/click tock/wood note/muted_pluck", "person": "step/tile step/wood step/stone", "quote": "bubblewrap/pop pop/pluck pop/soft",
+    "laptop": "typing_key/deep keyboard/space", "palette": "spoon/stir pencil/write", "mic": "tap/soft tap/table", "tools": "metal/drop screwdriver/screw", "gradcap": "cloth/rustle swish/soft", "phone": "receive/drop notify/single", "clock": "stopwatch/tick tick/metal",
+    "watch": "tick/metal stopwatch/tick", "calendar": "pen/ballpoint marker/whiteboard", "coins": "coin/drop coins/floor coin/cup", "medal": "coin/flip coin/soft", "diamond": "glass/clink shine/glint", "gift": "paper/crumple", "key": "keys/bunch key/table", "lock": "click/snap", "door": "door/creak door/shut",
+    "house": "door/close", "globe": "whoosh/stick swish/soft", "loop": "whoosh/spin whoosh/rope", "signpost": "hit/wood knock/wood", "puzzle": "snap/finger zip_tie/pull", "target": "bow/shot", "bulb": "switch/small lamp/on", "cart": "chain/rattle", "cup": "cutlery/plate spoon/stir", "words": "title/bag slam/door title/door"}
+SMALL_PANELS = ("toggle", "slider", "search", "comments", "counter", "progress")
+SPOTS = ("left", "right", "topleft", "topright", "top", "lowleft", "lowright")
 def own_things(folder):
     """Objects made for this user with things.js's kit: NAME.js beside the plan or in ~/.design-studio/things. Only one that has passed `edit.py thing` counts."""
     out = {}
@@ -106,9 +117,14 @@ MOVES = dict(slide=("opacity:0,y:26,x:-14", "opacity:1,y:0,x:0", .2, "power3.out
              scramble=("opacity:0", "opacity:1", .01, "none"), smear=("opacity:0,x:46,scaleX:1.7,filter:'blur(12px)'", "opacity:1,x:0,scaleX:1,filter:'blur(0px)'", .24, "expo.out"))
 class Page:
     """Collects the drawing and the movement of one film."""
-    def __init__(s, look, typ): s.look, s.t, s.js, s.back, s.front, s.cues, s.n, s.things, s.dark = look, typ, [], [], [], [], 0, [], False
+    def __init__(s, look, typ): s.look, s.t, s.js, s.back, s.front, s.cues, s.n, s.things, s.dark, s.met, s.lib = look, typ, [], [], [], [], 0, [], False, set(), None
     def id(s): s.n += 1; return f"e{s.n}"
     def move(s, line): s.js.append(line)
+    def voice(s, name, given=""):
+        """The sound of an object: its own, and a different one each time it comes back. None when all are used."""
+        have = s.lib if s.lib is not None else None
+        if have is None: import sound; have = s.lib = sound.library()
+        got = next((x for x in [given, THINGS.get(name, ("",))[0], *AGAIN.get(name, "").split()] if x and x not in s.met and (not have or x in have or "/" not in x)), None); s.met.add(got); return got
     def cue(s, t, role, want="", opt=""): s.cues.append((max(0, t), role, want, opt))
     def text(s, txt, k, size, x, y, fill, at, dur=.2, anchor="start", rot=0, how="letters", skew=0):
         """One word. (x, y) is its baseline. Letters arrive one after another within `dur`."""
@@ -237,7 +253,7 @@ def draft(words, joins, dur):
         end = words[p[-1]]["end"]; good = [i for i in p if end - words[i]["start"] > .45] or p; num = [i for i in good if re.search(r"\d", words[i]["text"])]; big = num[0] if num else max(good, key=lambda i: (clean(words[i]["text"]) not in SMALL) * 20 + len(clean(words[i]["text"])))
         shot = "count" if num else "behind" if n in (0, len(parts) - 1) else go[1 + k % (len(go) - 1)]; k += shot not in ("count", "behind") or 0 < n < len(parts) - 1
         it = next((i for i in p if thing_of(clean(words[i]["text"])) and end - words[i]["start"] > .55), None); kind = it is not None and thing_of(clean(words[it]["text"]))
-        if kind and n and len(have) < 3 and kind not in have and out[-1]["shot"] != "object": have.append(kind); shot, big = "object", it
+        if kind and n and len(have) < n / 2.2 and kind not in have and out[-1]["shot"] != "object": have.append(kind); shot, big = "object", it
         out.append(dict(say=" ".join(f"*{words[i]['text'].strip('.,;:!?')}*" if i == big else words[i]["text"] for i in p), shot=shot))
     return dict(look={}, shots=out)
 def timeline(plan, words, dur):
@@ -263,6 +279,19 @@ def timeline(plan, words, dur):
                 s = dict(s, object=s.get("object") or hit[1])
                 if hit: [w.update(big=w is hit[0]) for w in ws]   # it arrives on its own word
                 if s["object"] == "words" and any(joined(w["show"]) for w in ws if w["big"]): s = dict(s, shot="ticker"); print(f"  mended: joined letters cannot be made solid, so shot {n} is 'ticker' now")
+        if s.get("with"):
+            mine = own_things(plan.get("_dir")); keep_ = []
+            for q in s["with"] if isinstance(s["with"], list) else [s["with"]]:
+                q = {"object": q} if isinstance(q, str) else dict(q); k = q.get("object")
+                if k not in THINGS and k not in mine: print(f"  mended: shot {n}: there is no tested object '{k}', left out (there are: {' '.join([*THINGS, *mine])})"); continue
+                if q.get("at") not in (None, *SPOTS): sys.exit(f"Shot {n}: \"at\" is one of: {' '.join(SPOTS)}")
+                for key in ("on", "off"):
+                    if q.get(key) and not any(clean(q[key]) in w["spoken"] for w in ws): sys.exit(f"Shot {n}: '{q[key]}' (\"{key}\" of {k}) is not a word of this shot")
+                keep_.append(q)
+            s = dict(s, **{"with": keep_})
+            if s["shot"] == "eyes": print(f"  mended: shot {n} is eye to eye, nothing may stand beside the face"); s.pop("with")
+            elif s["shot"] == "panel" and s.get("panel") in SMALL_PANELS: s["with"] = [dict(q, at="lowleft" if n_ % 2 == 0 else "lowright") if q.get("at") not in ("lowleft", "lowright") else q for n_, q in enumerate(s["with"])]   # below a small panel there is room
+            elif s["shot"] not in ON_PERSON: print(f"  mended: shot {n} ({s['shot']}) fills the screen by itself, so nothing stands beside it"); s.pop("with")
         if s.get("media") and not any(os.path.isfile(os.path.join(d, s["media"])) for d in ("", plan.get("_dir", ""))): sys.exit(f"Shot {n}: media not found: {s['media']}")
         at = next((i for i in range(cur, len(said) - len(first) + 1) if said[i:i + len(first)] == first and words[i]["start"] >= s.get("at", 0) - .01), None)
         if at is None: sys.exit(f"Shot {n}: \"{' '.join(first)}\" is not spoken after {words[min(cur, len(words) - 1)]['start']:.2f} s. Next words are: {' '.join(w['text'] for w in words[cur:cur + 14])}")
@@ -275,14 +304,40 @@ def timeline(plan, words, dur):
     mend(shots, dur, plan.get("_joins", []))
     for q in shots:
         if q["shot"] == "panel" and q["t1"] - q["t0"] < panels.LEAST[q["panel"]]: print(f"  LOOK: the {q['panel']} panel needs {panels.LEAST[q['panel']]} s and has {q['t1'] - q['t0']:.1f} s: put more of the sentence in it")
+    for q in shots:
+        if q["shot"] == "object" and q.get("object") == "words" and (w := next((w for w in q["words"] if w["big"]), q["words"][0]))["t"] - q["t0"] > .5: print(f"  LOOK: the black screen at {q['t0']:.1f} s stands empty for {w['t'] - q['t0']:.1f} s before '{w['show']}'. Give the words before it to the shot before")
+    near_ = [q["t0"] for q in shots if q["shot"] == "eyes"]
+    if len(near_) > max(2, dur / 30): print(f"  LOOK: {len(near_)} times eye to eye: it only shocks when it is rare. Keep the one or two strongest lines")
+    pairs = [i for i, q in enumerate(shots) if q.get("with") and {x.get("at") for x in q["with"]} == {"left", "right"}]
+    if len(pairs) > 3 and len(pairs) > .25 * len([q for q in shots if q.get("with")]): print(f"  LOOK: one thing left and one right in {len(pairs)} shots ({', '.join(str(i + 1) for i in pairs)}): a template. Keep three; elsewhere one large thing, two at different heights, or top and low")
+    if dur > 12:   # the first seconds decide whether anyone stays: the biggest things belong there, not after them
+        big_ = [q["t0"] for q in shots if q["shot"] in FULL | WORLD | {"eyes"}]; first = min(big_, default=dur); edge = min(15, dur * .5); marks = [first, *[t for t in big_ if first < t < edge], edge]; hole = max(zip(marks, marks[1:]), key=lambda m: m[1] - m[0]) if first < edge else (first, first)
+        if first > 3: print(f"  LOOK: the first full change of world comes at {first:.1f} s; most have left by then. Turn the first strong word (before 3 s) into a full \"object\" shot")
+        elif hole[1] - hole[0] > 6.5: print(f"  LOOK: the opening goes flat from {hole[0]:.1f} to {hole[1]:.1f} s. One more full change of world there (object, panel, card)")
+    solid_ = sorted([(0, 0)] + [(q["t0"], q["t1"]) for q in shots if q["shot"] in FULL] + [(q["t0"], q["t1"]) for q in shots if q.get("with") or q["shot"] == "eyes"] + [(dur, dur)]); far = 0   # words alone, for too long
+    for a, b in solid_:
+        if a - far > (1.2 if not far else 3.5): print(f"  LOOK: from {far:.1f} to {a:.1f} s there are only words. Put things beside the person there (\"with\", see objects.md)")
+        far = max(far, b)
     return shots
 
 # ---------- the person
+def finder():
+    """Finds a face: middle, top, width, height, all from 0 to 1. None when this OpenCV cannot do it; then the outline of the person is used."""
+    import cv2; p = os.path.join(HERE, "..", "assets", "face", "yunet.onnx")
+    try: cv2.setLogLevel(2)
+    except AttributeError: pass
+    try: data = np.fromfile(p, np.uint8); d = cv2.FaceDetectorYN.create("onnx", data, np.zeros(0, np.uint8), (360, 640), .6)   # from memory: folders with foreign letters are fine
+    except Exception: return None
+    def see(im):
+        h, w = im.shape[:2]; z = 640 / max(h, w); q = cv2.resize(im, (round(w * z), round(h * z))); d.setInputSize((q.shape[1], q.shape[0])); r = d.detect(q)[1]
+        if r is None: return None
+        x, y, a, b = max(r, key=lambda v: v[2] * v[3])[:4]; H1, W1 = q.shape[:2]; return float((x + a / 2) / W1), float(y / H1), float(a / W1), float(b / H1)
+    return see
 def heads(clip, shots):
     """Head position and how bright the wall is, for every shot, in film pixels."""
     import cv2
     from clips import person
-    ses = []; stamp = f"{os.path.getsize(clip)}-{int(os.path.getmtime(clip))}"; mem = os.path.splitext(clip)[0] + ".faces.json"   # what was seen in a frame is kept: a changed plan does not look again
+    ses = []; eye = finder(); stamp = f"3-{bool(eye)}-{os.path.getsize(clip)}-{int(os.path.getmtime(clip))}"; mem = os.path.splitext(clip)[0] + ".faces.json"   # what was seen in a frame is kept: a changed plan does not look again
     try: seen = json.load(open(mem, encoding="utf-8")); seen = seen if seen.get("clip") == stamp else {"clip": stamp}
     except (OSError, ValueError): seen = {"clip": stamp}
     size = len(seen)
@@ -292,7 +347,12 @@ def heads(clip, shots):
     cap = cv2.VideoCapture(clip); cw, ch, f = cap.get(3), cap.get(4), cap.get(5) or 30; z = max(W / cw, H / ch); ox, oy = (W - cw * z) / 2, (H - ch * z) / 2; last = None
     def head(im):
         """Head box from the outline of the person: from the hair down until the height is 1.3 times the usual width."""
-        m = net(im); rows = np.array([np.ptp(np.flatnonzero(r > .5)) + 1 if (r > .5).any() else 0 for r in m]); k = m.shape[1]; at = np.flatnonzero(rows > k * .05)
+        m = net(im); f = eye and eye(im)
+        if f:   # a face was seen: exact, and long hair, hats or a chair behind cannot fool it. The outline only tells where the hair begins
+            x, y, fw, fh = f; k = m.shape[1]; col = m[:, max(0, int((x - fw * .3) * k)):int((x + fw * .3) * k) + 1].max(1) > .5; at = np.flatnonzero(col[:int((y + fh * .5) * len(m)) + 1]); t = at[-1] if len(at) else 0
+            while len(at) and t > 0 and col[t - 1]: t -= 1
+            return x, float(np.clip(t / len(m) if len(at) else y - fh * .3, y - fh * .5, y - fh * .08)), fw * 1.3, y + fh
+        rows = np.array([np.ptp(np.flatnonzero(r > .5)) + 1 if (r > .5).any() else 0 for r in m]); k = m.shape[1]; at = np.flatnonzero(rows > k * .05)
         if not len(at): return None
         t = at[0]
         for b in range(t + 6, len(rows)):
@@ -301,7 +361,7 @@ def heads(clip, shots):
         mid = np.median([np.flatnonzero(r > .5).mean() for r in m[t:b] if (r > .5).any()]); return mid / k, t / len(rows), w / k, b / len(rows)
     for s in shots:
         got, lum = [], []
-        for q in ((.2, .5, .8) if s["t1"] - s["t0"] > .5 else (.5,)):
+        for q in ((.1, .3, .5, .7, .9) if s["t1"] - s["t0"] > .5 else (.5,)):
             fr = int((s["t0"] + (s["t1"] - s["t0"]) * q) * f)
             if str(fr) not in seen:
                 cap.set(cv2.CAP_PROP_POS_FRAMES, fr); ok, im = cap.read()
@@ -311,7 +371,7 @@ def heads(clip, shots):
             else: k = seen[str(fr)]
             lum.append(k[0]); h = k[1]
             if h: got.append(h)
-        if got: last = np.median(got, axis=0)
+        if got: last = np.median(got, axis=0); last[1] = min(g[1] for g in got) if eye else last[1]; last[3] = max(g[3] for g in got) if eye else last[3]   # she moves, the camera moves: words stay clear of the face all the time
         x, t, w, b = last if last is not None else (.5, .25, .3, .48)
         s["head"] = dict(x=x * cw * z + ox, top=t * ch * z + oy, w=w * cw * z, chin=b * ch * z + oy); s["wall"] = float(np.mean(lum)) if lum else .3; s["found"] = bool(got)
     if len(seen) > size: json.dump(seen, open(mem, "w", encoding="utf-8"))
@@ -391,6 +451,25 @@ def marks(P, x, y, w, h, t, on, small=False):
 def drawn(P, d, col, w, t, dur=.45):
     j = P.id(); P.move(f"tl.fromTo('#{j}',{{strokeDasharray:1000,strokeDashoffset:1000,opacity:0}},{{strokeDashoffset:0,opacity:1,duration:{dur},ease:'power2.inOut'}},{t:.3f});"); return f'<path id="{j}" pathLength="1000" d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
 def ellipse(cx, cy, rx, ry): return f"M{cx - rx * .55:.0f} {cy - ry * .92:.0f}C{cx + rx * .4:.0f} {cy - ry * 1.35:.0f} {cx + rx * 1.12:.0f} {cy - ry * .8:.0f} {cx + rx:.0f} {cy:.0f}C{cx + rx * .9:.0f} {cy + ry * 1.15:.0f} {cx - rx * .7:.0f} {cy + ry * 1.3:.0f} {cx - rx:.0f} {cy + ry * .1:.0f}C{cx - rx * 1.12:.0f} {cy - ry * .8:.0f} {cx - rx * .1:.0f} {cy - ry * 1.2:.0f} {cx + rx * .5:.0f} {cy - ry * 1.02:.0f}"
+def props(P, s, n, q, back, front, low):
+    """A solid thing beside, above or before the person, in the room itself. It arrives on its word, floats, and leaves with the shot or drops on the word "off"."""
+    L, hd, ws, t0, t1 = P.look, s["head"], s["words"], s["t0"], s["t1"]; hear = lambda k: next((w["t"] for w in ws if clean(q[k]) in w["spoken"]), None) if q.get(k) else None
+    at = hear("on"); at = next((w["t"] for w in ws if w["big"]), t0) if at is None else at; at = max(t0 + .04, at - .05 + float(q.get("wait", 0))); off = next((w["t"] for w in ws[::-1] if q.get("off") and clean(q["off"]) in w["spoken"]), None); cx, top, hw, chin = hd["x"], hd["top"], hd["w"], hd["chin"]; mid = (top + chin) / 2; name = q["object"]
+    side = "left" if cx > W / 2 else "right"; spot = q.get("at") or (side, {"left": "right", "right": "left"}[side], "topleft", "topright", "lowleft", "lowright")[n % 6]; wide = W * .34 * float(q.get("size", 1)); half = wide * .5
+    gap = max(hw * .95, W * .19); x = {"left": cx - gap - half, "right": cx + gap + half, "topleft": W * .2, "topright": W * .8, "top": cx, "lowleft": W * .2, "lowright": W * .8}[spot]; x = min(W * .97 - half, max(W * .03 + half, x))
+    y = mid + H * .015 if spot in ("left", "right") else max(H * .07 + half, top - half * .55) if spot != "top" else max(H * .06 + half, top - half * 1.05) if spot == "top" else 0
+    if spot in ("left", "right") and s["shot"] in ("behind", "pair", "glow", "ring", "count"): y = max(y, top + half * 1.2 + H * .022)   # below the big word
+    if spot in ("topleft", "topright") and s["shot"] in ("arc", "orbit"): y = max(H * .07 + half, top - half * .1 if s["shot"] == "orbit" else y); x += W * (.03 if x > W / 2 else -.03)   # beside the ring of words
+    if spot in ("lowleft", "lowright"): y = min(H * .86 - half * .5, max(chin + H * .27, mid + H * .3))
+    if s["shot"] == "panel": x = W * (.27 if spot == "lowleft" else .73); y = H * .795; wide *= 1.1   # under the panel
+    x += W * float(q.get("dx", 0)); y += H * float(q.get("dy", 0)); css = wide * 1.36; S = 760 if css > 420 else 560; c, d = P.id(), P.id(); acc, light, dark = L["accent"], L["light"] if bright(L["light"]) > .6 else "#f3efe6", L["dark"] if bright(L["dark"]) < .3 else "#16161a"
+    tag = f'</svg><div id="{d}" style="position:absolute;left:{x - css / 2:.0f}px;top:{y - css / 2:.0f}px;width:{css:.0f}px;height:{css:.0f}px"><canvas id="{c}" width="{S}" height="{S}" style="width:100%;height:100%;visibility:hidden;filter:drop-shadow(0 {css * .03:.0f}px {css * .035:.0f}px rgba(0,0,0,.5))" data-layout-allow-overflow></canvas></div><svg class="v" viewBox="0 0 {W} {H}">'
+    (front if spot.startswith("low") or q.get("front") else back).append(tag); turn = 1 if x < W / 2 else -1; end = min(t1 + .4, off + .6) if off else t1 + .4
+    P.move(f"tl.fromTo('#{d}',{{y:{26 if n % 2 else -20},rotation:{turn * 3}}},{{y:{-20 if n % 2 else 26},rotation:{-turn * 3},duration:{max(.3, (off or t1 + .3) - at):.2f},ease:'sine.inOut'}},{at:.3f});")
+    if off: P.move(f"tl.fromTo('#{d}',{{y:{-20 if n % 2 else 26},rotation:{-turn * 3}}},{{y:{H:.0f},rotation:{turn * 70},duration:.55,ease:'power2.in',immediateRender:false}},{off + .03 * n:.3f});"); P.cue(off + .3, "whoosh", "", "-6dB") if n == 0 else None
+    extra = {"path": P.t.letters(str(q.get("text", "?"))[:8])} if name == "words" else {"text": q.get("text") or "\u2605"} if name == "coins" else {k: q[k] for k in ("text", "days") if q.get(k)}
+    P.things.append((c, name, at, at - .1, end, dict(accent=acc if bright(acc) > .12 else mix(acc, "#ffffff", .3), light=light, dark=mix(dark, "#ffffff", .1) if bright(dark) < .02 else dark, side=turn, mono=max(sat(acc), sat(L["light"])) < .14 or "grayscale(1)" in L["video"], **extra)))
+    own = P.voice(name, q.get("sound") or ""); P.cue(at + .05, *(("object", own, "keep" + (" -3dB" if n else "")) if own else ("pop", "", "-4dB")))
 def draw(P, s, i, proj):
     L = P.look; hd = s["head"]; t0, t1 = s["t0"], s["t1"]; ws = s["words"]; big = [w for w in ws if w["big"]]; small = [w for w in ws if not w["big"]]; back, front = [], []
     FX = ("ring", "pair", "glow", "speech", "note", "strike", "ask"); dim = {"dark": .5, "soft": .25, "black": .56}.get(L["grade"], 0) if s["shot"] in FX or s["shot"] in ("behind", "outline", "count", "arc", "orbit", "stack", "chips", "floor", "caption") and L["style"] != "studio" or s["shot"] in ("behind", "outline", "count", "arc", "orbit", "stack", "chips", "floor") else {"dark": .3, "soft": .12, "black": .5}.get(L["grade"], 0)
@@ -439,7 +518,9 @@ def draw(P, s, i, proj):
     if not big and sil in ("behind", "outline", "count", "panels", "window", "ticker", "poster", "ring", "pair", "glow", "speech", "strike", "ask", "news"): big = [max(ws, key=lambda w: len(w["show"]))]; small = [w for w in ws if w is not big[0]]
     pre = [w for w in small if big and w["t"] < big[0]["t"]]; post = [w for w in small if w not in pre]
     if sil == "behind":
-        h = min(H * .3, max(H * .15, up * .62)); bottom = max(H * .13 + h, top + (chin - top) * (.45 if up < H * .3 else .22)) - (H * .1 + (chin - top) * .22 if low and post else 0); n = len(big); hh = h / n - (n - 1) * 8; hs = [P.tall(w["show"], W * .8, hh, font(w)) for w in big]; y = bottom - sum(hs) - 16 * (n - 1); yy = y
+        h = min(H * .3, max(H * .15, up * .62)); bottom = max(H * .13 + h, top + (chin - top) * (.45 if up < H * .3 else .22)) - (H * .1 + (chin - top) * .22 if low and post else 0); n = len(big); hh = h / n - (n - 1) * 8; hs = [P.tall(w["show"], W * .8, hh, font(w)) for w in big]; full = sum(hs) + 16 * (n - 1)
+        if not low: bottom = min(bottom, max(top + hs[-1] * .3, H * (.115 if pre else .09) + full))   # the head covers only the feet of the letters: a word without its middle cannot be read
+        y = bottom - full; yy = y
         for w, q in zip(big, hs): g, box = lift(w, W * .1, yy, W * .8, q, lite if flat else hitc(w, acc if L["hero"] in ("extrude", "sticker") else word)); back.append(g + (marks(P, *box, w["t"], wall) if w is big[0] else "")); yy += q + 16
         if pre: back.append(row(pre, y - H * (.04 if L.get("marks") == "brackets" else .018), 62)[0])
         if post: front.append(row(post, bottom + H * .045 if low else chin + H * .085, 66, lite if low else L["light"], center=True)[0])
@@ -448,11 +529,11 @@ def draw(P, s, i, proj):
         w = big[0]; h = min(H * .17, max(H * .1, up * .55)); more = big[1:]; col = lite if flat else hitc(w, acc if L["hero"] in ("extrude", "sticker") else word); late = [q for q in ws if q["t"] > w["t"]]
         if sil == "ring":
             y = max(H * .13, top - H * (.095 if low and late else .03) - P.tall(w["show"], W * .74, h, font(w))); g, (bx, by, bw, bh) = lift(w, W * .13, y, W * .74, h, col); back.append(g + drawn(P, ellipse(bx + bw / 2, by + bh / 2, min(W * .47, bw * .56 + 40), bh * .72 + 36), word, 9, w["t"] + .08, .3))
-            if pre: back.append(row(pre, y - H * .05, 58)[0])
+            if pre: back.append(row(pre, by - bh * .22 - 62, 58)[0])
             if late: front.append(row(late, top - H * .014 if low else min(H * .84, chin + H * .1), 66 if low else 74, lite if low else L["light"], center=True)[0])
         elif sil == "pair":   # one group behind the head, the second on the chest
             two = more[0] if more else None; a = [q for q in small if q["t"] < w["t"]]; b = [q for q in ws if q["t"] > w["t"] and q is not two]; hh = P.tall(w["show"], W * .86, h * 1.15, font(w)); h2 = P.tall(two["show"], W * .72, H * .11, font(two)) if two else 0; y = max(H * .11, top + (chin - top) * .16 - hh - ((h2 + H * .035) if low and two else 0)); y = min(y, top - H * .062 - hh) if low and b and not two else y; g, _ = lift(w, W * .07, y, W * .86, h * 1.15, col); back.append(g)
-            if a: back.append(row(a, y + hh * .06, 60, center=True)[0])
+            if a: back.append(row(a, y - H * .012, 60, center=True)[0])
             if two:
                 z = [q for q in b if q["t"] < two["t"]]; c = [q for q in b if q not in z]; y = y + hh + H * (.05 if z else .022) if low else min(H * .86 - h2, chin + H * .09); hh = h2; (back if low else front).append(P.hero(two["show"], W * .14, y, W * .72, hh, T2(wall if low else .15) if two["script"] or fat else lite if low else L["light"], two["t"], two["d"], k=font(two)))
                 if z: front.append(row(z, y - H * .008, 58, lite if low else L["light"], center=True)[0])
@@ -567,8 +648,19 @@ def draw(P, s, i, proj):
         groups.append(cur)
         for q, g in enumerate(groups):
             j = P.id(); front.append(f'<g id="{j}">{row(g, y, z, lite if low else L["light"], center=True)[0]}</g>'); end = groups[q + 1][0]["t"] if q + 1 < len(groups) else t1; P.move(f"tl.set('#{j}',{{opacity:0}},{end:.3f});")
+    elif sil == "eyes":   # nothing but the face: the room falls away, one line under the chin, the sound goes low
+        z_ = min(1.9, max(1.4, W * .42 / max(1, hw / 1.3))); ey = top + (chin - top) * .52; tx, ty = min(0, max(W - W * z_, W / 2 - cx * z_)), min(0, max(H - H * z_, H * .4 - ey * z_)); s["near"] = (tx, ty, z_)
+        back.append(f'<rect x="-60" y="-60" width="{W + 120}" height="{H + 120}" fill="{L["dark"]}" opacity=".8"/>'); y = min(H * .84, max(H * .74, (chin * z_ + ty) + H * .1)); groups, cur = [], []
+        for w in ws:
+            if cur and (len(cur) == 4 or len(" ".join(q["show"] for q in cur + [w])) > 20): groups.append(cur); cur = []
+            cur.append(w)
+        groups.append(cur); inner = ""
+        for q, g in enumerate(groups):
+            j = P.id(); inner += f'<g id="{j}">{row(g, y, 92, L["light"], center=True)[0]}</g>'; end = groups[q + 1][0]["t"] if q + 1 < len(groups) else t1 + 1; P.move(f"tl.set('#{j}',{{opacity:0}},{end:.3f});") if q + 1 < len(groups) else None
+        front.append(f'<defs><linearGradient id="low{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{L["dark"]}" stop-opacity="0"/><stop offset="1" stop-color="{L["dark"]}" stop-opacity=".85"/></linearGradient></defs><g transform="scale({1 / z_:.5f}) translate({-tx:.1f} {-ty:.1f})"><rect x="-80" y="{H * .6:.0f}" width="{W + 160}" height="{H * .46:.0f}" fill="url(#low{i})"/>{inner}</g>')
+        P.cue(t0 + .08, "sub", P.voice("eyes") or "boom/deep", "keep")
     elif sil == "outline":
-        w = big[0]; h = H * .15; y = top - h - H * (.095 if post else .05) if low else min(H * .82 - h, max(chin + H * .05, H * .5)); front.append(P.hero(w["show"], W * .09, y, W * .82, h, word if chin > y else acc, w["t"], outline=True, k="serif" if w["script"] else "big"))
+        w = big[0]; h = H * .15; y = top - h - H * (.095 if post else .05) if low else min(H * .82 - h, max(chin + H * (.1 if pre else .05), H * .5)); front.append(P.hero(w["show"], W * .09, y, W * .82, h, word if chin > y else acc, w["t"], outline=True, k="serif" if w["script"] else "big"))
         if pre: front.append(row(pre, y - H * .02, 66, L["light"], center=True)[0])
         if post: front.append(row(post, y + h + H * .05, 66, L["light"], center=True)[0])
         P.cue(w["t"] + .26, "tick")
@@ -626,10 +718,10 @@ def draw(P, s, i, proj):
     elif sil == "panel":   # a piece of interface, only with what the plan says
         home = L
         if P.dark and not panels.night(L): home = {**L, "night": True, "accent": acc if bright(acc) > .35 else mix(acc, "#ffffff", .25) if sat(acc) > .14 else L["light"]}   # objects live in the dark, so panels do too: the film does not jump between white and black
-        bg, on_ = panels.ground(home); small = s["panel"] in ("toggle", "slider", "search", "comments", "counter", "progress"); top_ = H * (.26 if small else .17); z = fit(ws, 104, 2); said = row(ws, top_, z, L["light"] if panels.night(home) else L["dark"], center=True, hot=tone(home["accent"], on_)) if s.get("words_on", True) else ("", H * .13); y0 = max(H * .2, said[1] + H * .055)
+        bg, on_ = panels.ground(home); small = s["panel"] in SMALL_PANELS; top_ = H * (.26 if small else .17); z = fit(ws, 104, 2); said = row(ws, top_, z, L["light"] if panels.night(home) else L["dark"], center=True, hot=tone(home["accent"], on_)) if s.get("words_on", True) else ("", H * .13); y0 = max(H * .2, said[1] + H * .055)
         front.append(bg + '<g data-w="words">' + said[0].replace(' filter="url(#soft)"', "") + '</g><g data-w="panel">' + panels.draw(P, s, i, (60, y0, W - 120, (H * .72 if small else H * .83) - y0), home) + "</g>")
-    elif sil == "object":   # a solid thing comes out of its word
-        w = (big or ws)[0]; j, c, sh = P.id(), P.id(), P.id(); at = max(t0 + .06, w["t"] - .03); S = 1240; mid = H * .585; dk = L["dark"] if bright(L["dark"]) < .3 else mix(acc, "#000000", .82); q = ws.index(w); a, b = ws[:q], ws[q + 1:]; ink = L["light"] if bright(L["light"]) > .6 else "#ffffff"
+    elif sil == "object":   # a solid thing is there from the first moment, so the black is never empty; only a word made solid waits until it is spoken
+        w = (big or ws)[0]; j, c, sh = P.id(), P.id(), P.id(); at = max(t0 + .06, w["t"] - .03); at = max(.02, t0 - .12) if at - t0 < .5 or s["object"] != "words" else at; S = 1240; mid = H * .585; dk = L["dark"] if bright(L["dark"]) < .3 else mix(acc, "#000000", .82); q = ws.index(w); a, b = ws[:q], ws[q + 1:]; ink = L["light"] if bright(L["light"]) > .6 else "#ffffff"
         front.append(f'<rect x="-60" y="-60" width="{W + 120}" height="{H + 120}" fill="{dk}"/><g id="{j}"><circle cx="{W / 2}" cy="{mid:.0f}" r="{W * .62:.0f}" fill="url(#lamp)"/></g><g id="{sh}"><ellipse cx="{W / 2}" cy="{mid + 455:.0f}" rx="330" ry="44" fill="#000" opacity=".55" filter="url(#glow)"/></g></svg><canvas id="{c}" width="{S}" height="{S}" style="position:absolute;left:{(W - S) / 2:.0f}px;top:{mid - S / 2:.0f}px;visibility:hidden" data-layout-allow-overflow></canvas><svg class="v" viewBox="0 0 {W} {H}">')
         P.move(f"tl.fromTo('#{j}',{{opacity:.3,scale:.7,transformOrigin:'50% 50%'}},{{opacity:.8,scale:1,duration:.5,ease:'expo.out',immediateRender:false}},{at:.3f});tl.set('#{j}',{{opacity:.3,scale:.7,transformOrigin:'50% 50%'}},0);tl.fromTo('#{j}',{{x:-60}},{{x:60,duration:{max(.3, t1 - at):.2f},ease:'none'}},{at:.3f});tl.fromTo('#{sh}',{{opacity:0,scale:.2,transformOrigin:'50% 50%'}},{{opacity:1,scale:1,duration:.36,ease:'expo.out'}},{at:.3f});")
         said = " ".join(x["show"].lower() for x in ws); sign = {"text": w["show"]} if s["object"] == "flipboard" else {"text": "$" if "dollar" in said or "$" in said else "Rs" if re.search("rupe|rupay|paisa|paise|paisay", said) else "★"} if s["object"] == "coins" else {}   # nothing on an object that was not said
@@ -640,7 +732,7 @@ def draw(P, s, i, proj):
             g = P.id(); long = at - a[0]["t"] > .35; big_ = 230 if long else 76; z = fit(a, big_, 2); y0 = H * .5 if long else H * .125; got = row(a, y0, z, ink, center=True); front.append(f'<g id="{g}" data-w="before">{got[0]}</g>')
             if long: k = min(1, 76 / z); mid_ = (y0 + got[1]) / 2 - z * .35; P.move(f"tl.fromTo('#{g}',{{y:0,scale:1,svgOrigin:'{W / 2:.0f} {mid_:.0f}'}},{{y:{H * (.088 if got[1] == y0 else .1) - mid_:.0f},scale:{k:.3f},duration:.3,ease:'expo.out',immediateRender:false}},{at - .02:.3f});")
         if b: front.append('<g data-w="after">' + row(b, H * .885, fit(b, 92, 1), ink, center=True)[0] + "</g>")
-        P.cue(at, "object", *((THINGS[s["object"]][0], "keep") if s["object"] in THINGS else (s.get("sound") or "notify/pop", "keep")))
+        own = P.voice(s["object"], s.get("sound") or ""); P.cue(max(at, w["t"]), *(("object", own, "keep") if own else ("hit",)))
     elif sil in ("card", "torn"):
         m = s.get("media")
         if sil == "card" and not m: sys.exit(f"The 'card' shot \"{say}\" needs \"media\": a picture or clip.")
@@ -663,10 +755,13 @@ def draw(P, s, i, proj):
             for q, g in enumerate(groups):
                 txt = " ".join(w["show"] for w in g); ww = P.t.width(txt, "serif", z) + 80; x = (W - ww) / 2 + (-1) ** q * 40; yy = y + q * z * 1.5; j = P.id(); edge = lambda a, b, v: " ".join(f"L{a + (b - a) * e / 14:.0f} {v + rng.uniform(-9, 9):.0f}" for e in range(15)); body, _ = P.text(txt, "serif", z, x + 40, yy, L["dark"], g[0]["t"], .1, how="flat")
                 front.append(f'<g id="{j}"><g transform="rotate({(-3, 2.2, -1.4)[q % 3]} {W / 2} {yy:.0f})" filter="url(#soft)"><path d="M{x:.0f} {yy - z:.0f} {edge(x, x + ww, yy - z)} {edge(x + ww, x, yy + z * .36)}Z" fill="{L["light"]}"/>{body}</g></g>'); P.move(f"tl.fromTo('#{j}',{{x:{(-1) ** q * -700},rotation:{(-1) ** q * -14}}},{{x:0,rotation:0,duration:.34,ease:'expo.out'}},{g[0]['t'] - .04:.3f});"); P.cue(g[0]["t"] + .08, "slide", "slide/paper")
+    if s["shot"] in ON_PERSON - {"arc", "orbit", "band", "speech", "note"} and not low and L["shade"] not in ("none", "sticker") and not flat and front:   # light words on light clothes: a soft shade under them, never over the face
+        a, b = min(chin + H * .015, H * .9), min(chin + H * .1, H * .97); front.insert(0, f'<defs><linearGradient id="under{i}" gradientUnits="userSpaceOnUse" x1="0" y1="{a:.0f}" x2="0" y2="{H}"><stop offset="0" stop-color="{L["dark"]}" stop-opacity="0"/><stop offset="{(b - a) / (H - a):.2f}" stop-color="{L["dark"]}" stop-opacity=".44"/><stop offset="1" stop-color="{L["dark"]}" stop-opacity=".3"/></linearGradient></defs><rect x="-300" y="{a:.0f}" width="{W + 600}" height="{H - a + 300:.0f}" fill="url(#under{i})"/>')
+    for q, thg in enumerate(s.get("with") or []): props(P, s, q, thg, back, front, low)
     if flat: back.insert(0, f'<rect x="-300" y="-300" width="{W + 600}" height="{H + 600}" fill="{acc}" style="mix-blend-mode:multiply"/>')
     if L.get("beam") and s["shot"] in ON_PERSON: back.insert(0, beam(L, cx))
     if s.get("cut"): back.insert(0, f'<rect x="-300" y="-300" width="{W + 600}" height="{H + 600}" fill="{L["light"] if white else L["dark"]}" opacity="{.98 if white else .96}"/>')
-    elif s["shot"] in ON_PERSON and dim: back.insert(0, f'<defs><radialGradient id="room{i}" gradientUnits="userSpaceOnUse" cx="{cx:.0f}" cy="{(top + chin) / 2:.0f}" r="{H * .75:.0f}"><stop offset="{hw * (.2 if sil in CUT else .75) / H / .75:.2f}" stop-color="{L["dark"]}" stop-opacity="{.3 if sil in CUT else 0}"/><stop offset=".55" stop-color="{mix(L["dark"], acc, .28 if L["style"] == "studio" else .08)}" stop-opacity=".8"/><stop offset="1" stop-color="{L["dark"]}"/></radialGradient></defs><rect width="{W}" height="{H}" fill="url(#room{i})" opacity="{dim * 1.7:.2f}"/>')   # the light stays on the face
+    elif s["shot"] in ON_PERSON - {"eyes"} and dim: back.insert(0, f'<defs><radialGradient id="room{i}" gradientUnits="userSpaceOnUse" cx="{cx:.0f}" cy="{(top + chin) / 2:.0f}" r="{H * .75:.0f}"><stop offset="{hw * (.2 if sil in CUT else .75) / H / .75:.2f}" stop-color="{L["dark"]}" stop-opacity="{.3 if sil in CUT else 0}"/><stop offset=".55" stop-color="{mix(L["dark"], acc, .28 if L["style"] == "studio" else .08)}" stop-opacity=".8"/><stop offset="1" stop-color="{L["dark"]}"/></radialGradient></defs><rect width="{W}" height="{H}" fill="url(#room{i})" opacity="{dim * 1.7:.2f}"/>')   # the light stays on the face
     P.back.append((i, "".join(back))); P.front.append((i, "".join(front)))
 
 MEMORY = os.path.join(os.path.expanduser("~"), ".cache", "design-studio-looks.json")
@@ -689,7 +784,7 @@ def three_js():
     return lib
 def solid_js(P):   # drawn anew for every frame the renderer asks for
     if not P.things: return ""
-    return "const TH=[" + ",".join(f"[thing(document.getElementById('{c}'),'{n}',{json.dumps(o)}),{at:.3f},{a:.3f},{b:.3f}]" for c, n, at, a, b, o in P.things) + "];const TD=t=>TH.forEach(q=>{if(t>=q[2]&&t<=q[3])q[0](t-q[1])});window.addEventListener('hf-seek',e=>TD(e.detail.time));TD(window.__hfThreeTime||0);"
+    return "const TH=[" + ",".join(f"[()=>thing(document.getElementById('{c}'),'{n}',{json.dumps(o)}),{at:.3f},{a:.3f},{b:.3f}]" for c, n, at, a, b, o in P.things) + "];const TD=t=>TH.forEach(q=>{if(t>=q[2]&&t<=q[3])(q[4]=q[4]||q[0]())(t-q[1])});window.addEventListener('hf-seek',e=>TD(e.detail.time));TD(window.__hfThreeTime||0);"   # built when first needed: thirty objects cost nothing at the start
 def build(clip, plan_path, proj, given=None):
     plan = json.load(open(plan_path, encoding="utf-8-sig")); base = os.path.splitext(clip)[0] + ".words.json"
     if not os.path.isfile(base): sys.exit(f"{base} is missing. Run:  python words.py {clip} -o {base}")
@@ -724,8 +819,10 @@ def build(clip, plan_path, proj, given=None):
         side = (-1) ** i * W * .12; spot = lambda z, p: (min(0, max(W - W * z, ox * (1 - z) + p * (z - 1))), min(0, max(H - H * z, oy * (1 - z))), z)
         A, Z = spot(a, side), spot(b, -side)
         if cam in ("up", "down"): a = b = 1.09; A, Z = [(spot(1.09, 0)[0], -(H * .09) * q, 1.09) for q in ((.1, .8) if cam == "down" else (.8, .1))]
+        if s.get("near"):   # eye to eye: a jump, then slowly nearer still
+            tx, ty, zz = s["near"]; grow = lambda k: (min(0, max(W - W * zz * k, W / 2 - (W / 2 - tx) * k)), min(0, max(H - H * zz * k, H * .4 - (H * .4 - ty) * k)), zz * k); cam = "hold"; A, Z = grow(.97), grow(1.03)
         pos = lambda v: f"x:{v[0]:.1f},y:{v[1]:.1f},scale:{v[2]:.4f}"
-        swing = .02 if how == "cut" else min(.56 if how in SOFT else .34, room * .8); begin = 0 if i == 0 else t0 - swing * .45; settle = 0 if i == 0 else begin + swing; following = shots[i + 1] if i + 1 < len(shots) else None
+        swing = .02 if how == "cut" else .22 if s.get("near") else min(.56 if how in SOFT else .34, room * .8); begin = 0 if i == 0 else t0 - swing * .45; settle = 0 if i == 0 else begin + swing; following = shots[i + 1] if i + 1 < len(shots) else None
         leave = t1 if not following else t1 - .45 * (.02 if following["how"] == "cut" else min(.56 if following["how"] in SOFT else .34, min(following["t1"] - following["t0"], t1 - t0) * .8))
         if i: J(f"tl.fromTo('#cam',{{{pos(prev)}}},{{{pos(A)},duration:{swing:.3f},ease:'power3.inOut',immediateRender:false}},{begin:.3f});")
         else: J(f"tl.set('#cam',{{transformOrigin:'0 0'}},0);")
@@ -845,19 +942,19 @@ def try_thing(js):
     if not re.fullmatch(r"[a-z][a-z0-9_]*", n) or n in THINGS: sys.exit(f"'{n}' cannot be used as a name: small letters only, and not one of {' '.join(THINGS)}.")
     src = open(js, encoding="utf-8").read(); wild = [w for w in ("Math.random", "Date", "performance", "setTimeout", "requestAnimationFrame", "fetch", "http", "import", "eval") if re.search(r"\b" + re.escape(w) + r"\b", src)]
     if wild: sys.exit(f"Not allowed in an object (every frame must be the same each time, and nothing is loaded): {', '.join(wild)}")
-    d = tempfile.mkdtemp(prefix="thing"); lib = three_js(); shutil.copy(lib, d + "/three.min.js"); shutil.copy(os.path.join(HERE, "things.js"), d); shutil.copy(js, d + "/own.js"); T3 = (.12, .5, 1.2, 2.4); C3 = (("#d8432f", "#f3efe6", "#16161a", False), ("#2f7a63", "#f3efe6", "#16161a", False), ("#8c8c8c", "#f2f2f2", "#141414", True))
-    open(d + "/index.html", "w", encoding="utf-8").write(f"""<!doctype html><html><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="three.min.js"></script><script src="things.js"></script><script>window.ER='';window.onerror=(m,a,l)=>{{window.ER=m+' (line '+l+')'}}</script><script src="own.js"></script><style>*{{margin:0}}body{{background:#000}}canvas{{position:absolute;width:400px;height:400px}}#e{{position:absolute;color:#f00;font:22px Arial;width:1500px}}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1600" data-height="1200" data-fps="30"><div id="e"></div></div><script>window.__timelines={{main:gsap.timeline({{paused:true}}).to('#e',{{x:0,duration:1}})}};
-try{{{json.dumps(C3)}.forEach(([accent,light,dark,mono],r)=>{json.dumps(T3)}.forEach((t,c)=>{{const k=document.createElement('canvas');k.width=k.height=400;k.style.left=c*400+'px';k.style.top=r*400+'px';document.getElementById('root').append(k);thing(k,'{n}',{{accent,light,dark,mono}})(t)}}))}}catch(e){{window.ER=window.ER||String(e.stack||e)}}if(window.ER)document.getElementById('e').textContent='ERROR '+window.ER;</script></body></html>""")
+    d = tempfile.mkdtemp(prefix="thing"); lib = three_js(); shutil.copy(lib, d + "/three.min.js"); shutil.copy(os.path.join(HERE, "things.js"), d); shutil.copy(js, d + "/own.js"); T3 = (.12, .5, 1.2, 2.4, 3.05); C3 = (("#d8432f", "#f3efe6", "#16161a", False), ("#2f7a63", "#f3efe6", "#16161a", False), ("#8c8c8c", "#f2f2f2", "#141414", True))
+    open(d + "/index.html", "w", encoding="utf-8").write(f"""<!doctype html><html><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="three.min.js"></script><script src="things.js"></script><script>window.ER='';window.onerror=(m,a,l)=>{{window.ER=m+' (line '+l+')'}}</script><script src="own.js"></script><style>*{{margin:0}}body{{background:#000}}canvas{{position:absolute;width:400px;height:400px}}#e{{position:absolute;color:#f00;font:22px Arial;width:1500px}}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="2000" data-height="1200" data-fps="30"><div id="e"></div></div><script>window.__timelines={{main:gsap.timeline({{paused:true}}).to('#e',{{x:0,duration:1}})}};
+try{{{json.dumps(C3)}.forEach(([accent,light,dark,mono],r)=>{json.dumps(T3)}.forEach((t,c)=>{{const k=document.createElement('canvas');k.width=k.height=400;k.style.left=c*400+'px';k.style.top=r*400+'px';document.getElementById('root').append(k);thing(k,'{n}',{{accent,light,dark,mono,fixed:true}})(t)}}))}}catch(e){{window.ER=window.ER||String(e.stack||e)}}if(window.ER)document.getElementById('e').textContent='ERROR '+window.ER;</script></body></html>""")
     if subprocess.run(["node", "--check", js], capture_output=True, shell=False).returncode: sys.exit("It is not valid JavaScript:\n" + subprocess.run(["node", "--check", js], capture_output=True).stderr.decode(errors="replace")[:600])
     frames("snapshot", d, "--at", "0.5"); got = [os.path.join(r, f) for r, _, fs in os.walk(d) for f in fs if re.search(r"-at-[\d.]+s\.png$", f)]; im = picture(got[0]); out = js[:-3] + ".jpg"; cv2.imencode(".jpg", im)[1].tofile(out); cell = lambda r, c: im[r * 400:r * 400 + 400, c * 400:c * 400 + 400].astype(int)
     red = (im[:, :, 2] > 200) & (im[:, :, :2].max(2) < 40)
     if red[:120].sum() > 150 and max(cell(1, 2).max(), cell(2, 2).max()) < 60: bad.append("it stops with an error, written in the picture")
     else:
-        for c in (1, 2, 3):
+        for c in (1, 2, 3, 4):
             q = cell(0, c).max(2) > 26; fill = q.mean()
             if fill < .06: bad.append(f"at {T3[c]} s it is nearly invisible ({fill * 100:.0f}% of the picture)")
             if q[:3].any() or q[-3:].any() or q[:, :3].any() or q[:, -3:].any(): bad.append(f"at {T3[c]} s it is cut off: keep it within 2.6 units, centred")
-        if abs(cell(0, 2) - cell(0, 3)).mean() < .8: bad.append("it stands still: move something in tick(t)")
+        if max(abs(cell(0, x) - cell(0, y)).mean() for x, y in ((2, 3), (3, 4), (2, 4))) < 1.2: bad.append("after its first second it stands still: let it do what the real thing does, again and again (again(), hump() in tick(t)), large enough for a phone")
         if abs(cell(0, 2) - cell(1, 2)).mean() < .8: bad.append("it ignores the film's colours: use m.accent, m.body, m.dark, m.metal, m.deep, not your own")
         g = cell(2, 2); 
         if np.percentile((g.max(2) - g.min(2))[g.max(2) > 60] if (g.max(2) > 60).any() else [0], 90) > 40: bad.append("it stays colourful in a black and white film: use only the materials in m")
@@ -876,12 +973,12 @@ def judge(film, shots, total, dur, said):
     if f["still"] > 15: bad.append(f"the picture stands still {f['still']:.0f}% of the time (under 12% is good)")
     bad += [f"sound at {x.split()[0]} s is hidden under the voice" for x in said.splitlines() if "HIDDEN" in x][2:]   # one or two are normal
     if abs(f["T"] - total) > .3: bad.append(f"the film is {f['T']:.1f} s, expected {total:.1f} s")
-    cap = cv2.VideoCapture(film); ims = []
-    for t in [still(s) for s in shots] + ([total - .6] if total > dur else []):
-        cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, im = cap.read()
-        if ok: ims.append(cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA))
-    ims += [np.zeros((480, 270, 3), np.uint8)] * (-len(ims) % 7); out = os.path.splitext(film)[0] + ".check.jpg"; cv2.imencode(".jpg", np.vstack([np.hstack(ims[i:i + 7]) for i in range(0, len(ims), 7)]))[1].tofile(out)
-    print(("NOT READY, look at:\n- " + "\n- ".join(bad) if bad else "PASSED: no felt cuts, nothing stands still, sounds are heard.") + f"\nOne picture of every shot: {out}. Look at it once: does each word read, is the face free?"); return 0
+    cap = cv2.VideoCapture(film); ims = []; step = max(.5, total / 120); wide = 12
+    for q in range(int(total / step)):   # the whole film in one picture, twice a second, for the harsh review
+        cap.set(cv2.CAP_PROP_POS_MSEC, (q + .5) * step * 1000); ok, im = cap.read()
+        if ok: im = cv2.resize(im, (180, 320), interpolation=cv2.INTER_AREA); cv2.rectangle(im, (0, 0), (50, 18), (0, 0, 0), -1); cv2.putText(im, f"{(q + .5) * step:.1f}", (4, 14), cv2.FONT_HERSHEY_SIMPLEX, .45, (255, 255, 255), 1, cv2.LINE_AA); ims.append(im)
+    ims += [np.zeros((320, 180, 3), np.uint8)] * (-len(ims) % wide); out = os.path.splitext(film)[0] + ".check.jpg"; cv2.imencode(".jpg", np.vstack([np.hstack(ims[i:i + wide]) for i in range(0, len(ims), wide)]))[1].tofile(out)
+    print(("NOT READY, look at:\n- " + "\n- ".join(bad) if bad else "PASSED: no felt cuts, nothing stands still, sounds are heard.") + f"\nThe whole film, twice a second: {out}. Now the harsh review (keep-it-right.md): name the five weakest places with their times."); return 0
 def colours(clip):
     import cv2; cap = cv2.VideoCapture(clip); n = cap.get(7); px = []
     for q in (.1, .35, .6, .85):
@@ -933,8 +1030,8 @@ if __name__ == "__main__":
     if a.do == "try":
         import cv2; rows = []; plan = json.load(open(a.plan, encoding="utf-8-sig")); here = os.path.dirname(os.path.abspath(a.plan)); names = a.looks.split(","); cut = a.cutout; done = None
         for k in names:
-            st, _, n = k.partition(":"); proj = os.path.join(a.proj, st + n); os.makedirs(proj, exist_ok=True); keep = {q: v for q, v in (plan.get("look") or {}).items() if q == "logo"}; pp = os.path.join(here, f".try-{st}{n}.json")
-            json.dump({**plan, "look": {**keep, "style": st, **({"palette": int(n)} if n else {})}}, open(pp, "w", encoding="utf-8"), ensure_ascii=False)
+            st, _, n = k.partition(":"); proj = os.path.join(a.proj, st + n); os.makedirs(proj, exist_ok=True); logo = {q: v for q, v in (plan.get("look") or {}).items() if q == "logo"}; pp = os.path.join(here, f".try-{st}{n}.json")
+            json.dump({**plan, "look": {**logo, "style": st, **({"palette": int(n)} if n else {})}}, open(pp, "w", encoding="utf-8"), ensure_ascii=False)
             if done and not cut and os.path.isdir(os.path.join(done, "assets/cut")): shutil.copytree(os.path.join(done, "assets/cut"), os.path.join(proj, "assets/cut"), dirs_exist_ok=True)   # the person is cut out once
             try: shots, total, dur, look = build(a.clip, pp, proj, cut)
             finally: os.remove(pp)
@@ -944,8 +1041,9 @@ if __name__ == "__main__":
     shots, total, dur, look = build(a.clip, a.plan, a.proj, a.cutout)
     if a.do == "stills":
         import cv2; ims = shoot(a.proj, [still(s) for s in shots] + ([round(total - .6, 2)] if total > dur else []))
-        n = 6; ims += [np.zeros((576, 324, 3), np.uint8)] * (-len(ims) % n); out = os.path.join(a.proj, "stills.jpg"); keep(out, np.vstack([np.hstack(ims[i:i + n]) for i in range(0, len(ims), n)])); print(f"Stills, in order: {out}")
+        n = 6; ims += [np.zeros((576, 324, 3), np.uint8)] * (-len(ims) % n); out = os.path.join(a.proj, "stills.jpg"); keep(out, np.vstack([np.hstack(ims[i:i + n]) for i in range(0, len(ims), n)])); print(f"Stills, in order: {out}\nNow the harsh review (keep-it-right.md), before any render: the five weakest shots, repaired together.")
     else:
+        import sound; sound.cues(os.path.join(a.proj, "cues.txt"))   # a mistake in the sound list is found now, not after the render
         import proof; wrong = proof.proof(a.proj, shots, total, still, FULL)   # played in the browser first: seconds instead of a whole render
         if wrong is None: print("  LOOK: the test before the render could not run (no Chrome or Edge answered)")
         for t, k, i, say in wrong or []: print(f"  LOOK: {t:.2f} s, into shot {i + 1} ({shots[i]['shot']}): {say}")

@@ -8,9 +8,33 @@ When someone names a thing, a solid, lit thing can arrive on that word. It is dr
 2. **A ready object.** `python scripts/edit.py thing` lists all names and the words that call them. In the plan: `{"say": "I looked at the *clock*", "shot": "object"}`. The word finds its object; `"object": "clock"` names it when the word does not.
 3. **The word itself, solid:** `{"say": "it was *free*", "shot": "object", "object": "words"}`. For one short word that carries the film, eight letters at most. Not for Urdu, Arabic or Hindi letters.
 4. **A new object made of code**, when a clear, physical thing matters to the story and is not in the list (a tower, a tool, a shoe). See below.
-5. **Otherwise nothing.** The word alone in a strong shot is better than an object that almost fits. Feelings and ideas have no object unless the list has one.
+5. **An idea needs a picture too.** Choose the thing everyone connects with it: skill = tools, opportunity = a door that opens, being stuck = a lock, focus = a target, value = a diamond, learning = a graduation cap. If nothing fits at a glance, the word alone in a strong shot.
 
-`draft` already puts in at most three, each once. Keep to two to four in a film, never two in a row, and never one that only decorates.
+## How many: as many as the film can use
+
+**There is no limit.** The old rule "two to four in a film" made films that were boring for fifteen seconds at a time. Now:
+
+- **The first object stands there within the first second**, the next ones follow at once. The opening decides whether anyone stays.
+- **No stretch longer than about 3 seconds without something solid or a panel.** Go through the plan before rendering and fill every gap.
+- Lists get their things one by one ("jack of all trades": camera, palette, microphone, tools), and may lose them again: `"off": "none"` makes them fall on that word.
+- **Not always one left, one right.** That is a template by the fourth time. Change it: one large thing alone (`"top"`, or `"size": 1.4`), two at different heights (`left` + `lowright`, `lowleft` + `topright`), four corners for a list.
+- **A black screen is never empty.** The object is there from the first frame by itself; only a word made solid waits until it is spoken, so give the words before it to the shot before.
+- Search, slider, counter and other small panels have room below: `"with"` puts one or two things there.
+- **Things act for as long as they are seen**, not once at the start: the phone rings again, the camera turns and flashes, the brush takes the next colour and paints, leaves turn, the clock rattles. While people read the words they miss the first time.
+- **Bring things back with a meaning.** What fell at the start can return where the story picks it up. Otherwise do not show the same object again.
+- Every one belongs to a word that is said. Full screen for the few that carry the story, beside the person for all others.
+
+## Beside the person, in the room
+
+Any shot with the person in it takes `"with"`:
+
+```json
+{"say": "Jack of all *trades* master of none", "shot": "orbit", "with": [
+  {"object": "camera", "at": "topleft", "on": "jack", "off": "none"},
+  {"object": "tools", "at": "lowright", "on": "trades", "off": "none"}]}
+```
+
+`at`: left right (beside the head) topleft topright top (above, behind the hair) lowleft lowright (before the body). `on`: the word it arrives with, `off`: the word it falls on. `size` 1 is a third of the width, `wait` some seconds later, `dx` `dy` move it by a share of the picture. `"object": "words", "text": "?"` makes a sign solid. They stand behind the person, float, and cast a shadow by themselves. Look at `stills`: none may cover the face, the hands or a word.
 
 ## What it always does by itself
 
@@ -24,10 +48,12 @@ Only for a solid thing with a shape everyone knows. Look at real pictures of it 
 
 ```js
 addThing('rocket', (m, o) => {
-  const {T, V, put, round, slab, bars, ease, spring} = THING_KIT, g = new T.Group();
+  const {T, V, put, round, slab, bars, ease, spring, again, hump} = THING_KIT, g = new T.Group();
   put(g, round([[0, -.85], [.42, -.4], [.44, .1], [.16, 1], [0, 1.2]]), m.body);   // turned round its middle: [radius, height]
   put(g, slab(.5, .3, .1, .04), m.accent, 0, -.5, .4);                             // a soft-edged block: width, height, depth, corner
   return {g, tick(t) { g.position.y = Math.sin(t * 3) * .07; }};                    // t = seconds since it arrived
+// It must do what the real thing does, again and again: again(t, .4, 1.3) = seconds since the action last began (first at .4 s, then every 1.3 s),
+// hump(h, .6) = up and down once within .6 s. e.g. g.rotation.z = Math.sin(t * 80) * .07 * hump(again(t, .4, 1.3), .6)   rings. The test refuses a thing that stands still after its first second
 });
 ```
 
@@ -45,7 +71,7 @@ When the line is about a message, order, search, price, growth, list, place, yea
 
 - **Every text and number in it was spoken or given by the user.** A chart needs real values, a chat needs real messages, a price card needs both prices. If you do not have them, choose another panel or shot. Never fill one with likely numbers; ask, or leave it out. The editor stops when something needed is missing.
 - Give it the time `check` asks for (1.2 to 2.2 s): put more of the sentence in the shot.
-- Each kind once in a film, the map above all. Objects and panels together: about one for every four or five seconds, never two full-screen shots of the same kind in a row.
+- Each kind once in a film, the map above all. Never two full-screen shots of the same kind in a row.
 - `"words_on": false` hides the spoken line when the panel already says it.
 - No real app's name, logo or exact look. It is a clean panel in the film's own colours.
 
