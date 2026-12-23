@@ -28,7 +28,9 @@ It always replies in English, whatever language you write in.
 
 ## Updates
 
-Updates arrive by themselves. Claude checks a few minutes after your first message, and the new version is ready the next time you open it.
+Updates arrive by themselves. Claude checks a few minutes after your first message, and the new version is ready the next time you open it. The installer switches this on.
+
+To update at once, run `claude plugin update design-studio@design-studio` in a terminal, then open Claude again.
 
 ## Credits
 

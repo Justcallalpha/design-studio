@@ -116,6 +116,9 @@ function Enable-AutoUpdate($Path) {
         Set-Key $markets $MarketplaceName (New-Object PSObject -Property @{ source = $source })
     }
     Set-Key $markets.$MarketplaceName 'autoUpdate' $true
+    # The Claude desktop app switches plugin updates off. This is Claude's own switch to keep them on.
+    if (-not $settings.env) { Set-Key $settings 'env' (New-Object PSObject) }
+    Set-Key $settings.env 'FORCE_AUTOUPDATE_PLUGINS' '1'
 
     $json = ConvertTo-Json -InputObject $settings -Depth 100
     $null = ConvertFrom-Json -InputObject $json -ErrorAction Stop
@@ -186,6 +189,7 @@ else {
 Write-Step '4. Turning on automatic updates'
 if ($DryRun) {
     Write-Plan "set extraKnownMarketplaces.$MarketplaceName.autoUpdate to true in $SettingsPath"
+    Write-Plan 'set env.FORCE_AUTOUPDATE_PLUGINS to 1 there, so updates also reach the desktop app'
     Write-Plan 'keep every other setting as it is'
 }
 else {
