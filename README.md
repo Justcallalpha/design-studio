@@ -13,7 +13,11 @@ It backs up your Claude settings before changing them.
 
 ## Start
 
-Say what you want:
+1. Close Claude completely and open it again.
+2. Open **Code** in Claude and choose a folder for your work. For a video, put the file in that folder first.
+3. Say what you want in plain words. No commands are needed. A small poster is a good first try.
+
+You need Windows and a Claude plan that includes Claude Code. Examples:
 
 - "Make me a poster for my exhibition"
 - "Make me a website for a small bakery"
