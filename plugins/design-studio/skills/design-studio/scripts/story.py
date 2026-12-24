@@ -109,7 +109,7 @@ def skin(f, n):
 def join(a):
     book, st, P = plan(a.story); out = os.path.abspath(a.out)
     if any(os.path.normcase(out) == os.path.normcase(os.path.abspath(c["file"])) for c in book["clips"]) or os.path.isfile(out) and not os.path.isfile(out[:-4] + ".joins.json"): sys.exit(f"{out} exists already. Choose another name; originals are never replaced.")
-    tmp = os.path.join(a.story, "pieces"); os.makedirs(tmp, exist_ok=True); W, H = SIZE[a.shape]; words, joins, segs, at = [], [], [], 0.0
+    tmp = os.path.join(a.story, "pieces"); os.makedirs(tmp, exist_ok=True); W, H = SIZE[a.shape]; words, joins, segs, at, jumps = [], [], [], 0.0, []
     opt = types.SimpleNamespace(max_pause=a.max_pause, keep_fillers=False, fillers=a.fillers, shape=a.shape, video=None); clips.a = opt; runs = []
     for p in P:   # neighbours from one clip are one piece, so nothing is cut that need not be
         if runs and runs[-1]["clip"] == p["clip"] and 0 <= p["t"][0] - runs[-1]["parts"][-1][1] < 1.2: runs[-1]["parts"][-1][1] = p["t"][1]; runs[-1]["beats"].append(p["beat"]); continue
@@ -123,7 +123,7 @@ def join(a):
         n = round(info(f)["dur"] * 30); x = np.frombuffer(run("-v", "error", "-i", f, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-").stdout, "<i2"); lv = clips.levels(x, 16000) if len(x) > 400 else np.zeros(1) - 90
         segs.append(dict(f=f, n=n, loud=float(np.percentile(lv, 85)), rgb=skin(f, n), talk=r["talk"], clip=r["clip"])); words += [dict(text=q["text"], start=round(q["start"] + at, 3), end=round(q["end"] + at, 3)) for q in w]
         if i: joins.append(dict(t=round(at, 3), into=r["beats"][0], clip=r["clip"], same_camera=r["clip"] == runs[i - 1]["clip"]))
-        at += n / 30
+        jp = f[:-4] + ".jumps.json"; jumps += [round(at + t, 3) for t in json.load(open(jp, encoding="utf-8"))] if r["talk"] and os.path.isfile(jp) else []; at += n / 30
     ref = np.median([s["loud"] for s in segs if s["talk"]] or [-20]); most = max({s["clip"] for s in segs}, key=lambda c: sum(s["n"] for s in segs if s["clip"] == c)); base = [s["rgb"] for s in segs if s["clip"] == most and s["rgb"] is not None]; base = np.mean(base, axis=0) if base else None; g = []; fc = ""
     for i, s in enumerate(segs):
         db = float(np.clip(ref - s["loud"], -10, 12)) if s["talk"] else -8.0; k = np.clip(base / np.maximum(s["rgb"], 8), .9, 1.12) if s["clip"] != most and base is not None and s["rgb"] is not None and not a.keep_colour else np.ones(3)
@@ -133,7 +133,7 @@ def join(a):
     fc += "".join(g) + f"concat=n={len(segs)}:v=1:a=1[v][a0];[a0]alimiter=limit=0.9:level=0[a]"; ins = [x for s in segs for x in ("-i", s["f"])]
     q = run("-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "-g", "30", "-threads", "6", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out)
     if q.returncode: sys.exit(q.stderr.decode(errors="replace")[-600:])
-    save(out[:-4] + ".words.json", words); save(out[:-4] + ".joins.json", joins)
+    save(out[:-4] + ".words.json", words); save(out[:-4] + ".joins.json", joins); save(out[:-4] + ".jumps.json", jumps)
     if a.shape == "vertical" and at <= 150:
         import edit; edit.cut_ahead(out); print("The person is being cut out in the background; write the plan meanwhile (edit.py draft).")
     print(f"\n{out}: {at:.1f} s from {len({r['clip'] for r in runs})} clips in {len(runs)} pieces\nPieces meet at: {', '.join(f'''{j['t']:.2f}''' for j in joins) or 'nowhere'}. Start a new shot in plan.json at each of these, or the jump is seen.\nThe text: {' '.join(w['text'] for w in words)}")

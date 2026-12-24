@@ -1,6 +1,6 @@
 # Words, camera, cuts and sound together
 
-What 40 finished films do, each compared frame by frame (about 30,000 frames; camera and sound measured by computer). **(M)** = measured. The rest was seen. Technique only: never copy anyone's words, mark or pictures.
+What 40 finished films do, each compared frame by frame (about 30,000 frames; camera and sound measured by computer). **(M)** = measured. The rest was seen. Technique only: never copy anyone's words, mark or pictures. These films are quick and made for a feed; for a calm film read the table "choose the pace" in `video.md` first.
 
 The main thing: **voice, word, camera and sound are one event.** The word appears as it is spoken, the camera is already moving toward it, one small sound lands with it. When one of the four comes alone, it feels cheap.
 
@@ -30,7 +30,6 @@ They decide whether anyone sees the rest, so **the biggest things go there**, no
 - The first full change of world (a solid object alone on the screen, a solid word) within the **first 3 seconds**, on the first strong word.
 - Then another about every 4-5 seconds until second 15, always **between** shots of the person. The jump between face and other world is the surprise; objects without the face in between tire just as fast as a face alone.
 - No two of these openings alike: a solid object, eye to eye, a solid word, a panel.
-- `edit.py check` says `LOOK` when the opening is late or goes flat. Repair that first.
 
 ## Eye to eye
 
@@ -52,7 +51,7 @@ Shot `eyes`: the room goes dark, everything falls away, the camera jumps to the 
 
 ## What is written
 
-- Only what is being said, 1 to 4 words at a time. Nobody reads a sentence and listens to it.
+- 1 to 4 words at a time, only what is being said. Nobody reads a sentence and listens to it.
 - The big word is a noun, a verb or a number. Never "the", "very" or "really".
 - Not A but B: A is crossed out in front of the viewer, B takes its place.
 - Three things: three objects or cards arriving one by one, not three lines of text.
@@ -88,7 +87,7 @@ Shot `eyes`: the room goes dark, everything falls away, the camera jumps to the 
 
 ## Where sounds go
 
-(M, in the 19 films where the effects could be told from voice and music): about one a second. **Only a quarter belong to a cut. Another quarter land with a clear change inside a scene, and half go with small things**: a word arriving, a card touching, a line being drawn, a hand moving. And only one cut in three has a sound of its own that stands out. So a whoosh on each cut and nothing between is exactly the wrong way round.
+(M, in the 19 films where the effects could be told from voice and music): about one a second. **Only a quarter belong to a cut. Another quarter land with a clear change inside a scene, and half go with small things**: a word arriving, a card touching, a line being drawn, a hand moving. And only one cut in three has a sound of its own that stands out. A whoosh on each cut and nothing between is the wrong way round.
 
 - **On words**: the hit word gets the weight (low, short). Other words get a tick or a soft tap, not all of them.
 - **On things**: the sound of the material. Paper rustles, glass rings, a key clicks.
@@ -96,12 +95,9 @@ Shot `eyes`: the room goes dark, everything falls away, the camera jumps to the 
 - Around a cut most sounds begin between .09 s before and .05 s after. Late is worse than early.
 - **A rise before the turn, then nothing** for a quarter of a second, then the hit. Silence is what makes it big.
 - More sounds in the fast parts, almost none under the honest line.
-- No sound twice in a film; `sound.py mix --world` takes care of it and of the levels.
 
 ## Last look
 
 Watch it once without sound: is the story still clear? Listen once without picture: does it have a shape, or is it evenly busy? Then step through the three fastest seconds: at every point one thing leads the eye, and nothing arrives out of nowhere.
 
-## Objects that arrive on their word
-
-Someone says "clock" and a real, lit, solid clock comes through the words before it. In a lively film this happens all the time: full screen for what the story turns on, beside the person for everything else, from the first second on. Each object does its own small thing: hands turn, days are ringed, a watch closes layer by layer. All of it, how to choose and how to make a new one: `references/objects.md`.
+Things that arrive on their word (a solid clock on "clock"): `objects.md`.

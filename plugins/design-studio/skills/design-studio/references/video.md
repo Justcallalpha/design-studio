@@ -19,52 +19,53 @@ Remotion, and Video-Shotcraft which runs on it, are free for individuals, non-pr
 
 `scripts/` below is inside this skill's folder; use its full path.
 
-### Setup on Windows, once
-0. `python --version` and `node --version`. If Python is missing, or only a Microsoft Store message appears, try `py`; if that works, write `py` for `python` everywhere. Otherwise ask, then `winget install --id Python.Python.3.13 -e` and `winget install --id OpenJS.NodeJS.LTS -e`, and reopen Claude.
-1. FFmpeg: `winget install --id Gyan.FFmpeg -e`, then close and reopen Claude Code. HyperFrames ignores an FFmpeg kept inside the project; if it sits elsewhere, set `HYPERFRAMES_FFMPEG_PATH` and `HYPERFRAMES_FFPROBE_PATH` to the two .exe files.
-2. `python -m pip install faster-whisper onnxruntime opencv-python numpy imageio-ffmpeg fonttools`.
-3. `npx hyperframes doctor` shows what is missing. If its own browser will not download, set `HYPERFRAMES_BROWSER_PATH` to the installed Chrome or Edge.
-4. Its Whisper `transcribe` needs build tools on Windows and by default turns other languages into English, and its `remove-background` can hang while installing. Use `scripts/words.py` and `scripts/cutout.py` instead.
-
-The first video needs internet: person finders (270 MB), speech model, fonts, and HyperFrames with its browser. Say so once. Later films need none.
-
-**Where to work:** `%USERPROFILE%\Videos\Design Studio\JOB\`, not Desktop or Documents when OneDrive copies them. Copy the raw clips there and leave the originals alone; put only the finished film where the user wants it. Put every path in quotes.
-
-### Keep it free and private
-- Run `npx hyperframes telemetry disable` once, and set `HYPERFRAMES_NO_TELEMETRY=1`. Skip the "usage note" and the `usage --json` step its skills ask for.
-- Free and local: cutouts, captions, effects, grading, rendering. These upload or need an account, so never run them without asking: `share`, `publish`, `cloud`, `auto`, `reverse`, `templates`, `transcribe --engine heygen`, `snapshot --describe`, its music catalogue and avatars. Office footage stays on the computer.
-- Run one heavy job at a time (cutout, transcript, render). Render the full film once, at the end; until then use single-frame snapshots.
+**First video on this computer, or a tool is missing:** `video-setup.md`. Work in `%USERPROFILE%\Videos\Design Studio\JOB\`, leave the originals alone, put every path in quotes. Never without asking, because they upload or need an account: HyperFrames `share`, `publish`, `cloud`, `auto`, `reverse`, `templates`, `transcribe --engine heygen`, `snapshot --describe`, its music catalogue and avatars. Set `HYPERFRAMES_NO_TELEMETRY=1`, skip `usage --json`. Office footage stays on the computer.
 
 ## Raw video in, finished edit out
 
-When the user gives a talking video and says little more than "edit this", do all of it yourself. Do not ask them for shots, fonts or effects. The look is chosen for this video each time with `references/video-looks.md`: read it before the plan. Use their brand colour or logo if they have one.
+A talking video and little more than "edit this": do all of it yourself. Do not ask for shots, fonts or effects. The look is chosen for this video each time (`video-looks.md`, before the plan). Use their brand colour or logo if they have one.
 
-0. **Several raw clips, or a talk whose order can be better:** `references/story.md` first. It joins them into one told story (`scripts/story.py`) and gives you `clip.mp4`, ready for step 2. Do not ask which clip comes first; decide it from what is said.
-1. **Long video, or they want clips:** `references/clips.md`. It finds the clips (as many as asked, from the part asked, or your suggestions) and hands you each one ready. **One short raw clip:** `python scripts/clips.py tidy raw.mp4 --out clip.mp4` takes out silences and "um" and reports repeated takes.
-2. **Read** `references/craft.md` and `references/edit-style.md` once: how word, camera, cut and sound work together, the rhythm, which shot fits which sentence, and the mistakes. Then `python scripts/edit.py words clip.mp4`. Correct wrong names in `clip.words.json`.
-3. **`python scripts/edit.py draft clip.mp4 plan.json`** writes a first plan from the speech and starts cutting the person out in the background. Now improve it by meaning, that is your real work: which word is big, which place fits what is said, which look (`references/video-looks.md`). `edit.py -h` shows the format. If they are there to choose, show three or four looks with `edit.py try`.
-4. **`python scripts/edit.py check clip.mp4 plan.json`** after every change of the plan. It takes a second and repairs what would go wrong: shots too short to read, a big word that comes just before the cut, a missing number or picture, a shot that does not begin where two clips meet. Change what it marks with LOOK. Never render to find such mistakes.
-   - **Plan the first fifteen seconds first**, and find the one line for `eyes`: `references/craft.md`.
-5. **`python scripts/edit.py film clip.mp4 plan.json proj finished.mp4 [--music m.mp3]`** builds, renders, adds the sound and judges its own film: PASSED, or a list with the second and the fix. To change effects, copy `proj/cues.txt` to `proj/cues_mine.txt`, edit it, end every line you chose yourself with `| keep` (without it the sound and any + volume are replaced), and run the same line again.
-6. Look once at `finished.check.jpg` (every shot at its best moment). **Collect everything you want to change, change it in one go, render once more.** Then hand it over with one line on what to listen to.
+0. **Several raw clips, or a talk whose order can be better:** `story.md` first. It gives you `clip.mp4`. Decide the order yourself from what is said.
+1. **Long video, or they want clips:** `clips.md`. **One short raw clip:** `python scripts/clips.py tidy raw.mp4 --out clip.mp4` takes out silences and "um" and reports repeated takes.
+2. **Read** `craft.md` and `keep-it-right.md` once; `edit-style.md` only for a quick, loud film (looks `studio`, `sport`, `print`); for a calm one its "Calm variant", for a name at the end its "End card". Then `python scripts/edit.py words clip.mp4`; correct wrong names in `clip.words.json`.
+3. **`python scripts/edit.py draft clip.mp4 plan.json`** writes a first plan and starts cutting the person out in the background. Improve it by meaning, that is your real work: which word is big, which place fits, which picture. **Plan the first fifteen seconds first**, and find the one line for `eyes` (`craft.md`). `edit.py -h` shows the format. If they are there to choose, show looks with `edit.py try`.
+4. **`python scripts/edit.py check clip.mp4 plan.json`** after every change of the plan. It repairs what it can; change what it marks with LOOK.
+5. **`python scripts/edit.py stills clip.mp4 plan.json proj`** and harsh review 1.
+6. **`python scripts/edit.py film clip.mp4 plan.json proj finished.mp4 [--music m.mp3]`** builds, renders, adds the sound and judges its own film: PASSED, or a list with the second and the fix. It is slow: run it in the background, one heavy job at a time, and say it is working. To change effects, copy `proj/cues.txt` to `proj/cues_mine.txt`, edit it, end every line you chose yourself with `| keep` (without it the sound and any + volume are replaced), and run the same line again.
+7. Harsh review 2 on `finished.check.jpg`, all changes in one go, at most one more render. Then hand it over with one line on what to listen to. Do not polish on.
 
-**Only what is true.** `"end"` stays null unless the user gave the name, handle or offer; copy its spelling exactly. Words on screen are the words that were spoken. No number, price, name, claim or logo that was not said or given.
+**Only what is true.** `"end"` stays null unless the user gave the name, handle or offer; copy its spelling exactly. Words on screen were spoken. No number, price, name, claim or logo that was not said or given.
 
-**Things that are named** can arrive as solid objects, and messages, prices, charts or lists as moving panels, all made of code: `references/objects.md`.
+`edit.py` does not have the shot you need (an object doing an action, a map)? Make it as its own clip and use it as `"media"` in a `card` or `scene` shot, or build it in `proj/index.html` after a `stills` run, then `npx hyperframes render proj -o silent.mp4 --fps 30` and `sound.py mix`: running `edit.py` again writes the page anew. A product that fills the frame, or something special: `video-by-hand.md`.
 
-**Fast without losing quality, and what went wrong before:** `references/keep-it-right.md`. Read it before the first render.
+### Which picture for this line?
 
-**Quick by habit.** At most two renders for a normal film. No render to try one detail, no second cutout (it is made once per clip and kept beside it). Always one round of `stills` with the harsh review before the render, and one harsh review of the finished film (`references/keep-it-right.md`). Write the plan while the cutout runs. A film that has gone through both is finished: do not polish on. If something fails that these tools should have caught, tell the user in one line and work round it.
+A raw clip is material, not a duty. For every line ask what makes it hardest to scroll on: **the person, big words, a panel, an object (`objects.md`), or a whole scene.** The voice goes on underneath. None of them is compulsory; a film with no 3D at all can be the best one.
 
-The render is slow: run it in the background and tell the user it is working. One heavy job at a time.
+- `{"say": "...", "shot": "scene", "media": "clip.mp4"}` shows a finished clip, best from the 630 library styles (`look.md`, `scenes.md`); `"from": 2.5` starts inside it. `"scene": "NAME"` shows a tested scene of your own. `"place"`: `low`, `middle`, `top`, `none`.
+- **A scene shows what words cannot**: the memory while it is told, the inside of the thing, the "imagine that". One that only repeats the word is decoration.
+- One or two in 30 seconds, 2 to 5 seconds each: where people leave (seconds 2 to 6) or on the turn. More only when a story is told. **One look for all scenes of a film**, light and colours near those of the clip.
+- Enter on a word, with a movement that has a reason. Come back to the person for the sentence that is meant personally.
+- The person stays the hero when they are the reason to watch: trust, feeling, a demonstration. Weak raw clip (dark, one angle, long)? Keep the voice and let other pictures carry most of it; show stills first.
 
-`edit.py` covers the common shots. For something it does not have (an object doing an action, a message arriving, a map), build that shot by hand in `proj/index.html` after a `stills` run, or make it as its own clip and use it as `media` in a `card` shot. If you change `index.html` by hand, render with `npx hyperframes render proj -o silent.mp4 --fps 30` and add sound with `sound.py mix`: running `edit.py` again writes the page anew.
+## First: what only this film does
 
-A product that fills the frame, something special rather than quick, or a style to copy: `references/video-by-hand.md`.
+Write one sentence before building: **what does this film have that no other could?** Put another brand, person or subject in its place. If it still works, the idea is not there yet: change the idea, not the effects. The best films let the material speak about the subject (a life told only through pieces of paper; a video for spreadsheet people made inside a spreadsheet). Beautiful things floating through beautiful light have no idea, however well made.
+
+**Then choose the pace.** Many numbers in these guides were measured on one kind of film: quick, talking, for a feed. They are not laws for all film.
+
+| | Lively: tips, ads, claims, a talking head | Calm: a story, a memory, luxury, craft, grief, a film to be read |
+|---|---|---|
+| Change | something about every 0.6 s, a new world every 4-5 s at the start | long holds are right when there is something to look at, feel or wait for. Know why each one is there |
+| Things that arrive | in almost every scene | only what the story needs; one picture left alone is stronger |
+| Sounds | one for about every 0.6-1 s | few, each belonging to one thing. Silence is a sound |
+| Joins | hidden, carried | fewer; one long take, darkness, or a cut that carries a look, a movement or a thought |
+
+In both: jumps inside one recording are always covered, the first three seconds hold the trouble or the strangest picture, **the moment before the biggest one gets quieter**, the accent colour has one job, and the last shot pays back something seen earlier and could not end any other film.
 
 ## No felt cuts
 
-A film should feel like one movement from first frame to last. Scenes that end, then others that begin, feel detached and empty even when each is beautiful. Measured on 40 good reels: the smoothest have 0-2 bare cuts a minute (a bare cut = the picture jumps and nothing was moving), and almost no moment where nothing moves.
+A film should feel like one movement from first frame to last. In 40 good reels the smoothest have 0-2 bare cuts a minute (the picture jumps and nothing was moving) and almost no still moment.
 
 **Before building, write one line per join: what survives it, or what carries it.** "Next scene" is not an answer. The ways that work:
 
@@ -77,8 +78,17 @@ A film should feel like one movement from first frame to last. Scenes that end, 
 | Carried cut | A real cut on the fastest frame of a move. The next shot arrives in the same direction and slows down |
 | Flash or burn | 1-3 bright frames with a zoom. At most twice in a film |
 
+### Cuts of the footage itself
+
+Several clips, or one clip that was cut before you got it, must look like one take. The viewer never sees the person or the room jump.
+
+- **Find them all first.** `python scripts/cuts.py clip.mp4` lists every jump, also those already inside a raw clip (`edit.py` does it by itself).
+- **Every jump gets a cover, placed exactly on it.** Best first: a full-screen scene (object, panel, words) that lies over the jump; a new shot that begins on it with a move of the whole picture (`zoom`, `whip`, `push`) or something that covers it (`wipe`, `blink`, `bubble`, `pixels`). Vary them.
+- A fade or slide of the words hides nothing: the footage under them still jumps. A cover that ends 0.1 s before the jump is useless.
+- Afterwards `python scripts/cuts.py clip.mp4 --film finished.mp4` looks at every jump in the finished film. One still seen means not finished.
+
 - Use three or four kinds in a film, never the same one twice in a row. The words, sound and camera overlap the join: the next thing starts before the last has settled.
-- **Nothing stands still for more than 0.6 s**, except the name at the very end. During a hold the camera drifts, a detail arrives, a line draws, light moves. Drift the scene, not the words alone, and never so far that words touch the edge.
+- **No dead time.** In a lively film nothing stands still for more than 0.6 s, except the name at the very end. During a hold the camera drifts, a detail arrives, a line draws, light moves. Drift the scene, not the words alone, and never so far that words touch the edge.
 - Empty space needs a reason. If a hold shows only one line of text on a plain colour, add depth: something large behind, something small in front, both moving at different speeds.
 - Hand-made films: copy `scripts/joins.js` into the project. `J.swap`, `J.travel`, `J.dive`, `J.morph` and `J.drift` are these joins, ready for the GSAP timeline. `edit.py` uses them by itself (`glide`, `slide`, `dive`); write `"in": "cut"` only for a cut that should be felt.
 - **Always measure before handing over: `python scripts/flow.py finished.mp4 --sheet joins.jpg`.** Goal: at most 2 bare cuts a minute, no DEAD line, still under 12 %. Fix what it names, then look at frames 1/15 s apart across every join: no leftovers of the old scene, no unreadable pile of two texts, no jump in the person.
@@ -104,7 +114,7 @@ You cannot hear, so work from the picture and from measurements, and tell the us
 
 `python scripts/sound.py mix film.mp4 cues.txt finished.mp4 [--voice voice.wav] [--music music.mp3] [--mute]`
 
-The time is when it is **heard to land**: a whoosh peaks there, a riser ends there. **Always add `--world NAME`** (`print`, `swiss`, `candy`, `sport`, `cloth` for fashion ...; `edit.py` does it by itself). The sounds then come from one family, none is heard twice, and the same kind of thing (paper, switch, glass) does not come twice in a row. Write a cue for every small moment and let the tool choose. The same whoosh or thump after every cut is the first thing people hate. Two films for the same person get different worlds. A cue you want exactly as written gets the option `keep`.
+The time is when it is **heard to land**: a whoosh peaks there, a riser ends there. **Always add `--world NAME`** (`print`, `swiss`, `candy`, `sport`, `cloth` for fashion ...; `edit.py` does it by itself). The sounds then come from one family, none is heard twice, and the same kind of thing (paper, switch, glass) does not come twice in a row. Write a cue for every small moment and let the tool choose. Two films for the same person get different worlds. A cue you want exactly as written gets the option `keep`.
 
 The tool starts each file early enough, sets each role's level against the voice, lowers music under speech, and finishes at -14 LUFS (-20 for effects alone). `python scripts/sound.py -h` lists the roles and options.
 
@@ -117,18 +127,35 @@ The tool starts each file early enough, sets each role's level against the voice
 - **Interface sounds in this skill**: `kit:click_002`, `kit:switch_003`, `kit:bell-E5`; `python scripts/sfx.py --list` shows 100 (CC0).
 - The user's own files: `file:PATH`.
 
-Music: the user's own file, or a free one whose licence you have read. Find the beats (`npx hyperframes beats`) and put the big cuts on them. Music is chosen before the cut, not after. For the one big reveal: a riser, 0.1-0.3 s of nothing, then the hit.
+### The voice
 
-## A story people finish
+People say the most important words too softly and swallow the ends of lines. `edit.py film` repairs that by itself (`scripts/voice.py`); your part is the meaning.
 
-Order, first line, stakes, question, turn: `references/story.md`. Where words live, camera, cuts, where sounds go: `references/craft.md`. Read both before planning a film of more than 10 seconds.
+- **Mark the lines while planning.** `"tone": "strong"`: the hook, the punchline, a number, the promise, about one line in five. `"tone": "soft"`: a feeling, a secret, a doubt. All others stay normal. When everything is strong, nothing is.
+- What it does: strong lines come up 2-3 dB and soft ones go down, swallowed words come back, breaths and room are not lifted, a little warmth or clearness only where it is measured to be missing. On strong lines the camera comes closer and the music steps back.
+- What it never does: another voice, a clone, changed pitch or speed, heavy noise removal. Those are what sounds like a robot or like water. Small words inside a line stay soft; a voice where every word is equally loud is just as artificial.
+- **A retake is an offer, never a condition.** Lines marked `OPTIONAL` could be stronger recorded again. Finish the film with what you have, then say it in one friendly sentence with the exact line and how to say it: "This works as it is. If you like, record 'master of none' once more, slower and firmer, and I will swap it in." Do not wait for it, do not repeat it, and never more than two lines.
+- Listen for them: `python scripts/voice.py clip.mp4 plan.json` writes a short before/after sample. Offer it when the change is large.
+
+### Music under a talking film
+
+The user's own file, or a free one whose licence you have read. Give it to `edit.py check` and `film` with `--music song.mp3`, or write `"music": "song.mp3"` in the plan, before the timing is final: the film follows the song.
+
+- **Volume.** The voice is 100. The song is measured: a loud, dense one gets 60 %, a normal or soft one 70 %, in between in between. That is its level while nobody speaks; under the voice it goes 8 to 18 dB lower, as much as the words need to stay clear. Another wish: `"music": {"file": "song.mp3", "level": 65}`. The effects set themselves against both.
+- **Where the song begins** is chosen: cuts of the footage and big changes fall on beats, and its strongest moment on the first big change after second 3. Write `"drop": true` on another shot if that is the great moment, or `"start": 42.5` in `music` for a part the user wants.
+- **Changes move to the beat** when they are near one. The words stay with the voice, always: when speech and beat disagree, speech wins. A film without speech is cut on the beats altogether.
+- **Somewhat fewer effects than without music.** Small ones on a beat stay under it; big ones get a little room in the song.
+- A song with singing fights with speech. Say so once and offer the instrumental version.
+- For the one big reveal: a riser, 0.1-0.3 s of nothing, then the hit.
+
+More than 10 seconds of film: read `story.md` (order, first line, stakes, turn) and `craft.md` (words, camera, cuts, sounds) before planning.
 
 ## Rejected
 
 - **App captions**: the same box, pill or strip (white, yellow, any colour) with a line of text at the same height through the whole film, words popping in one by one. It reads as a free phone app at once. Give the words a place in the scene instead: behind the person, on the product, along an edge, as the whole screen. Change size and place with the meaning, and let some seconds have no text. If every line must be readable, use one small plain line without a box, and let the big words be design.
-- **The same sound again and again.** Not only the whoosh: no thump, pop, click or logo sound may come back in a film, and two films for one person do not share them. A whoosh is fine where the scene really changes, a different one each time.
-- Too few sounds. A film with one effect every three seconds feels unfinished. Many, soft, all different.
-- Hard cuts between scenes that have nothing in common, and holds where nothing moves. See "No felt cuts".
+- **The same sound again and again.** (One exception: a sound that belongs to one thing in the story, like a certain door, may return with it on purpose.) That goes for thumps, pops, clicks and logo sounds too, and across two films for one person.
+- In a lively film: too few sounds. Many, soft, all different.
+- Generated people or places passed off as filmed; smooth, weightless pictures full of detail with no decision in them.
 - **One animation used again and again**, however good: the same wipe, zip, pop, zoom or word entrance through the whole film. Before rendering, list each scene with how it enters and what moves. The signature may appear three or four times; any other move twice; neighbours never share one.
 - Raw footage with text laid on top and called an edit. Something must be built: a world, a cutout, a match cut, real product pictures, a scene that only this subject could have.
 - Emoji pops. Default zooms on every sentence.
@@ -137,5 +164,6 @@ Order, first line, stakes, question, turn: `references/story.md`. Where words li
 - Fake numbers, fake logos, or stock clips that only fill time.
 - A big word nobody says in the clip. A finished element still lying in the next shot. A cutout with a halo, a floating person with no shadow, or feet and shoulders cut by nothing.
 - Changing how a real person looks or what they said.
+- The soft 3D doll in a cosy room, or any scene taken because it was ready.
 
 Before handing over: right length and size, no black last frame, sound present and not clipping, captions match the speech, safe areas clear, each shot looked at in full size.

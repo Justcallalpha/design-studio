@@ -12,21 +12,21 @@ When someone names a thing, a solid, lit thing can arrive on that word. It is dr
 
 ## How many: often, but one at a time
 
-**There is no fixed limit, and no filling up either.** Two to four in a whole film was boring; 45 in 48 seconds was tiring, because the viewer has to read, listen and look at the same time. The film must be easy to understand at first sight:
+No fixed limit and no filling up: two to four in a whole film was boring, 45 in 48 seconds was tiring. The film must be easy to understand at first sight:
 
 - **Something in almost every scene, normally one thing for one idea**: the one that shows the word being said. Two when the line names two ("practice plus consistency"). Three or four only for a real list, once in a film.
 - Ask of each: would the line lose something without it? A second thing that says the same (lock beside the loop, medal beside the hourglass) goes.
 - After a full-screen object, or before one, the person may stand alone for a moment: that is rest, not a hole.
 
-- **The first object stands there within the first second**, the next ones follow at once. The opening decides whether anyone stays.
-- **No stretch longer than about 3 seconds without something solid or a panel.** Go through the plan before rendering and close a longer gap with one thing.
+- **The first one within the first second.**
+- **In a lively film no stretch longer than about 3 seconds without something solid or a panel.** In a calm one never add a thing to fill time.
 - Lists get their things one by one ("jack of all trades": camera, palette, microphone, tools), and may lose them again: `"off": "none"` makes them fall on that word.
 - **Not always one left, one right.** That is a template by the fourth time. Change it: one large thing alone (`"top"`, or `"size": 1.4`), two at different heights (`left` + `lowright`, `lowleft` + `topright`) when the line names two, four corners for the one list.
 - **A black screen is never empty.** The object is there from the first frame by itself; only a word made solid waits until it is spoken, so give the words before it to the shot before.
 - Search, slider, counter and other small panels have room below: `"with"` puts one thing there.
-- **Things act for as long as they are seen**, not once at the start: the phone rings again, the camera turns and flashes, the brush takes the next colour and paints, leaves turn, the clock rattles. While people read the words they miss the first time.
+- **Things act for as long as they are seen**, not once at the start: the phone rings again, the camera turns and flashes, the brush takes the next colour and paints, leaves turn, the clock rattles.
 - **Bring things back with a meaning.** What fell at the start can return where the story picks it up. Otherwise do not show the same object again.
-- Every one belongs to a word that is said. Full screen for the few that carry the story, beside the person for all others.
+- Full screen for the few that carry the story, beside the person for all others.
 
 ## Beside the person, in the room
 
@@ -42,9 +42,7 @@ Any shot with the person in it takes `"with"`:
 
 ## What it always does by itself
 
-Arrives a moment before the word is heard, through the words before it, with real blur of movement. Takes accent, light and dark colour from the look; in a black and white film it is black and white too. Has its own small action (hands turn, days are ringed, a lid lifts) and its own sound. Comes slowly closer while it stays. Do not recolour it and do not add effects on top.
-
-What you decide: which word, and enough time. The object needs about a second on screen after its word; `check` says when it has less.
+Arrives a moment before the word is heard, through the words before it, with real blur of movement. Takes accent, light and dark colour from the look; in a black and white film it is black and white too. Has its own small action (hands turn, days are ringed, a lid lifts) and its own sound. Comes slowly closer while it stays. Do not recolour it or add effects. It needs about a second on screen after its word; `check` says when it has less.
 
 ## Making a new object
 

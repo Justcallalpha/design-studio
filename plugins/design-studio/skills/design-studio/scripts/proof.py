@@ -40,7 +40,7 @@ PANELS = dict(notifications=dict(items=[dict(title="First", text="A line of text
 def matrix(clip):
     """Every kind of scene into every other one, by every soft way in, in looks of each kind."""
     import edit; words = json.load(open(os.path.splitext(clip)[0] + ".words.json", encoding="utf-8")); dur = edit.info(clip)[0]; n = max(3, min(9, int(dur / 1.35))); step = len(words) / n; cut = [" ".join(w["text"] for w in words[round(q * step):round((q + 1) * step)]) for q in range(n)]
-    kinds = [dict(shot="behind"), dict(shot="object", object="clock"), dict(shot="studio"), dict(shot="panel"), dict(shot="poster"), dict(shot="object", object="words")]; K = len(kinds)
+    kinds = [dict(shot="behind"), dict(shot="object", object="clock"), dict(shot="studio"), dict(shot="panel"), dict(shot="poster"), dict(shot="object", object="words"), dict(shot="scene", scene="letter", view="high")]; K = len(kinds)
     pairs = [(a, b, h) for h in (None, "slide", "dive") for a in range(K) for b in range(K) if a != b]; films = []
     turn = itertools.cycle(PANELS.items()); fill = lambda k: {**k, "panel": (v := next(turn))[0], **v[1]} if k["shot"] == "panel" else k
     while pairs:   # chains of scenes that use up all pairs
@@ -51,7 +51,7 @@ def matrix(clip):
     looks = ["duo", "mono:1", "mono:2", "candy", "film", "swiss"]; bad = 0
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         for f, chain in enumerate(films):
-            st, _, k = looks[f % len(looks)].partition(":"); pp = os.path.join(d, "p.json"); json.dump(dict(look={"style": st, **({"palette": int(k)} if k else {})}, shots=[{"say": s, **fill(kinds[a]), **({"in": h} if h else {})} for s, (a, h) in zip(cut, chain)]), open(pp, "w", encoding="utf-8")); so = sys.stdout; sys.stdout = open(os.devnull, "w", encoding="utf-8")
+            st, _, k = looks[f % len(looks)].partition(":"); pp = os.path.join(d, "p.json"); json.dump(dict(last_resort="this test only checks that every kind of shot joins", look={"style": st, **({"palette": int(k)} if k else {})}, shots=[{"say": s, **fill(kinds[a]), **({"in": h} if h else {})} for s, (a, h) in zip(cut, chain)]), open(pp, "w", encoding="utf-8")); so = sys.stdout; sys.stdout = open(os.devnull, "w", encoding="utf-8")
             try: shots, total, *_ = edit.build(clip, pp, os.path.join(d, "p"), None)
             finally: sys.stdout = so
             got = proof(os.path.join(d, "p"), shots, total, edit.still, edit.FULL)   # one folder for all: the clip is prepared once

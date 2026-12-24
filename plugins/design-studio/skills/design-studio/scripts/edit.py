@@ -24,11 +24,13 @@ Look: a style from looks.py and one of its colour sets. "accent" "alt" "light" "
 Shots: behind arc orbit (over the head and round the chest, 4-8 words) stack chips caption outline floor count band ring pair glow speech note strike ask (on the person) - eyes (the room goes dark, the camera jumps close to the face, one short line: for the one or two sentences said straight to the viewer, never more) - silhouette studio window ticker poster (person cut out on a new world)
 - panel (full screen: a piece of interface made of code; "panel" names it, its texts and numbers come from what was said or given: list and options: python panels.py)
 - object (full screen: a solid 3D thing arrives on its word: list: edit.py thing; "object": "words" makes the *big* word itself solid; "object" names it if the word does not; "text" on the coin or calendar, "days" ringed) card panels torn menu news (full screen; card needs media: a picture or a clip, news can have it).
+- scene (full screen, for a film WITH footage: the picture leaves the room and shows a whole 3D place while the voice goes on. Either "scene": a ready or own tested one with "view", or "media": a clip made by styles.py or by a film of your own, in every kind of film, "from": the second it starts at; "place": where its words stand: top middle low, "ink" for dark words, "none" for no words)
+- "tone": strong or soft on a shot: how its line is spoken (louder and closer, or quieter); "voice": false in the plan leaves the voice as recorded
 - "with" on any shot with the person: solid things standing beside them, one for one idea, more only for a list: [{"object": "camera", "at": left right topleft topright top lowleft lowright, "on": word it arrives with, "off": word it falls on, "size": 1, "wait": 0}]
 Options per shot: "in": glide (default: the camera swings over, old words leave as new ones come) slide dive whip push zoom flash wipe blink dip bubble pixels cut (hard, felt) | "cam": in out punch hold up down open (starts close, pulls back fast: the first shot does it by itself) | "media" | "at"/"to" seconds | "sound": "none" or words
 """
 import plain
-import argparse, hashlib, html, json, math, os, re, shutil, subprocess, sys, time, urllib.request
+import argparse, hashlib, html, itertools, json, math, os, re, shutil, subprocess, sys, time, urllib.request
 import numpy as np
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -36,10 +38,10 @@ from sound import ffmpeg, info
 from looks import LOOKS
 import panels
 W, H, FPS = 1080, 1920, 30
-ON_PERSON = {"orbit", "ring", "pair", "glow", "speech", "note", "strike", "ask", "behind", "arc", "stack", "chips", "caption", "outline", "floor", "count", "band", "eyes"}
+ON_PERSON = {"line", "orbit", "ring", "pair", "glow", "speech", "note", "strike", "ask", "behind", "arc", "stack", "chips", "caption", "outline", "floor", "count", "band", "eyes"}
 WORLD = {"silhouette", "studio", "window", "ticker", "poster"}   # a new world, the person cut out on it
 CUT = {"behind", "orbit", "arc", "count", "ring", "pair", "glow", "eyes"} | WORLD          # shots where the person has to be cut out
-FULL = {"card", "panels", "torn", "menu", "news", "object", "panel"}
+FULL = {"scene", "card", "panels", "torn", "menu", "news", "object", "panel"}
 # the solid objects in things.js, and the spoken words (English, Roman Urdu/Hindi) that call them
 THINGS = {   # name: (its own sound, spoken words that call it). A name that is not here or in the user's own objects is never drawn
     "clock": ("clock/mechanical", "clock alarm deadline late minutes hours ghari waqt"), "watch": ("clock/mechanical", "watch watches luxury ghadi"), "hourglass": ("shaker/roll", "waiting patience wait intezar"),
@@ -203,8 +205,9 @@ def parse(say):
     for m in re.finditer(r"\*(.+?)\*|_(.+?)_|\[(.+?)\|(.+?)\]|(\S+)", say):
         big, scr = bool(m[1]), bool(m[2]) or bool(m[1] and re.fullmatch(r"_.+_", m[1]))
         for part in re.findall(r"\[.+?\|.+?\]|\S+", (m[1] or "").strip("_") or m[2] or (f"[{m[3]}|{m[4]}]" if m[3] else m[5])):
+            if out and not re.search(r"\w", part): out[-1]["stop"] = part.strip("?"); continue   # a full stop left behind a starred word is not a word
             q = re.match(r"\[(.+?)\|(.+?)\]", part); show, spoken = (q[1], q[2].split()) if q else (part, [part])
-            out.append(dict(show=show.strip(".,;:!") or show, spoken=[clean(x) for x in spoken], big=big, script=scr))
+            out.append(dict(show=show.strip(".,;:!") or show, stop=(re.findall(r"[.,;:!?…]+$", show) or [""])[0].replace("?", ""), spoken=[clean(x) for x in spoken], big=big, script=scr))
     return out
 SMALL = set("the and that this with from your you they them then than have has had was were will would could should into onto over what when which where who how for are not but its it's i'm i'll we're there their our his her she him very really just also because about been being does did done some any all can get got let see say says said one ones thing things like make makes made".split())
 def times(shots, dur, joins):
@@ -241,7 +244,7 @@ def mend(shots, dur, joins):
     for q in shots:
         if q.get("auto") and q["t1"] - q["t0"] > 2.5: print(f"  LOOK: no shot is planned for {q['t0']:.1f}-{q['t1']:.1f} s, only small captions: {name(q)[:90]}")
     for a, b in zip(shots, shots[1:]):
-        if a["shot"] == b["shot"] and not a.get("auto"): print(f"  LOOK: two '{a['shot']}' shots in a row: {name(b)}")
+        if a["shot"] == b["shot"] not in ("line", "scene") and not a.get("auto"): print(f"  LOOK: two '{a['shot']}' shots in a row: {name(b)}")
 def draft(words, joins, dur):
     """A first plan from the speech alone: where a thought turns, which word is big, a different shot each time. A starting point: improve it by meaning."""
     parts, cur = [], []
@@ -257,10 +260,24 @@ def draft(words, joins, dur):
         out.append(dict(say=" ".join(f"*{words[i]['text'].strip('.,;:!?')}*" if i == big else words[i]["text"] for i in p), shot=shot))
     return dict(look={}, shots=out)
 def timeline(plan, words, dur):
+    old = sorted({q.get("scene") for q in plan["shots"]} & ({*own_ready()} - {"plain"}))
+    if old and len(str(plan.get("last_resort", ""))) < 25: sys.exit(f"The ready room ({', '.join(old)}) is the last resort: one soft 3D room for every story looks generated. Choose a look for THIS story first: references/look.md (630 styles, the painted person, or a scene of your own), and put the clips in with \"shot\": \"scene\", \"media\": \"clip.mp4\". Only when nothing else can work, write the reason into the plan: \"last_resort\": \"...\"")
     if not isinstance(plan, dict) or not plan.get("shots"): sys.exit("The plan has no \"shots\". See the example in edit.py -h, or write a first one with edit.py draft.")
     said = [clean(w["text"]) for w in words]; cur = 0; shots = []
     for n, s in enumerate(plan["shots"], 1):
+        if plan.get("_bare") and s.get("shot") in ON_PERSON | WORLD and (s["shot"] not in OVER or s.get("with")):
+            if s["shot"] not in OVER: print(f"  mended: shot {n} ({s['shot']}) needs a person in front of the camera, so it is 'behind' now")
+            s = {k: v for k, v in s.items() if k != "with"} | dict(shot=s["shot"] if s["shot"] in OVER else "behind")
+        if s.get("shot") == "line" and not plan.get("_bare"): s = dict(s, shot="caption")
+        if s.get("tone") not in (None, "strong", "normal", "soft"): sys.exit(f"Shot {n}: \"tone\" is strong, normal or soft")
         if s.get("shot") not in ON_PERSON | FULL | WORLD: sys.exit(f"Shot {n}: '{s.get('shot')}' is not a shot. Use: {' '.join(sorted(ON_PERSON | FULL | WORLD))}")
+        if s.get("shot") == "scene":
+            if plan.get("_bare") and not s.get("media"): s = dict(s, shot="line")
+            else:
+                have = {*own_ready(), *own_scenes(plan.get("_dir"))}; m = s.get("media"); src = m and (m if os.path.isfile(m) else os.path.join(plan.get("_dir") or ".", m))
+                if m and not os.path.isfile(src): sys.exit(f"Shot {n}: the clip {m} is not there")
+                if not m and s.get("scene") not in have: sys.exit(f"Shot {n}: a 'scene' shot needs \"media\" (a finished clip) or \"scene\": one of {' '.join(sorted(have))}. A new one is tested first: python edit.py scene NAME.js")
+                s["_src"] = src
         for key, ok in (("in", INS), ("cam", CAMS)):
             if s.get(key) and s[key] not in ok: sys.exit(f"Shot {n}: \"{key}\" is one of: {' '.join(ok)}")
         ws = parse(s.get("say", "")); first = [x for w in ws for x in w["spoken"] if x]
@@ -313,6 +330,7 @@ def timeline(plan, words, dur):
     elif round_ and sum(round_) / len(round_) > 1.6: print(f"  LOOK: {sum(round_)} things in {len(round_)} shots: crowded. One thing for one idea, two when the line names two")
     pairs = [i for i, q in enumerate(shots) if q.get("with") and {x.get("at") for x in q["with"]} == {"left", "right"}]
     if len(pairs) > 3 and len(pairs) > .25 * len([q for q in shots if q.get("with")]): print(f"  LOOK: one thing left and one right in {len(pairs)} shots ({', '.join(str(i + 1) for i in pairs)}): a template. Keep three; elsewhere one large thing, two at different heights, or top and low")
+    if plan.get("_bare"): return shots   # the scenes themselves carry a film without footage
     if dur > 12:   # the first seconds decide whether anyone stays: the biggest things belong there, not after them
         big_ = [q["t0"] for q in shots if q["shot"] in FULL | WORLD | {"eyes"}]; first = min(big_, default=dur); edge = min(15, dur * .5); marks = [first, *[t for t in big_ if first < t < edge], edge]; hole = max(zip(marks, marks[1:]), key=lambda m: m[1] - m[0]) if first < edge else (first, first)
         if first > 3: print(f"  LOOK: the first full change of world comes at {first:.1f} s; most have left by then. Turn the first strong word (before 3 s) into a full \"object\" shot")
@@ -644,6 +662,31 @@ def draw(P, s, i, proj):
             txt = " ".join(w["show"] for w in g); hot = any(w["big"] for w in g) or q % 2 == 0; ww = P.t.width(txt, "sans", z); j = P.id(); yy = y + q * z * 1.72; xx = x + (q % 3) * 34
             body, _ = P.text(txt, "sans", z, xx + 34, yy, on(acc) if hot else tone(acc, bright(L["light"])), g[0]["t"], .12, how="flat"); front.append(f'<g id="{j}"><g transform="rotate({(-2.4, 1.6, -1.2)[q % 3]} {xx:.0f} {yy:.0f})" filter="url(#soft)"><rect x="{xx:.0f}" y="{yy - z * .98:.0f}" width="{ww + 68:.0f}" height="{z * 1.4:.0f}" rx="{min(L["rx"], 34) if L["rx"] != 44 else 16}" fill="{acc if hot else L["light"]}"/>{body}</g></g>')
             P.move(f"tl.fromTo('#{j}',{{scale:.4,opacity:0,transformOrigin:'{xx:.0f}px {yy:.0f}px'}},{{scale:1,opacity:1,duration:.26,ease:'back.out(1.7)'}},{g[0]['t']:.3f});"); P.cue(g[0]["t"] + .06, "click", "", "-2dB")
+    elif sil in ("line", "scene"):   # a film to be read: the whole sentence stands together, quiet and large enough, in the calm part of the scene
+        z = s.get("zone", "top")
+        if sil == "scene":   # the voice goes on, the picture leaves the room: a whole place fills the screen
+            z = s.get("place") or ZONE.get(s.get("scene"), {}).get(s.get("view"), "low"); front.append(f'<rect width="{W}" height="{H}" fill="{L["dark"]}"/>')
+            if s.get("media"):
+                src = s["_src"]; rel = f"assets/media{i}{os.path.splitext(src)[1].lower()}"; begin = float(s.get("from", 0)); (subprocess.run([ffmpeg(), "-v", "error", "-y", "-ss", f"{begin:.3f}", "-i", src, "-an", "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", os.path.join(proj, rel)], check=True) if begin else shutil.copy(src, os.path.join(proj, rel))); gray = ' style="filter:grayscale(1)"' if L.get("bw") else ""; body = f'<video id="mv{i}" class="clip"{gray} src="{rel}" muted playsinline data-start="{t0:.3f}" data-duration="{min(t1 - t0, info(src)[0] - begin):.3f}" data-track-index="{20 + i}"></video>' if rel.endswith((".mp4", ".webm", ".mov")) else f'<img src="{rel}">'
+            else: body = f'<canvas id="sc{len(P.inner)}" width="{W}" height="{H}"></canvas>'; P.inner.append(dict(name=s["scene"], a=max(0, t0 - .5), b=t1 + .5, views=[dict(at=0, cam=s["view"])] if s.get("view") else [], say=s.get("scene_options") or {}, rest=[]))
+            shade = "" if "ink" in z or z == "none" else f'<div class="shade {"up" if "top" in z else "mid" if "middle" in z else ""}"></div>'
+            front.append(f'</svg><div class="whole">{body}{shade}</div><svg class="v" viewBox="0 0 {W} {H}">')
+            if z == "none": ws = []
+        lite = L["dark"] if "ink" in z else L["light"]; k_ = lambda w: "script" if w["big"] or w["script"] else "sans"; size = 104
+        while ws or sil == "line":
+            gap = size * .25; rows, cur, full = [[]], 0, sum(P.t.width(w["show"] + w.get("stop", ""), k_(w), size) + gap for w in ws)
+            vs = [P.t.width(w["show"] + w.get("stop", ""), k_(w), size) for w in ws]; wide = lambda i, j: sum(vs[i:j]) + gap * (j - i - 1); m = min(3, math.ceil(full / (W * .8)))
+            cost = lambda c: max(wide(i, j) for i, j in zip((0,) + c, c + (len(ws),))) + W * .25 * sum(j - i < 2 for i, j in zip((0,) + c, c + (len(ws),))) * (len(ws) > 3) - W * .1 * sum(ws[i - 1].get("stop", "") != "" for i in c)
+            cuts = min(itertools.combinations(range(1, len(ws)), min(m, len(ws)) - 1), key=cost)   # lines of equal length, broken after a stop when there is one, never one lost word
+            rows = [list(zip(ws[i:j], vs[i:j])) for i, j in zip((0,) + cuts, cuts + (len(ws),))]
+            if len(rows) <= 3 and max(sum(v for _, v in r) + gap * (len(r) - 1) for r in rows) <= W * .84 or size < 60: break
+            size *= .94
+        if not ws: rows = []
+        lead = size * 1.12; y = H * .125 + size * .8 if "top" in z else H * .5 - lead * (len(rows) - 1) / 2 + size * .3 if "middle" in z else H * (.76 if "ink" in z else .84) - lead * (len(rows) - 1)
+        for r in rows:
+            x = (W - sum(v for _, v in r) - gap * (len(r) - 1)) / 2
+            for w, v in r: front.append(P.text(w["show"] + w.get("stop", ""), k_(w), size, x, y, lite, w["t"], w["d"], how="flat" if "ink" in z else "letters")[0]); x += v + gap
+            y += lead
     elif sil == "caption":
         y = top - H * .04 if low else min(H * .82, chin + H * .1); z = 64; groups, cur = [], []
         for w in ws:
@@ -780,45 +823,142 @@ def pick(want):
     S = LOOKS[name]; ps = S["palettes"]; free = [q for q, p in enumerate(ps, 1) if sat(p["accent"]) < .14] if "grayscale(1)" in S["video"] else []; free = [q for q in free if ps[q - 1].get("night")] or free or [*range(1, len(ps) + 1)]; n = want.get("palette", free[past.count(name) % len(free)])   # a black and white look takes a colour only when asked
     if not (isinstance(n, int) and 1 <= n <= len(ps)): sys.exit(f"'palette' for {name} is a number from 1 to {len(ps)}.")
     L = {**S, **ps[n - 1], **want, "style": name, "palette": n}; L["fonts"] = {**S["fonts"], **(want.get("fonts") or {})}; return L
-def joins_of(clip):
-    jp = os.path.splitext(clip)[0] + ".joins.json"; return [q["t"] for q in json.load(open(jp, encoding="utf-8"))] if os.path.isfile(jp) else []
+def bare(clip): return os.path.isfile(os.path.splitext(clip)[0] + ".blank.json")   # a film without footage: 3D scenes stand where the clip would be
+OVER = {"line", "behind", "stack", "caption", "count", "strike", "outline"}   # shots that need no person: their words stand in the calm part of a scene
+ZONE = {"writer": dict(wide="top", back="low", desk="top", over="low", close="low", window="low"), "letter": dict(floor="top", high="top", near="low ink")}   # where each view is calm; "ink": the ground there is paper, so the words are dark
+SCENE_BED = {"writer": "rain/window"}
+def own_scenes(folder):
+    """3D scenes written for one film with the kit in scenes.js: NAME.js in a folder "scenes" beside the plan, or in ~/.design-studio/scenes. Only one that has passed `edit.py scene` counts."""
+    out = {}
+    for d in (os.path.join(os.path.expanduser("~"), ".design-studio", "scenes"), os.path.join(folder or ".", "scenes")):
+        for f in (os.listdir(d) if os.path.isdir(d) else []):
+            q = os.path.join(d, f); ok = q[:-3] + ".ok"
+            if f.endswith(".js") and os.path.isfile(ok) and open(ok).read().strip() == hashlib.md5(open(q, "rb").read()).hexdigest(): out[f[:-3]] = q
+    return out
+def own_ready(): return re.findall(r"'(\w+)'", (re.search(r"SCENE_NAMES = \[(.*?)\]", open(os.path.join(HERE, "scenes.js"), encoding="utf-8").read()) or [0, "'writer'"])[1])
+def short_media(shots):
+    """A clip that ends before its line does would stand still or go black."""
+    for s in shots:
+        m = s.get("_src")
+        if m and m.lower().endswith((".mp4", ".webm", ".mov")) and info(m)[0] - float(s.get("from", 0)) < s["t1"] - s["t0"] - .05: sys.exit(f"The clip {os.path.basename(m)} lasts {info(m)[0]:.1f} s, its shot \"{s.get('say', '')[:30]}\" {s['t1'] - s['t0']:.1f} s. Make the clip longer or give it fewer words")
+def staged(shots, plan):
+    """Which scene stands behind which shots. The same scene in a row is one take: the camera travels from view to view, nothing is cut."""
+    have = {*own_ready(), *own_scenes(plan.get("_dir"))}; spans, now = [], None
+    for s in shots:
+        name = s.get("scene") or (now and now["name"]) or next((q["scene"] for q in shots if q.get("scene")), "plain" if any(q.get("media") for q in shots) else None)   # a film of finished clips: loud words between them stand on a plain lit wall
+        if not name: sys.exit("A film without footage needs a \"scene\" on its first shot. There are: " + " ".join(sorted(have)) + ". Write your own for this story: references/scenes.md")
+        if name not in have: sys.exit(f"There is no tested scene '{name}' (there are: {' '.join(sorted(have))}). Write it and test it with: python edit.py scene {name}.js")
+        if not now or name != now["name"] or s.get("new"): now = dict(name=name, a=s["t0"], views=[], say=s.get("scene_options") or {}); spans.append(now)
+        if s.get("view") and (not now["views"] or now["views"][-1]["cam"] != s["view"]): now["views"].append(dict(at=round(max(0, s["t0"] - now["a"] - (.5 if now["views"] else 0)), 3), cam=s["view"]))
+        now["b"] = s["t1"]; cam = s.get("view") or (now["views"][-1]["cam"] if now["views"] else ""); s["zone"] = s.get("place") or ZONE.get(name, {}).get(cam, "top")
+    return spans
+def blank(script, out, voice=None, song=None):
+    """A script (one screen a line) becomes a silent or spoken base for a film without footage: same files as a clip, so everything else works as usual."""
+    base = os.path.splitext(out)[0]; L = [q.strip() for q in open(script, encoding="utf-8-sig").read().splitlines() if q.strip() and not q.startswith("#")] if script else []; words = []
+    if os.path.isfile(out) and not bare(out): sys.exit(f"{out} exists already and was not made here. Choose another name.")
+    if voice:
+        subprocess.run([ffmpeg(), "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s=216x384:r={FPS}", "-i", voice, "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", out], check=True)
+        if subprocess.run([sys.executable, os.path.join(HERE, "words.py"), out]).returncode: sys.exit(1)
+        dur = info(out)[0]
+    else:
+        beat = None
+        if song: import music; m = music.read(song); beat = 60 / m["bpm"] if m["clear"] > .12 else None
+        t = 0.0
+        for n, q in enumerate(L or sys.exit("The script is empty.")):   # read at the pace of a calm reader; with music every line lasts whole pairs of beats
+            at = t + .1
+            for w in q.split(): d = min(.5, .15 + .03 * len(w)) * (1.0 if n else .85); words.append(dict(text=w, start=round(at, 3), end=round(at + d * .9, 3))); at += d + (.18 if re.search(r"[,;:.!?]$", w) else 0)
+            stay = max(at - t + max(.7, .022 * len(q)), 1.5); t += np.ceil(stay / (2 * beat) - .15) * 2 * beat if beat else stay
+        dur = round(t, 3); json.dump(words, open(base + ".words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        subprocess.run([ffmpeg(), "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s=216x384:r={FPS}", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{dur:.3f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", out], check=True)
+    json.dump(dict(voice=bool(voice), song=song), open(base + ".blank.json", "w", encoding="utf-8")); print(f"{out}: {dur:.1f} s, {'with the voice' if voice else 'to be read, no voice'}. Now write plan.json: every shot over a scene gets \"scene\" and \"view\" (references/scenes.md)")
+def cuts_of(clip):
+    """Every place where the picture jumps: where two clips meet, and cuts that were already inside a clip."""
+    if bare(clip): return []
+    import cuts; base = os.path.splitext(clip)[0]; load = lambda k: json.load(open(base + k, encoding="utf-8")) if os.path.isfile(base + k) else []
+    told = [q["t"] for q in load(".joins.json")]; got = cuts.find(clip, told + load(".jumps.json")); return [q for q in got if q["hard"] or any(abs(q["t"] - t) < .04 for t in told)]
+def joins_of(clip): return [q["t"] for q in cuts_of(clip)]
+COVER = ("zoom", "whip", "push", "wipe", "blink", "bubble", "pixels")   # ways in that move or cover the whole picture, so a jump of the footage under them is not seen. A fade of the words hides nothing
+def onbeat(shots, joins, beats):
+    """Shot changes near a beat fall on it. A cut of the footage never moves, and no word loses its time."""
+    n = 0
+    for a, s in zip(shots, shots[1:]):
+        if any(abs(s["t0"] - t) < .05 for t in joins) or not beats: continue
+        b = min((q[0] for q in beats), key=lambda b: abs(b - s["t0"])); b = round(b * FPS) / FPS; big = [w["t"] for w in a["words"] if w["big"]]
+        if -.3 <= b - s["t0"] <= .14 and b - max(w["t"] for w in a["words"]) >= .12 and b - a["t0"] >= .6 and s["t1"] - b >= .6 and (not big or b - max(big) >= .5): s["t0"] = a["t1"] = b; n += 1
+    return n
+def score(plan, song, shots, dur, hard):
+    """The user's music: volume, where in the song the film begins, and the beats in film time."""
+    import music; q = song if isinstance(song, dict) else {"file": song}; f = next((x for x in (q.get("file", ""), os.path.join(plan.get("_dir", ""), q.get("file", ""))) if os.path.isfile(x)), None) or sys.exit(f"Music not found: {q.get('file')}")
+    m = music.read(f); strong = [x["t0"] for x in shots[1:] if x["shot"] in FULL | WORLD | {"eyes"}]; top = next((x["t0"] for x in shots if x.get("drop")), next((t for t in strong if t > 3), None))
+    keys = [(t, 3) for t in hard] + [(x["t0"], 2 if x["t0"] in strong else 1) for x in shots[1:] if not any(abs(x["t0"] - t) < .05 for t in hard)]; start = float(q["start"]) if "start" in q else music.place(m, dur, keys, top); beats = music.under(m, start, dur); lv = q.get("level") or m["level"]
+    moved = onbeat(shots, plan["_joins"], beats) if m["clear"] > .12 else 0; near = lambda t: any(abs(b[0] - t) <= .07 for b in beats); on = sum(near(x["t0"]) for x in shots[1:])
+    print(f"  Music: {m['loud']:.0f} LUFS, so {lv} % while nobody speaks and lower under the voice; {m['bpm']:.0f} beats a minute; begins at {start:.1f} s of the song" + (f", its strongest moment falls on {m['top'] - start:.1f} s" if 0 < m["top"] - start < dur else "") + f"; {on} of {len(shots) - 1} changes are on a beat ({moved} moved)")
+    return dict(file=os.path.abspath(f), start=start, level=lv, beats=beats, strong=[(x["t0"], x["t1"]) for x in shots if x.get("tone") == "strong" or x["shot"] == "eyes"])
 def three_js():
     lib = os.path.join(os.path.expanduser("~"), ".cache", "design-studio-fonts", "three-0.159.min.js"); os.makedirs(os.path.dirname(lib), exist_ok=True)
     if not os.path.isfile(lib): urllib.request.urlretrieve("https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js", lib)
     return lib
 def solid_js(P):   # drawn anew for every frame the renderer asks for
+    if P.spans: P.js.append("const SC=[" + ",".join(f"[{q['a']:.3f},{q['b']:.3f},()=>scene(document.getElementById('sc{n}'),'{q['name']}',{json.dumps(q['o'])}),{json.dumps(q['rest'])}]" for n, q in enumerate(P.spans)) + "];const SD=t=>SC.forEach(q=>{if(t>=q[0]-.05&&t<=q[1]+.05&&!q[3].some(r=>t>r[0]&&t<r[1]))(q[4]=q[4]||q[2]())(Math.max(0,t-q[0]))});window.addEventListener('hf-seek',e=>SD(e.detail.time));SD(window.__hfThreeTime||0);"); 
     if not P.things: return ""
     return "const TH=[" + ",".join(f"[()=>thing(document.getElementById('{c}'),'{n}',{json.dumps(o)}),{at:.3f},{a:.3f},{b:.3f}]" for c, n, at, a, b, o in P.things) + "];const TD=t=>TH.forEach(q=>{if(t>=q[2]&&t<=q[3])(q[4]=q[4]||q[0]())(t-q[1])});window.addEventListener('hf-seek',e=>TD(e.detail.time));TD(window.__hfThreeTime||0);"   # built when first needed: thirty objects cost nothing at the start
-def build(clip, plan_path, proj, given=None):
+def build(clip, plan_path, proj, given=None, song=None):
     plan = json.load(open(plan_path, encoding="utf-8-sig")); base = os.path.splitext(clip)[0] + ".words.json"
     if not os.path.isfile(base): sys.exit(f"{base} is missing. Run:  python words.py {clip} -o {base}")
     words = json.load(open(base, encoding="utf-8")); dur = info(clip)[0]; end = plan.get("end"); total = dur + (2.2 if end else 0)
     plan["_dir"] = os.path.dirname(os.path.abspath(plan_path)); look = pick(plan.get("look") or {}); os.makedirs(os.path.join(proj, "assets"), exist_ok=True)
-    joins = plan["_joins"] = joins_of(clip); shots = timeline(plan, words, dur)
-    for t in joins:
-        if min(abs(x["t0"] - t) for x in shots) > .05 and not any(x["shot"] in FULL and x["t0"] < t - .1 and x["t1"] > t + .1 for x in shots): print(f"  LOOK: the clips meet at {t:.2f} s inside a shot, and the jump will be seen: begin a new shot there, or cover it with a full-screen one")
-    heads(clip, shots); [s.update(cut=look["grade"] in ("black", "white") and s["shot"] in ON_PERSON) for s in shots]; cuts = cutouts(clip, shots, proj, given); P = Page(look, Type(os.path.join(os.path.expanduser("~"), ".cache", "design-studio-fonts"), look.get("fonts"))); P.plan = os.path.abspath(plan_path)
+    plan["_bare"] = bare(clip); joins = plan["_joins"] = joins_of(clip); shots = timeline(plan, words, dur); short_media(shots)
+    spans = staged(shots, plan) if plan["_bare"] else []; hard = plan["_hard"] = [q["a"] for q in spans[1:]] or [q["t"] for q in cuts_of(clip) if q["hard"]]; song = song or plan.get("music"); song = score(plan, song, shots, dur, hard) if song else None; spans = staged(shots, plan) if spans else []; hard = [q["a"] for q in spans[1:]] or hard; mp = os.path.join(proj, "music.json")
+    if song: json.dump(song, open(mp, "w", encoding="utf-8"))
+    elif os.path.isfile(mp): os.remove(mp)
+    within = [t for t in hard if min(abs(x["t0"] - t) for x in shots) > .05 and not any(x["shot"] in FULL and x["t0"] + .3 < t < x["t1"] - .3 for x in shots)]   # nobody changes the scene there: the cover comes by itself
+    if within: print("  The footage jumps inside a shot at " + ", ".join(f"{t:.2f}" for t in within) + " s; it is covered with a move. Better: begin a new shot there, or lay a full-screen scene over it")
+    if spans: [s.update(head=dict(x=W / 2, top=H * .33, w=W * .26, chin=H * .56), wall=.1, found=True, cut=False) for s in shots]; cuts = []
+    else: heads(clip, shots); [s.update(cut=look["grade"] in ("black", "white") and s["shot"] in ON_PERSON) for s in shots]; cuts = cutouts(clip, shots, proj, given)
+    P = Page(look, Type(os.path.join(os.path.expanduser("~"), ".cache", "design-studio-fonts"), look.get("fonts"))); P.plan = os.path.abspath(plan_path); P.inner = []
     if not os.path.isfile(os.path.join(proj, "assets/gsap.min.js")): urllib.request.urlretrieve("https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js", os.path.join(proj, "assets/gsap.min.js"))
     cm = os.path.join(proj, "assets/clip.mp4"); fresh = os.path.isfile(cm) and os.path.getmtime(cm) > os.path.getmtime(clip)
     if not fresh: subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", clip, "-an", "-r", str(FPS), "-c:v", "libx264", "-crf", "14", "-g", "15", "-pix_fmt", "yuv420p", os.path.join(proj, "assets/clip.mp4")], check=True)
     urdu = any(joined(w["show"]) for s in shots for w in s["words"]) or any(joined(q) for s in shots if s["shot"] == "panel" for q in panels.texts(s))
     if urdu: shutil.copy(P.t.font("urdu")[4], os.path.join(proj, "assets/urdu.ttf"))
     auto_in = look["ins"]; auto_cam = look["cams"]; k = 0; J = P.move
-    used_in = {}; SOFT, seen, prev, solid = ("glide", "slide", "dive"), 0, None, lambda q: q["shot"] in WORLD or q.get("cut") or look["grade"] in ("flat", "white", "black")
+    used_in = {}; SOFT, seen, prev, solid = ("glide", "slide", "dive"), 0, None, lambda q: q["shot"] in WORLD or q.get("cut") or not spans and look["grade"] in ("flat", "white", "black")
     for i, s in enumerate(shots):   # how each shot is entered; a hard cut only when the plan asks for one
         how = s.get("in"); new = s["shot"] not in ON_PERSON or (i and shots[i - 1]["shot"] not in ON_PERSON)
         if not how: how = "cut" if i == 0 else "glide" if s.get("auto") and not new else auto_in[k % len(auto_in)] if new or k % 2 == 0 else "glide"; k += 0 if s.get("auto") else 1
         if s["shot"] in ("panel", "object") and i and not s.get("in"): how = "glide"   # carried in, never cut to
         if how == "glide" and new and not s.get("in"): how = ("slide", "dive")[seen % 2]; seen += 1
         if not s.get("in") and i and how not in SOFT and used_in.get(how, 0) >= 2 or not s.get("in") and i and how != "glide" and shots[i - 1]["how"] == how: how = min((q for q in (("slide", "dive") if new else ("glide", "slide", "dive")) if q != shots[i - 1]["how"]), key=lambda q: used_in.get(q, 0))   # no effect more than twice, never the same one twice in a row
-        used_in[how] = used_in.get(how, 0) + 1; s["how"] = how
+        s["hard"] = bool(i) and any(abs(s["t0"] - t) < .05 for t in hard)
+        if s["hard"]:   # the footage itself jumps here: only what moves or covers the whole picture may hide it
+            veil = look["grade"] in ("dark", "black") and (s["shot"] in FULL or shots[i - 1]["shot"] in FULL)
+            if veil: how = "glide"
+            elif how not in COVER:
+                was, pool = how, list(dict.fromkeys([q for q in auto_in if q in COVER] + ["zoom", "push", "whip"])); how = min((q for q in pool if q != shots[i - 1]["how"]), key=lambda q: used_in.get(q, 0))
+                if s.get("in"): print(f"  mended: at {s['t0']:.2f} s the footage jumps, and '{was}' would show it: '{how}' now")
+        elif how in COVER and any(0 < abs(s["t0"] - t) < .55 for t in within): how = "glide"   # one large move at a time
+        used_in[how] = used_in.get(how, 0) + 1; s["how"] = how; size = lambda q: max(60, q["head"]["chin"] - q["head"]["top"])
+        s["match"] = size(shots[i - 1]) / size(s) if s["hard"] and how in COVER and not {s["shot"], shots[i - 1]["shot"]} & (FULL | {"eyes"}) else 0
+    def cover(how, t0, i, slow, room):   # the whole picture moves or is covered for a moment. slow = over a cut of the footage: a longer way in and out
+        IN, OUT = (min(.2, t0), min(.46, room * .7)) if slow else (.13, .32); B = lambda x: f"filter:'blur({x}px)'"
+        if how in ("whip", "push"):
+            ax, d = ("x", W) if how == "whip" else ("y", H); sg = (-1) ** i; J(f"tl.to('#stage',{{{ax}:{sg * d * .2:.0f},scale:1.45,{B(22)},duration:{IN:.3f},ease:'power2.in'}},{max(0, t0 - IN):.3f});tl.fromTo('#stage',{{{ax}:{-sg * d * .2:.0f},scale:1.45,{B(24)}}},{{{ax}:0,scale:1,{B(0)},duration:{OUT:.3f},ease:'expo.out',immediateRender:false}},{t0:.3f});"); P.cue(t0, "whoosh", "whoosh/fast" if how == "whip" else "whoosh/soft", "-1dB")
+        elif how == "zoom": J(f"tl.to('#stage',{{scale:1.5,{B(16)},duration:{IN:.3f},ease:'power2.in'}},{max(0, t0 - IN):.3f});tl.fromTo('#stage',{{scale:1.4,{B(20)}}},{{scale:1,{B(0)},duration:{OUT:.3f},ease:'expo.out',immediateRender:false}},{t0:.3f});"); P.cue(t0, "whoosh", "whoosh/deep", "-1dB")
+        elif how == "flash": J(f"tl.fromTo('#flash',{{opacity:0}},{{opacity:.95,duration:.05}},{max(0, t0 - .05):.3f});tl.to('#flash',{{opacity:0,duration:.26,ease:'power2.out'}},{t0:.3f});"); P.cue(t0, "object", "camera/shutter", "-4dB")
+        elif how == "wipe": J(f"tl.fromTo('#sheet',{{x:{-W * 1.8:.0f}}},{{x:0,duration:.16,ease:'power2.in',immediateRender:false}},{max(0, t0 - .16):.3f});tl.to('#sheet',{{x:{W * 1.8:.0f},duration:.24,ease:'power2.out'}},{t0 + .02:.3f});"); P.cue(t0, "slide", "slide/paper")
+        elif how == "dip": J(f"tl.fromTo('#flash',{{opacity:0}},{{opacity:.85,duration:.16,ease:'power1.in'}},{max(0, t0 - .16):.3f});tl.to('#flash',{{opacity:0,duration:.45,ease:'power2.out'}},{t0:.3f});")
+        elif how == "pixels":
+            rng = np.random.default_rng(i); order = rng.permutation(60); J("".join(f"tl.set('#px{q}',{{opacity:1}},{max(0, t0 - .16 + n * .16 / 60):.3f});tl.set('#px{q}',{{opacity:0}},{t0 + .02 + n * .2 / 60:.3f});" for n, q in enumerate(order))); P.cue(t0, "whoosh", "whoosh/soft", "-2dB")
+        elif how == "bubble": J(f"tl.set('#bub',{{transformOrigin:'50% 50%',x:{(-1) ** i * W * .3:.0f}}},{max(0, t0 - .22):.3f});tl.fromTo('#bub',{{scale:0}},{{scale:1,duration:.2,ease:'power2.in',immediateRender:false}},{max(0, t0 - .2):.3f});tl.to('#bub',{{scale:0,x:{(-1) ** (i + 1) * W * .5:.0f},duration:.34,ease:'power3.out'}},{t0 + .02:.3f});"); P.cue(t0, "whoosh", "whoosh/soft", "-1dB")
+        elif how == "blink": J(f"tl.fromTo(['#lidT','#lidB'],{{scaleY:0}},{{scaleY:1,duration:.09,ease:'power2.in'}},{max(0, t0 - .09):.3f});tl.to(['#lidT','#lidB'],{{scaleY:0,duration:.2,ease:'expo.out'}},{t0 + .02:.3f});"); P.cue(t0, "click", "switch/lamp", "-2dB")
+        if how in ("flash", "dip", "blink", "wipe", "pixels", "bubble"): J(f"tl.fromTo('#stage',{{scale:1,{B(0)}}},{{scale:1.2,{B(9)},duration:.16,ease:'power2.in',immediateRender:false}},{max(0, t0 - .16):.3f});tl.fromTo('#stage',{{scale:1.2,{B(9)}}},{{scale:1,{B(0)},duration:.36,ease:'expo.out',immediateRender:false}},{t0:.3f});")   # the cover alone hides nothing: the picture has to move through it
     for i, s in enumerate(shots):
         P.dark = any(q["shot"] == "object" for q in shots); draw(P, s, i, proj); t0, t1 = s["t0"], s["t1"]; hd = s["head"]; ox, oy = hd["x"], (hd["top"] + hd["chin"]) / 2; how = s["how"]; world = lambda q: q["shot"] in FULL or solid(q); room = min(t1 - t0, t0 - shots[i - 1]["t0"] if i else 9)
         nxt = shots[i + 1]["how"] if i + 1 < len(shots) else "dive"; over = min(.5 if how == "glide" and (world(s) or i and world(shots[i - 1])) else .36, room * .6) if how in SOFT else 0; early = min(.64, room * .9) * .58 if how == "slide" else min(.6, room * .9) * .4 if how == "dive" else over * .55 + .02 if how == "glide" and look["grade"] in ("dark", "black") and i and (world(s) or world(shots[i - 1])) else .05 if how == "glide" else 0
         J(f"tl.set('.s{i}',{{autoAlpha:1}},{max(0, t0 - early):.3f});")
         if i + 1 < len(shots) or end: J(f"tl.set('.s{i}',{{autoAlpha:0}},{t1 + (.36 if nxt in SOFT else 0):.3f});")
         # one camera for the whole film: it swings to the next shot, then keeps drifting. It never jumps and never stops
-        cam = s.get("cam") or ("open" if i == 0 and s["shot"] in ON_PERSON else "hold" if s["shot"] not in ON_PERSON else auto_cam[i % len(auto_cam)]); a, b = dict([("in", (1.0, 1.08)), ("out", (1.12, 1.01)), ("punch", (1.03, 1.09)), ("hold", (1.01, 1.05)), ("open", (1.0, 1.07)), ("up", (1.09, 1.09)), ("down", (1.09, 1.09))])[cam]; a, b = 1 + (a - 1) * max(.8, look["amp"]), min(1.09, 1 + (b - 1) * max(.8, look["amp"]))
+        cam = s.get("cam") or ("hold" if spans else "in" if s.get("tone") == "strong" and i and s["shot"] in ON_PERSON else "open" if i == 0 and s["shot"] in ON_PERSON else "hold" if s["shot"] not in ON_PERSON else auto_cam[i % len(auto_cam)]); a, b = dict([("in", (1.0, 1.08)), ("out", (1.12, 1.01)), ("punch", (1.03, 1.09)), ("hold", (1.01, 1.05)), ("open", (1.0, 1.07)), ("up", (1.09, 1.09)), ("down", (1.09, 1.09))])[cam]; a, b = 1 + (a - 1) * max(.8, look["amp"]), min(1.09, 1 + (b - 1) * max(.8, look["amp"]))
         if prev and cam not in ("out", "open", "up", "down") and abs(a - prev[2]) < .04: a, b = b, a
         side = (-1) ** i * W * .12; spot = lambda z, p: (min(0, max(W - W * z, ox * (1 - z) + p * (z - 1))), min(0, max(H - H * z, oy * (1 - z))), z)
         A, Z = spot(a, side), spot(b, -side)
@@ -828,7 +968,13 @@ def build(clip, plan_path, proj, given=None):
         pos = lambda v: f"x:{v[0]:.1f},y:{v[1]:.1f},scale:{v[2]:.4f}"
         swing = .02 if how == "cut" else .22 if s.get("near") else min(.56 if how in SOFT else .34, room * .8); begin = 0 if i == 0 else t0 - swing * .45; settle = 0 if i == 0 else begin + swing; following = shots[i + 1] if i + 1 < len(shots) else None
         leave = t1 if not following else t1 - .45 * (.02 if following["how"] == "cut" else min(.56 if following["how"] in SOFT else .34, min(following["t1"] - following["t0"], t1 - t0) * .8))
-        if i: J(f"tl.fromTo('#cam',{{{pos(prev)}}},{{{pos(A)},duration:{swing:.3f},ease:'power3.inOut',immediateRender:false}},{begin:.3f});")
+        if following and following.get("match"): leave = t1 - min(.36, (t1 - t0) * .4)
+        if s.get("match"):   # the smaller face is brought to the size and place of the larger one, so the eye stays where it was
+            before = shots[i - 1]["head"]; push = min(.36, (t0 - shots[i - 1]["t0"]) * .4); r = s["match"] * prev[2] / A[2]; mid = lambda q, v: (v[0] + v[2] * q["x"], v[1] + v[2] * (q["top"] + q["chin"]) / 2)
+            def meet(q, v, z): x, y = mid(*v); return (min(0, max(W - W * z, x - z * q["x"])), min(0, max(H - H * z, y - z * (q["top"] + q["chin"]) / 2)), z)
+            out_ = meet(before, (hd, A), min(1.6, prev[2] / r)) if r < .9 else prev; N = meet(hd, (before, out_), min(1.6, A[2] * r)) if r > 1.1 else A; swing = min(.7, room * .8); begin, settle = t0, t0 + swing
+            J(f"tl.fromTo('#cam',{{{pos(prev)}}},{{{pos(out_)},duration:{push:.3f},ease:'power2.in',immediateRender:false}},{t0 - push:.3f});tl.fromTo('#cam',{{{pos(N)}}},{{{pos(A)},duration:{swing:.3f},ease:'power3.out',immediateRender:false}},{t0:.3f});")
+        elif i: J(f"tl.fromTo('#cam',{{{pos(prev)}}},{{{pos(A)},duration:{swing:.3f},ease:'power3.inOut',immediateRender:false}},{begin:.3f});")
         else: J(f"tl.set('#cam',{{transformOrigin:'0 0'}},0);")
         if cam == "open":   # begins near the face and falls back to the whole picture, then drifts
             fall = min(.55, (leave - settle) * .45); N = spot(1.32, 0); J(f"tl.fromTo('#cam',{{{pos(N)}}},{{{pos(A)},duration:{fall:.3f},ease:'expo.out',immediateRender:{'true' if i == 0 else 'false'}}},{settle:.3f});"); settle += fall
@@ -866,19 +1012,16 @@ def build(clip, plan_path, proj, given=None):
                 body = "'#base','#man'" if full(s) else "'#base'"
                 J(f"tl.set({me},{{opacity:0}},{max(0, t0 - early):.3f});" + gone + (f"tl.fromTo([{body}],{{scale:1}},{{scale:1.5,transformOrigin:'{ox:.0f}px {oy:.0f}px',duration:{D:.3f},ease:'power2.in',immediateRender:false}},{st:.3f});tl.set([{body}],{{scale:1}},{st + D + .02:.3f});" if full(s) else "") + f"tl.fromTo({me},{{scale:.3,opacity:0,clipPath:'inset(0% round 160px)'}},{{scale:1,opacity:1,clipPath:'inset(0% round 0px)',duration:{D:.3f},ease:'power3.inOut',immediateRender:false}},{st + .02:.3f});tl.set({me},{{clipPath:'none'}},{st + D + .04:.3f});")
             P.cue(t0, "whoosh", "", "-1dB")
-        elif how in ("whip", "push"):
-            ax, d = ("x", W) if how == "whip" else ("y", H); sg = (-1) ** i; J(f"tl.to('#stage',{{{ax}:{sg * d * .2:.0f},scale:1.45,{B(22)},duration:.13,ease:'power3.in'}},{max(0, t0 - .13):.3f});tl.fromTo('#stage',{{{ax}:{-sg * d * .2:.0f},scale:1.45,{B(24)}}},{{{ax}:0,scale:1,{B(0)},duration:.32,ease:'expo.out',immediateRender:false}},{t0:.3f});"); P.cue(t0, "whoosh", "whoosh/fast" if how == "whip" else "whoosh/soft", "-1dB")
-        elif how == "zoom": J(f"tl.to('#stage',{{scale:1.5,{B(16)},duration:.14,ease:'power3.in'}},{max(0, t0 - .14):.3f});tl.fromTo('#stage',{{scale:1.4,{B(20)}}},{{scale:1,{B(0)},duration:.34,ease:'expo.out',immediateRender:false}},{t0:.3f});"); P.cue(t0, "whoosh", "whoosh/deep", "-1dB")
-        elif how == "flash": J(f"tl.fromTo('#flash',{{opacity:0}},{{opacity:.95,duration:.05}},{max(0, t0 - .05):.3f});tl.to('#flash',{{opacity:0,duration:.26,ease:'power2.out'}},{t0:.3f});"); P.cue(t0, "object", "camera/shutter", "-4dB")
-        elif how == "wipe": J(f"tl.fromTo('#sheet',{{x:{-W * 1.8:.0f}}},{{x:0,duration:.16,ease:'power2.in',immediateRender:false}},{max(0, t0 - .16):.3f});tl.to('#sheet',{{x:{W * 1.8:.0f},duration:.24,ease:'power2.out'}},{t0 + .02:.3f});"); P.cue(t0, "slide", "slide/paper")
-        elif how == "dip": J(f"tl.fromTo('#flash',{{opacity:0}},{{opacity:.85,duration:.16,ease:'power1.in'}},{max(0, t0 - .16):.3f});tl.to('#flash',{{opacity:0,duration:.45,ease:'power2.out'}},{t0:.3f});")
-        elif how == "pixels":
-            rng = np.random.default_rng(i); order = rng.permutation(60); J("".join(f"tl.set('#px{q}',{{opacity:1}},{max(0, t0 - .16 + n * .16 / 60):.3f});tl.set('#px{q}',{{opacity:0}},{t0 + .02 + n * .2 / 60:.3f});" for n, q in enumerate(order))); P.cue(t0, "whoosh", "whoosh/soft", "-2dB")
-        elif how == "bubble": J(f"tl.set('#bub',{{transformOrigin:'50% 50%',x:{(-1) ** i * W * .3:.0f}}},{max(0, t0 - .22):.3f});tl.fromTo('#bub',{{scale:0}},{{scale:1,duration:.2,ease:'power2.in',immediateRender:false}},{max(0, t0 - .2):.3f});tl.to('#bub',{{scale:0,x:{(-1) ** (i + 1) * W * .5:.0f},duration:.34,ease:'power3.out'}},{t0 + .02:.3f});"); P.cue(t0, "whoosh", "whoosh/soft", "-1dB")
-        elif how == "blink": J(f"tl.fromTo(['#lidT','#lidB'],{{scaleY:0}},{{scaleY:1,duration:.09,ease:'power2.in'}},{max(0, t0 - .09):.3f});tl.to(['#lidT','#lidB'],{{scaleY:0,duration:.2,ease:'expo.out'}},{t0 + .02:.3f});"); P.cue(t0, "click", "switch/lamp", "-2dB")
-        if how in ("flash", "dip", "blink", "wipe", "pixels", "bubble"): J(f"tl.fromTo('#stage',{{scale:1,{B(0)}}},{{scale:1.2,{B(9)},duration:.16,ease:'power2.in',immediateRender:false}},{max(0, t0 - .16):.3f});tl.fromTo('#stage',{{scale:1.2,{B(9)}}},{{scale:1,{B(0)},duration:.36,ease:'expo.out',immediateRender:false}},{t0:.3f});")   # the cover alone hides nothing: the picture has to move through it
+        elif how != "cut": cover(how, t0, i, s["hard"], t1 - t0)
         if s.get("sound") == "none": P.cues = [c for c in P.cues if not t0 - .01 <= c[0] < t1]
         elif s.get("sound"): P.cue(s["words"][0]["t"], "object", s["sound"])
+    for n, t in enumerate(within): cover(("zoom", "push", "whip")[n % 3], t, n, True, 1)
+    for n, q in enumerate(spans):   # one canvas for each take; the picture under a full-screen scene is not drawn
+        q["a"] = max(0, q["a"] - .02) if n else 0; q["b"] = q["b"] if n + 1 < len(spans) else total; full_ = [(round(x["t0"] + .5, 3), round(x["t1"] - .6, 3)) for x in shots if x["shot"] in FULL and x["t1"] - x["t0"] > 1.2]
+        q["o"] = {**dict(accent=look["accent"], light=look["light"], dark=look["dark"], mono=bool(look.get("bw")) or look["style"] == "mono" or sat(look["accent"]) < .14, dur=round(q["b"] - q["a"], 3), views=q["views"]), **q["say"]}; q["rest"] = full_
+        J(f"tl.set('#sc{n}',{{autoAlpha:{1 if not n else 0}}},0);" + (f"tl.set('#sc{n}',{{autoAlpha:1}},{q['a'] + .02:.3f});" if n else "") + (f"tl.set('#sc{n}',{{autoAlpha:0}},{q['b']:.3f});" if n + 1 < len(spans) else ""))
+        bed = plan.get("bed", SCENE_BED.get(q["name"]))
+        if bed: P.cue(q["a"] + .01, "bed", bed, f"keep dur={q['b'] - q['a']:.1f}")
     ending = ""
     if end:
         eb, ek, deco = look["end"]; ebg = look[eb]; ink = look["light"] if bright(ebg) < .6 else look["dark"]; keep = look["shade"]; tt = P.case(end["title"], ek)
@@ -894,17 +1037,24 @@ def build(clip, plan_path, proj, given=None):
     shade = dict(soft='<feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".42"/>', whisper='<feDropShadow dx="0" dy="2" stdDeviation="9" flood-color="#000" flood-opacity=".2"/>', none='<feOffset dx="0" dy="0"/>',
         sticker=f'<feMorphology in="SourceAlpha" operator="dilate" radius="9" result="fat"/><feFlood flood-color="{dk}"/><feComposite in2="fat" operator="in" result="ring"/><feOffset in="ring" dy="7" result="low"/><feMerge><feMergeNode in="low"/><feMergeNode in="ring"/><feMergeNode in="SourceGraphic"/></feMerge>')[look["shade"]]
     px = "" if not any(s["how"] == "pixels" for s in shots) else f'<svg class="v" viewBox="0 0 {W} {H}">' + "".join(f'<rect id="px{q}" x="{q % 6 * 180}" y="{q // 6 * 192}" width="181" height="193" fill="{acc if q % 3 else look["light"]}" opacity="0"/>' for q in range(60)) + "</svg>"
-    three = ""
-    if P.things:   # three.js (MIT) draws the objects inside the film; nothing is stored but this one small file
+    three = ""; look_ = dict(accent=look["accent"], light=look["light"], dark=look["dark"], mono=bool(look.get("bw")) or look["style"] == "mono" or sat(look["accent"]) < .14)
+    for q in P.inner: q["o"] = {**look_, "dur": round(q["b"] - q["a"], 3), "views": q["views"], **q["say"]}
+    P.spans = spans or P.inner
+    if P.things or P.spans:   # three.js (MIT) draws the objects inside the film; nothing is stored but this one small file
         lib = three_js()
         shutil.copy(lib, os.path.join(proj, "assets/three.min.js")); shutil.copy(os.path.join(HERE, "things.js"), os.path.join(proj, "assets/things.js")); three = '<script src="assets/three.min.js"></script><script src="assets/things.js"></script>'; mine = own_things(plan["_dir"])
         for n in {q[1] for q in P.things} & set(mine): shutil.copy(mine[n], os.path.join(proj, f"assets/{n}.js")); three += f'<script src="assets/{n}.js"></script>'
+        if P.spans:
+            shutil.copy(os.path.join(HERE, "scenes.js"), os.path.join(proj, "assets/scenes.js")); three += '<script src="assets/scenes.js"></script>'; mine = own_scenes(plan["_dir"])
+            for n in {q["name"] for q in P.spans} & set(mine): shutil.copy(mine[n], os.path.join(proj, f"assets/scene_{n}.js")); three += f'<script src="assets/scene_{n}.js"></script>'
+    base_ = "".join(f'<canvas id="sc{n}" width="{W}" height="{H}"></canvas>' for n in range(len(spans))); base_ = f'<div id="base">{base_}</div>' if spans else f'<video id="base" class="clip" src="assets/clip.mp4" muted playsinline data-start="0" data-duration="{dur:.3f}" data-track-index="1"></video>'
     page = f'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width={W},height={H}"><script src="assets/gsap.min.js"></script>{three}<style>
 {'@font-face{font-family:"Urdu";src:url("assets/urdu.ttf")}' if urdu else ''}
 *{{box-sizing:border-box;margin:0}}body{{background:{dk}}}#root{{position:relative;width:{W}px;height:{H}px;overflow:hidden;background:{dk}}}
 #stage,#cam,.lay,#man,#ending,.v{{position:absolute;inset:0;width:100%;height:100%}}.v{{display:block;overflow:visible}}.lay{{visibility:hidden;will-change:transform}}
-#base,.man{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}#base,.man{{filter:{look["video"]}}}#bub{{position:absolute;left:-60%;top:-10%;width:220%;aspect-ratio:1;border-radius:50%;background:{acc};transform:scale(0)}}.bar{{position:absolute;left:0;right:0;height:7%;background:{dk}}}
+#base,.man{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}#base canvas{{position:absolute;inset:0;width:100%;height:100%}}#base,.man{{filter:{"none" if spans else look["video"]}}}#bub{{position:absolute;left:-60%;top:-10%;width:220%;aspect-ratio:1;border-radius:50%;background:{acc};transform:scale(0)}}.bar{{position:absolute;left:0;right:0;height:7%;background:{dk}}}
 .fl{{position:absolute;inset:0;perspective:900px;perspective-origin:50% 30%}}.fl svg{{transform-origin:50% 100%;transform:rotateX(58deg)}}
+.whole{{position:absolute;inset:0;overflow:hidden}}.whole>*{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}.whole .shade{{background:linear-gradient(0deg,#000b,#0000 42%)}}.whole .up{{background:linear-gradient(180deg,#000b,#0000 42%)}}.whole .mid{{background:#0006}}
 .card{{position:absolute;left:6%;width:88%;border-radius:{look["rx"]}px;overflow:hidden;box-shadow:{f"0 0 0 5px {acc}," if look["style"] in ("studio", "candy", "sport") else ""}0 40px 90px #000a}}.card>*{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
 #flash{{position:absolute;inset:0;background:{look["light"]};opacity:0}}#sheet{{position:absolute;inset:-10% -30%;background:{acc};}}#lidT,#lidB{{position:absolute;left:0;right:0;height:50.2%;background:{dk};transform:scaleY(0)}}#lidT{{top:0;transform-origin:50% 0}}#lidB{{bottom:0;transform-origin:50% 100%}}
 </style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{total:.3f}" data-width="{W}" data-height="{H}" data-fps="{FPS}">
@@ -913,11 +1063,11 @@ def build(clip, plan_path, proj, given=None):
 <radialGradient id="paper" cx=".5" cy=".4" r=".9"><stop offset="0" stop-color="{mix(look['light'], '#ffffff', .6)}"/><stop offset="1" stop-color="{mix(look['light'], dk, .16)}"/></radialGradient>
 <radialGradient id="lamp"><stop offset="0" stop-color="{acc if bright(acc) > .2 else look["light"]}" stop-opacity=".55"/><stop offset="1" stop-color="{acc if bright(acc) > .2 else look["light"]}" stop-opacity="0"/></radialGradient><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="4" fill="{dk}" fill-opacity=".5"/></pattern><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter><filter id="fog" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur stdDeviation="38"/></filter><filter id="lift" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".24"/></filter>
 <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".6" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient><radialGradient id="lit" cx=".5" cy=".6" r=".75"><stop offset="0" stop-color="{acc if bright(acc) > .5 else mix(acc, '#ffffff', .5)}"/><stop offset=".45" stop-color="{mix(acc, '#ffffff', .55 if bright(acc) > .5 else .72)}"/><stop offset="1" stop-color="#ffffff"/></radialGradient><filter color-interpolation-filters="sRGB" id="mb" x="-15%" y="0" width="130%" height="100%"><feGaussianBlur id="mbx" stdDeviation="0 0"/></filter><filter id="soft" x="-25%" y="-50%" width="150%" height="200%">{shade}</filter></defs></svg>
-<div id="stage"><div id="cam"><video id="base" class="clip" src="assets/clip.mp4" muted playsinline data-start="0" data-duration="{dur:.3f}" data-track-index="1"></video>{layer(P.back)}<div id="man">{men}</div>{layer(P.front)}</div></div>
+<div id="stage"><div id="cam">{base_}{layer(P.back)}<div id="man">{men}</div>{layer(P.front)}</div></div>
 {"<div class=bar style=top:0></div><div class=bar style=bottom:0></div>" if look.get("bars") else ""}{ending}<div id="bub"></div>{px}<div id="sheet"></div><div id="lidT"></div><div id="lidB"></div><div id="flash"></div></div>
 <script>const tl=gsap.timeline({{paused:true}});gsap.set('#sheet',{{x:{-W * 1.8:.0f},skewX:-12}});
-{chr(10).join(P.js)}
-{solid_js(P)}
+{(solid := solid_js(P)) and ""}{chr(10).join(P.js)}
+{solid}
 window.__timelines=window.__timelines||{{}};window.__timelines.main=tl;</script></body></html>'''
     open(os.path.join(proj, "index.html"), "w", encoding="utf-8").write(page)
     for s in shots:   # words that land in silence get a soft detail, so the film never goes empty between the big moments
@@ -978,16 +1128,48 @@ try{{{json.dumps(C3)}.forEach(([accent,light,dark,mono],r)=>{json.dumps(T3)}.for
     shutil.rmtree(d, ignore_errors=True); ok = js[:-3] + ".ok"
     if bad: os.path.isfile(ok) and os.remove(ok); print(f"NOT USABLE YET: {n}\n- " + "\n- ".join(dict.fromkeys(bad)) + f"\nPicture: {out}"); return 1
     open(ok, "w").write(hashlib.md5(open(js, "rb").read()).hexdigest()); print(f"USABLE: \"object\": \"{n}\". Look at {out} once: would someone name it at a glance? If not, change it and test again."); return 0
-def judge(film, shots, total, dur, said):
+def try_scene(js):
+    """Draws one own scene at five moments, in colour and in black and white, twice each, and refuses it when it is broken, dark, frozen, noisy at the top or different the second time."""
+    import cv2, tempfile; js = os.path.abspath(js); n = os.path.basename(js)[:-3]; bad = []; W2, H2 = 360, 640; T5 = (.2, 1.5, 3.5, 6.0, 9.0)
+    if not os.path.isfile(js): sys.exit(f"File not found: {js}")
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", n) or n in own_ready(): sys.exit(f"'{n}' cannot be used as a name: small letters only, and not one of {' '.join(own_ready())}.")
+    src = open(js, encoding="utf-8").read(); wild = [w for w in ("Math.random", "Date", "performance", "setTimeout", "requestAnimationFrame", "fetch", "http", "import", "eval") if re.search(r"\b" + re.escape(w) + r"\b", src)]
+    if wild: sys.exit(f"Not allowed in a scene (every frame must be the same each time, and nothing is loaded): {', '.join(wild)}")
+    if f"SCENES.{n}" not in src: sys.exit(f"The file must define  SCENES.{n} = (k, o) => ...  (references/scenes.md)")
+    r = subprocess.run(["node", "--check", js], capture_output=True)
+    if r.returncode: sys.exit("It is not valid JavaScript:\n" + r.stderr.decode(errors="replace")[:600])
+    d = tempfile.mkdtemp(prefix="scene"); [shutil.copy(a, os.path.join(d, b)) for a, b in ((three_js(), "three.min.js"), (os.path.join(HERE, "things.js"), "things.js"), (os.path.join(HERE, "scenes.js"), "scenes.js"), (js, "own.js"))]; C2 = (("#d8432f", "#f3efe6", "#16161a", False), ("#c0392b", "#f2f2f2", "#141414", True))
+    open(d + "/index.html", "w", encoding="utf-8").write(f"""<!doctype html><html><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="three.min.js"></script><script src="things.js"></script><script src="scenes.js"></script><script>window.ER='';window.onerror=(m,a,l)=>{{window.ER=m+' (line '+l+')'}}</script><script src="own.js"></script><style>*{{margin:0}}body{{background:#000}}canvas{{position:absolute;width:{W2}px;height:{H2}px}}#e{{position:absolute;color:#f00;font:22px Arial;width:1700px;z-index:9}}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="{W2 * 5}" data-height="{H2 * 3}" data-fps="30"><div id="e"></div></div><script>window.__timelines={{main:gsap.timeline({{paused:true}}).to('#e',{{x:0,duration:1}})}};
+try{{{json.dumps(C2)}.forEach(([accent,light,dark,mono],r)=>{{const k=document.createElement('canvas');k.width={W2 * 2};k.height={H2 * 2};const draw=scene(k,'{n}',{{accent,light,dark,mono,dur:10,views:[]}});const put=(t,c,row)=>{{draw(t);const q=document.createElement('canvas');q.width={W2};q.height={H2};q.style.left=c*{W2}+'px';q.style.top=row*{H2}+'px';q.getContext('2d').drawImage(k,0,0,{W2},{H2});document.getElementById('root').append(q)}};{json.dumps(T5)}.forEach((t,c)=>put(t,c,r));if(r){json.dumps(T5)}.slice().reverse().forEach((t,c)=>put(t,4-c,2))}})}}catch(e){{window.ER=window.ER||String(e.stack||e)}}if(window.ER)document.getElementById('e').textContent='ERROR '+window.ER;</script></body></html>""")
+    try: frames("snapshot", d, "--at", "0.5"); got = [os.path.join(r, f) for r, _, fs in os.walk(d) for f in fs if re.search(r"-at-[\d.]+s\.png$", f)]; im = picture(got[0])
+    finally: shutil.rmtree(d, ignore_errors=True)
+    out = js[:-3] + ".jpg"; keep(out, im[:H2 * 2]); cell = lambda r, c: im[r * H2:(r + 1) * H2, c * W2:(c + 1) * W2].astype(int); red = (im[:, :, 2] > 200) & (im[:, :, :2].max(2) < 40)
+    if red[:200].sum() > 150 and cell(1, 2).max() < 60: bad.append("it stops with an error, written in the picture")
+    else:
+        for r, c in ((r, c) for r in (0, 1) for c in range(1, 5)):
+            g = cell(r, c).max(2); 
+            if (g > 60).mean() < .12: bad.append(f"at {T5[c]} s it is too dark for a phone: only {(g > 60).mean() * 100:.0f}% of the picture can be seen")
+            if (g > 250).mean() > .25: bad.append(f"at {T5[c]} s large parts are burnt out to white")
+        if max(abs(cell(0, c) - cell(0, c + 1)).mean() for c in range(1, 4)) < 1.2: bad.append("after its first second it stands still: somebody or something must work in it, and the camera should drift")
+        if max(abs(cell(1, c) - cell(2, c)).max() for c in range(5)) > 24: bad.append("the same second looks different when it is drawn again: everything must depend on t alone")
+        g = cell(1, 2); g = (g.max(2) - g.min(2))[g.max(2) > 60]
+        if np.mean(g > 45) > .12 if len(g) else False: bad.append("it stays colourful in a black and white film: take colours through k.colour and the materials of the kit")
+        top = cell(1, 2)[:int(H2 * .3)].mean(2); fine = abs(np.diff(top, axis=1)).mean()
+        if fine > 9: bad.append("the upper third is too busy for words: keep it dark or plain, or put the words elsewhere on purpose")
+    ok = js[:-3] + ".ok"
+    if bad: os.path.isfile(ok) and os.remove(ok); print(f"NOT USABLE YET: {n}\n- " + "\n- ".join(dict.fromkeys(bad)) + f"\nPicture: {out}"); return 1
+    open(ok, "w").write(hashlib.md5(open(js, "rb").read()).hexdigest()); print(f"USABLE: \"scene\": \"{n}\". Look at {out} once: is the place clear at a glance, does the person look right, is anything floating or cut? If not, change it and test again."); return 0
+def judge(film, shots, total, dur, said, hard=(), calm=False):
     """The last look, done by the computer on every film: is anything wrong that a viewer would feel?"""
-    import cv2, flow; f = flow.stats(film); bad = []
+    import cv2, flow, cuts; f = flow.stats(film); felt = cuts.seen(film, hard)
+    bad = [f"{q[0]:.2f} s: the footage was cut here and the jump is still seen. Lay a full-screen scene over it, or begin a shot exactly there" for q in felt]
     at = lambda t: next((s for s in shots if s["t0"] - .1 <= t < s["t1"]), None); name = lambda t: (lambda s: f"'{' '.join(w['show'] for w in s['words'])}' ({s['shot']})" if s else "the end card")(at(t + .25))
     for i, n, k, *_ in f["J"]:
         own = at(i / 30); own = own and own["shot"] == "object" and own["t0"] + .45 < i / 30 < own["t1"] - .4   # the object's own flash, not a cut
-        if k == "BARE" and not own: bad.append(f"{i / 30:.2f} s: the cut into {name(i / 30)} is felt. Give that shot \"in\": \"slide\" or \"dive\"")
+        if k == "BARE" and not own and not any(abs(i / 30 - q[0]) < .15 for q in felt): bad.append(f"{i / 30:.2f} s: the cut into {name(i / 30)} is felt. Give that shot \"in\": \"slide\" or \"dive\"")
     for t, l in f["dead"]:
-        if t < dur: bad.append(f"{t:.2f} s: nothing moves for {l:.1f} s in {name(t)}")
-    if f["still"] > 15: bad.append(f"the picture stands still {f['still']:.0f}% of the time (under 12% is good)")
+        if t < dur and l > (3 if calm else 0): bad.append(f"{t:.2f} s: nothing moves for {l:.1f} s in {name(t)}")
+    if f["still"] > (45 if calm else 15): bad.append(f"the picture stands still {f['still']:.0f}% of the time (under 12% is good)")
     bad += [f"sound at {x.split()[0]} s is hidden under the voice" for x in said.splitlines() if "HIDDEN" in x][2:]   # one or two are normal
     if abs(f["T"] - total) > .3: bad.append(f"the film is {f['T']:.1f} s, expected {total:.1f} s")
     cap = cv2.VideoCapture(film); ims = []; step = max(.5, total / 120); wide = 12
@@ -1007,10 +1189,12 @@ def colours(clip):
 if __name__ == "__main__":
     A = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); S = A.add_subparsers(dest="do", required=True)
     q = S.add_parser("words"); q.add_argument("clip")
+    q = S.add_parser("blank", help="no footage: script.txt (one screen a line) or a voice recording becomes the base of a film made of 3D scenes"); q.add_argument("clip", help="the file to make, for example base.mp4"); q.add_argument("--script"); q.add_argument("--voice"); q.add_argument("--music")
+    q = S.add_parser("scene", help="test a 3D scene of your own (NAME.js) before a film may use it; without a name: list all scenes"); q.add_argument("js", nargs="?")
     q = S.add_parser("draft", help="write a first plan.json from the speech"); q.add_argument("clip"); q.add_argument("plan"); q.add_argument("--look")
     q = S.add_parser("cut", help="cut the person out now, once; start it in the background while the plan is written"); q.add_argument("clip")
     q = S.add_parser("thing", help="test an object of your own (NAME.js) before a film may use it; without a name: list all objects"); q.add_argument("js", nargs="?")
-    q = S.add_parser("check", help="read and repair a plan in a second, without building anything"); q.add_argument("clip"); q.add_argument("plan")
+    q = S.add_parser("check", help="read and repair a plan in a second, without building anything"); q.add_argument("clip"); q.add_argument("plan"); q.add_argument("--music")
     q = S.add_parser("looks"); q.add_argument("clip", nargs="?")
     q = S.add_parser("try"); q.add_argument("clip"); q.add_argument("plan"); q.add_argument("proj"); q.add_argument("--looks", required=True); q.add_argument("--cutout")
     for n in ("stills", "film"):
@@ -1030,14 +1214,18 @@ if __name__ == "__main__":
         if a.js: sys.exit(try_thing(a.js))
         print("Ready objects and the words that call them:"); [print(f"  {k:<10} {v[1]}") for k, v in THINGS.items()]; print("Your own, tested: " + (" ".join(own_things(".")) or "none")); sys.exit()
     if a.do == "cut": print(cut_all(a.clip)); sys.exit()
+    if a.do == "blank": a.script or a.voice or sys.exit("Give --script script.txt or --voice recording.m4a"); blank(a.script, a.clip, a.voice, a.music); sys.exit()
+    if a.do == "scene": sys.exit(try_scene(a.js) if a.js else print("Ready: plain (a lit wall for words). Last resort only, look.md comes first: writer letter" + "\nYour own, tested: " + (" ".join(own_scenes(".")) or "none")))
     if a.do in ("draft", "check"):
         wf = os.path.splitext(a.clip)[0] + ".words.json"; os.path.isfile(wf) or sys.exit(f"The spoken words are missing. Run first:  python edit.py words \"{a.clip}\""); words = json.load(open(wf, encoding="utf-8")); dur = info(a.clip)[0]; js = joins_of(a.clip)
         if a.do == "draft":
             if os.path.isfile(a.plan): sys.exit(f"{a.plan} exists already; it is not replaced.")
             cut_ahead(a.clip); d = draft(words, js, dur); st, _, n = (a.look or "").partition(":"); d["look"] = {**({"style": st} if st else {}), **({"palette": int(n)} if n else {})}
             open(a.plan, "w", encoding="utf-8").write('{"look": ' + json.dumps(d["look"]) + ',\n "shots": [\n  ' + ",\n  ".join(json.dumps(q, ensure_ascii=False) for q in d["shots"]) + "],\n \"end\": null}\n"); print(f"A first plan: {a.plan}. Improve it by meaning (which word is big, which place fits it), then: edit.py film. The person is being cut out meanwhile.")
-        plan = json.load(open(a.plan, encoding="utf-8-sig")); plan["_joins"] = js; plan["_dir"] = os.path.dirname(os.path.abspath(a.plan))
-        for q in timeline(plan, words, dur): print(f"  {q['t0']:6.2f}-{q['t1']:5.2f}  {q['shot']:<10} {' '.join('*' + w['show'] + '*' if w['big'] else w['show'] for w in q['words'])}")
+        plan = json.load(open(a.plan, encoding="utf-8-sig")); plan["_joins"] = js; plan["_bare"] = bare(a.clip); plan["_dir"] = os.path.dirname(os.path.abspath(a.plan)); got = timeline(plan, words, dur); short_media(got); song = getattr(a, "music", None) or plan.get("music"); hard = [q["t"] for q in cuts_of(a.clip) if q["hard"]]
+        if hard: print("  The footage jumps at " + ", ".join(f"{t:.2f}" for t in hard) + " s. Best covers: a full-screen scene over the jump, or a shot that begins on it")
+        if song: score(plan, song, got, dur, hard)
+        for q in got: print(f"  {q['t0']:6.2f}-{q['t1']:5.2f}  {q['shot']:<10} {' '.join('*' + w['show'] + '*' if w['big'] else w['show'] for w in q['words'])}")
         sys.exit()
     if a.do == "looks":
         for k, v in LOOKS.items(): print(f"{k:10} {v['use']}\n{'':10} colours: " + "  ".join(f"{n} {q['accent']}" for n, q in enumerate(v["palettes"], 1)))
@@ -1055,7 +1243,7 @@ if __name__ == "__main__":
             done = proj; c = [s for s in shots if not s.get("auto")]; pickd = [c[int(q * (len(c) - 1) / (min(5, len(c)) - 1 or 1))] for q in range(min(5, len(c)))]
             ims = shoot(proj, [still(s) for s in pickd] + ([round(total - .6, 2)] if total > dur else [])); tag = np.full((44, 324 * len(ims), 3), 255, np.uint8); cv2.putText(tag, f"{st} {look['palette']}", (12, 31), cv2.FONT_HERSHEY_SIMPLEX, .9, (20, 20, 20), 2, cv2.LINE_AA); rows += [tag, np.hstack(ims)]
         out = os.path.join(a.proj, "looks.jpg"); keep(out, np.vstack(rows)); [shutil.rmtree(q, ignore_errors=True) for q in made]; print(f"One row for each look: {out}"); sys.exit()
-    shots, total, dur, look = build(a.clip, a.plan, a.proj, a.cutout)
+    shots, total, dur, look = build(a.clip, a.plan, a.proj, a.cutout, getattr(a, "music", None))
     if a.do == "stills":
         import cv2; ims = shoot(a.proj, [still(s) for s in shots] + ([round(total - .6, 2)] if total > dur else []))
         n = 6; ims += [np.zeros((576, 324, 3), np.uint8)] * (-len(ims) % n); out = os.path.join(a.proj, "stills.jpg"); keep(out, np.vstack([np.hstack(ims[i:i + n]) for i in range(0, len(ims), n)])); print(f"Stills, in order: {out}\nNow the harsh review (keep-it-right.md), before any render: the five weakest shots, repaired together.")
@@ -1066,9 +1254,11 @@ if __name__ == "__main__":
         for t, k, i, say in wrong or []: print(f"  LOOK: {t:.2f} s, into shot {i + 1} ({shots[i]['shot']}): {say}")
         sil = os.path.join(a.proj, "silent.mp4"); frames("render", a.proj, "-o", sil, "--fps", str(FPS)); mine = os.path.join(a.proj, "cues_mine.txt"); cue = mine if os.path.isfile(mine) else os.path.join(a.proj, "cues.txt")
         voice = os.path.join(a.proj, "voice.wav"); subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", a.clip, "-vn", "-ac", "2", "-ar", "48000", "-af", "aresample=async=1:first_pts=0", voice], check=True)
+        if json.load(open(a.plan, encoding="utf-8-sig")).get("voice") is not False:   # louder and softer by meaning, lost words brought back; never another voice
+            import voice as speaker; wf = os.path.splitext(a.clip)[0] + ".words.json"; y, L_, told = speaker.treat(sound.read(voice), json.load(open(wf, encoding="utf-8")), speaker.tones_of(shots)); speaker.report(L_, told); speaker.write(voice, y)
         if a.silent: open(cue := os.path.join(a.proj, "none.txt"), "w").write("0.01 tick | -60dB\n")
         os.makedirs(os.path.dirname(MEMORY), exist_ok=True); json.dump((used() + [dict(style=look["style"], palette=look["palette"], accent=look["accent"])])[-30:], open(MEMORY, "w", encoding="utf-8"))   # so the next video can look different
-        m = subprocess.run([sys.executable, os.path.join(HERE, "sound.py"), "mix", sil, cue, a.out, "--mute", "--voice", voice, "--world", look["style"], *(["--music", a.music] if a.music else [])], stdout=subprocess.PIPE)
+        m = subprocess.run([sys.executable, os.path.join(HERE, "sound.py"), "mix", sil, cue, a.out, "--mute", "--voice", voice, "--world", look["style"], *(["--music", os.path.join(a.proj, "music.json")] if os.path.isfile(os.path.join(a.proj, "music.json")) else [])], stdout=subprocess.PIPE)
         said = m.stdout.decode("utf-8", errors="replace"); print(said, flush=True)
         if m.returncode: sys.exit(m.returncode)
-        sys.exit(judge(a.out, shots, total, dur, said))
+        sys.exit(judge(a.out, shots, total, dur, said, [q["t"] for q in cuts_of(a.clip) if q["hard"]] or [q["t0"] for q in shots if q.get("hard")], calm=bare(a.clip)))

@@ -1,6 +1,6 @@
 # Which look for this video
 
-Two videos should not come out alike unless the user wants a series. The look follows the video, never the last example you saw. Red with heavy condensed letters is one look of thirteen, not the house style.
+These thirteen looks dress type, colour and joins of a talking video; whole pictures made by code: `look.md`. Two videos should not come out alike unless it is a series.
 
 ## Choose
 
@@ -29,7 +29,10 @@ Two videos should not come out alike unless the user wants a series. The look fo
 
 ## They sent an edit they like
 
-Measure it, do not guess from one frame:
+**`reverse-engineer-reel` does the measuring**: every cut, the exact time of each caption change, tempo and how many cuts fall on the beat, a sheet of the first three seconds. Take its first four steps (video, picture, sound, repeated patterns) and its teardown; build with our own tools, words, sounds and story. A file they have is best; do not get round a login.
+Its scripts call `python3`, which Windows does not have. In Git Bash first: `python3(){ python "$@"; }; export -f python3; export PYTHONUTF8=1`. Its paid sound and video services are never needed: ours is free.
+
+Without it, measure by hand, do not guess from one frame:
 1. A contact sheet at 2 frames a second for the layouts, then a strip at 10-15 a second round two or three word entrances and transitions. If `reanimate` is installed its `frames.ts` and `sheet.ts` make both with times on them.
 2. The cuts: `ffmpeg -i ref.mp4 -vf "scdet=threshold=12" -an -f null -` prints the time of each. Length divided by cuts gives the rhythm. A reference with no cuts at all lives from its camera and its type.
 3. Write down: room kept, darkened or removed; how the big word is made and how it arrives; what the small words look like; what stands round the word; the one accent colour; how shots change; how much of the time there is no type.

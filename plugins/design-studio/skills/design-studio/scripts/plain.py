@@ -1,6 +1,6 @@
 """Imported first by every script: what is missing or wrong is said in one plain line instead of a page of code."""
 import json, os, sys, urllib.error
-NEED = "faster-whisper onnxruntime opencv-python numpy imageio-ffmpeg fonttools"
+NEED = "faster-whisper onnxruntime opencv-python numpy imageio-ffmpeg fonttools ezdxf"
 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 def say(kind, e, tb):

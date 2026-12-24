@@ -234,20 +234,30 @@ def mix(a):
     if a.voice: speech = fit(read(a.voice)); base += speech
     level = lambda x: float(np.percentile(e[e > e.max() - 30], 85)) if (e := env(heard(x), .1)).max() > -60 else None
     lead = level(base)
+    beats = []
     if a.music:
-        m = read(a.music); m = fit(m); k = min(n, int(.6 * R)); m[-k:] *= np.linspace(1, 0, k)[:, None]; own = level(m)
-        if own is None: sys.exit(f"{a.music} is silent.")
-        if lead is not None:  # music under a voice: 12 dB down, 5 more while someone speaks
-            talk = env(heard(base), .1) > lead - 14; g = np.where(np.convolve(talk, np.ones(5), "same") > 0, -5.0, 0.0)
-            g = np.convolve(np.pad(g, 3, "edge"), np.ones(7) / 7, "valid"); g = np.interp(np.arange(n), (np.arange(len(g)) + .5) * .1 * R, g)
-            m *= 10 ** ((lead - 12 - own + g) / 20)[:, None]
+        import music
+        if a.music.lower().endswith(".json"): q = json.load(open(a.music, encoding="utf-8")); song = music.read(q["file"])
+        else: song = music.read(a.music); q = dict(file=a.music, level=song["level"], start=music.place(song, dur, [(c["t"], 2 if BUCKET.get(c["role"], 2) < 2 else 1) for c in cs])); q["beats"] = music.under(song, q["start"], dur)
+        beats = [b[0] for b in q["beats"] if b[1] > .5]; m = fit(music.lay(read(q["file"]), song, q["start"], dur, R)); k = min(n, int(1.0 * R)); m[-k:] *= (np.linspace(1, 0, k) ** 1.4)[:, None]; own = level(m)
+        if q["start"] > .05: k = min(n, int(.04 * R)); m[:k] *= np.linspace(0, 1, k)[:, None]
+        if own is None: sys.exit(f"{q['file']} is silent there.")
+        if lead is not None:   # the voice is 100. The song has its own volume while nobody speaks and goes well under every word; a breath is not a pause
+            talk = np.convolve(env(heard(base), .1) > lead - 14, np.ones(7), "same") > 0; g = np.full(len(talk), 20 * np.log10(q["level"] / 100)); duck = 8.0; tone = lambda x: spectrum_gain(x, lambda f: ((f > 300) & (f < 4000)).astype(float)); say, sing = env(tone(base), .1), env(tone(m), .1); on = env(heard(base), .1) > lead - 8
+            if on.any(): duck = float(np.clip(9 - (np.median(say[on] - sing[on]) - (lead - own) - g[0]), 8, 18))   # the words must stay 9 dB above it where speech lives
+            g = np.where(talk, g - duck, g)
+            for t0, t1 in q.get("strong", []): g[int(t0 * 10):int(t1 * 10) + 1] -= 2   # the strongest lines stand more alone
+            for c in cs:   # a big sound gets a little room
+                if c["role"] in BIG: i = int(c["t"] * 10); g[i:i + 3] -= 3
+            g = np.convolve(np.pad(g, 3, "edge"), np.ones(7) / 7, "valid"); g = np.interp(np.arange(n), (np.arange(len(g)) + .5) * .1 * R, g); m *= 10 ** ((lead - own + g) / 20)[:, None]
+            print(f"Music: {q['level']} % while nobody speaks, {duck:.0f} dB lower under the voice, from {q['start']:.1f} s of the song.")
         base += m
     if lead is None: lead = level(base)
     alone = lead is None; ref = -20.0 if alone else lead
     for c in cs:
         c["from"] = a.cues
         if c["t"] > dur or c["t"] < 0: sys.exit(f"{a.cues} line {c['line']}: {c['t']} s is outside the film ({dur:.2f} s).")
-    if a.world: cs = choose(cs, a.world, dur, os.path.basename(a.out))
+    if a.world: cs = choose(cs, a.world, dur, os.path.basename(a.out), 1.3 if a.music else .62)
     make(cs, folder := os.path.splitext(a.out)[0] + "_sounds")
     if a.world:
         for _ in range(4):   # two names, one sound: the freer one is exchanged
@@ -271,6 +281,7 @@ def mix(a):
             if len(seg) > 1000 and len(b) == len(seg):
                 q = np.fft.rfftfreq(len(seg), 1 / R); S = np.abs(np.fft.rfft(seg.mean(1))) ** 2; B = np.abs(np.fft.rfft(b.mean(1))) ** 2; tot = S.sum() + 1e-12
                 gap = max([10 * np.log10((S[k].sum() + 1e-12) / (B[k].sum() + 1e-12)) for lo, hi in ((40, 200), (200, 1000), (1000, 4000), (4000, 16000)) if S[k := (q >= lo) & (q < hi)].sum() > tot * .02] or [0])
+                if beats and c["role"] not in BIG and min(abs(c["t"] - b) for b in beats) < .045: y = y * 10 ** (-2 / 20); gap = max(gap, 0)   # the beat itself already sounds there
                 if gap < -3 and c["role"] not in BIG: lift = min(10, -3 - gap); y = y * 10 ** (lift / 20); gap += lift; want += lift
                 near = under[min(len(under) - 1, int(c["t"] * 10))]
                 if gap < -6: note = f"  HIDDEN under the voice or music ({gap:.0f} dB): raise it, move it, or drop it"

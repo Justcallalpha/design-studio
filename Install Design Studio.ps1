@@ -10,7 +10,7 @@ param(
 
 $MarketplaceName = 'design-studio'
 $PluginId = "design-studio@$MarketplaceName"
-$PythonPackages = @('faster-whisper', 'onnxruntime', 'opencv-python', 'numpy', 'imageio-ffmpeg', 'fonttools')
+$PythonPackages = @('faster-whisper', 'onnxruntime', 'opencv-python', 'numpy', 'imageio-ffmpeg', 'fonttools', 'ezdxf')
 # Makes sound effects. Installed on its own, so a problem here does not stop the others.
 $SoundPackage = 'https://github.com/Leonxlnx/earshot/archive/refs/tags/v1.0.0.zip'
 $Problems = New-Object System.Collections.ArrayList
@@ -142,22 +142,22 @@ Write-Step '1. Checking what is on this computer'
 $claude = Confirm-Tool 'Claude Code' 'Anthropic.ClaudeCode' 'Design Studio runs inside it.' { Find-Claude }
 $git = Confirm-Tool 'Git' 'Git.Git' 'It downloads Design Studio and its updates.' { Find-Program 'git' }
 $node = Confirm-Tool 'Node' 'OpenJS.NodeJS.LTS' 'It is used to build and check websites and videos.' { Find-Program 'node' }
-$python = Confirm-Tool 'Python' 'Python.Python.3.13' 'It is used for captions and cutouts in videos.' { Find-Python }
+$python = Confirm-Tool 'Python' 'Python.Python.3.13' 'It is used for videos, floor plans and keeping old versions.' { Find-Python }
 $ffmpeg = Confirm-Tool 'FFmpeg' 'Gyan.FFmpeg' 'It cuts and saves videos.' { Find-Program 'ffmpeg' }
 
-Write-Step '2. Video helpers for Python'
+Write-Step '2. Helpers for videos and floor plans'
 $pipText = "python -m pip install $($PythonPackages -join ' ')"
 if ($DryRun) { Write-Plan "ask, then run: $pipText"; Write-Plan "run: python -m pip install $SoundPackage" }
-elseif (-not $python) { Write-Note 'Skipped, because Python is not ready.' }
-elseif (Read-YesNo 'Install the caption and cutout helpers? This is a large download.') {
+elseif (-not $python) { Add-Problem 'The helpers were skipped, because Python is not ready. Websites, posters and logos still work. For videos and floor plans, run this file again.' }
+elseif (Read-YesNo 'Install them now? The download is about 200 MB.') {
     & $python -m pip install $PythonPackages | Out-Host
-    if ($LASTEXITCODE -eq 0) { Write-Good 'Video helpers installed' }
-    else { Add-Problem 'The video helpers did not install. Everything except captions and cutouts still works.' }
+    if ($LASTEXITCODE -eq 0) { Write-Good 'Helpers installed' }
+    else { Add-Problem 'The helpers did not install. Websites, posters and logos still work; video editing and floor plans do not. Check the internet connection and run this file again.' }
     & $python -m pip install $SoundPackage | Out-Host
     if ($LASTEXITCODE -eq 0) { Write-Good 'Sound effects installed' }
     else { Add-Problem 'The sound effects did not install. Videos will use the simpler built-in sounds.' }
 }
-else { Write-Note 'Skipped. You can run this again later.' }
+else { Add-Problem 'The helpers were skipped. Video editing and floor plans need them; run this file again when you want them.' }
 
 Write-Step '3. Installing Design Studio'
 if ($DryRun) {
@@ -201,5 +201,6 @@ Write-Step 'Finished'
 if ($DryRun) { Write-Host '  Practice run complete. Nothing was changed.'; exit 0 }
 foreach ($problem in $Problems) { Write-Note $problem }
 Write-Host '  Close Claude completely and open it again.'
-Write-Host '  Then say: make me a poster for my exhibition'
+Write-Host '  Then open Code, choose a folder, and say: make me a poster for my exhibition'
+    Write-Host '  Ten more requests to copy are in README.md, next to this file.'
 [void](Read-Host '  Press Enter to close')

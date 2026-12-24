@@ -6,7 +6,7 @@ For product films, one-off scenes and copying a style, when `scripts/edit.py` is
 
 `edit.py` follows a face, so when the product fills the frame build it by hand:
 - **Look for the brand's own pictures first** (their shop, their folder). Studio photos of the same product, in the same pose, give match cuts the phone footage cannot: one model changing colour on the spoken word. Only products that are in the video.
-- **One signature idea from the product, used three or four times at most**: a zip that opens a tracksuit film, reveals the offer, changes the colour and closes the end. All other scenes are built another way, and at least a third of the film is the real footage left alone. A first version had a zip in almost every scene: it was well made and still rejected as worn out.
+- **One signature idea from the product, used three or four times at most**: a zip that opens a tracksuit film, reveals the offer, changes the colour and closes the end. All other scenes are built another way, and at least a third of the film is the real footage left alone.
 - For such a film draw everything above the footage on one canvas as a function `draw(t)`, driven by a setter on one linear tween, and keep the footage as one video underneath. Every frame is then exact, and stills at any second are cheap.
 - Look at stills for: the first frame (it is the thumbnail: face visible, mouth and eyes open), closed eyes, a head cut by an edge, words over a face, a hanger or a label, and two equal facts shown at unequal size (30% and 50%).
 - **Show directions before building.** Three or four finished stills with different ideas, then the film.
@@ -53,7 +53,6 @@ Taken from edits that work, measured frame by frame.
 - Type lands on the word being spoken, or up to 0.05 s before it. Never after.
 - Once a title has landed it does not wander by itself. The camera, the person or the next thing moves.
 - Cut on the fastest frame of a move, and keep the direction across the cut.
-- A new idea every 0.8-2 s in a reel; then a rest. Constant noise reads as cheap.
 - Weight: heavy things start slowly and overshoot little; light things flick. Eyes and head lead, the body follows.
 - In a composed video every move sits on the paused GSAP timeline, with no timers, no unseeded random and no `motion-kit.js`.
 - To film a real web page, keep its own code and the kit. Before the page loads, replace `performance.now`, `Date`, `requestAnimationFrame` and `setTimeout` with a clock you step 1/30 s at a time, pause every `document.getAnimations()` and advance its `currentTime`, send real mouse events, and take one headless Chrome screenshot per step. `scripts/clock.js` is that clock: add it before the page's own scripts, then call `__step(1000/30)` and `await __settle()` before each screenshot.

@@ -1,6 +1,6 @@
 # Editing a talking video in the fast studio style
 
-This is one style, measured closely. The rhythm, the shot list and the mistakes help every video; its type, grade and colours belong to the `studio` look. For the others see `video-looks.md`.
+One quick, loud style, measured closely; its type, grade and colours belong to the `studio` look. The others: `video-looks.md`.
 
 Learned from nine finished reels (30-53 s, vertical). **(M)** = measured, the rest is judgement from looking. Technique only: the words, colours, logo and pictures are always the user's own. "Accent" is their one brand colour.
 
@@ -9,7 +9,7 @@ Learned from nine finished reels (30-53 s, vertical). **(M)** = measured, the re
 - A cut every 1.1 s (M, middle value; half fall between 0.8 and 1.8 s; 0.4-0.8 cuts a second). One hold of 3-8 s is normal when a scene keeps changing inside.
 - One idea = one shot. Cut where the sentence turns, not on a grid.
 - First type within 0.4 s. No intro, no logo first.
-- A word starts to appear as it is spoken (M: 15 of 19 words checked began 0.1 s before to 0.25 s after) and is complete 0.15-0.3 s later. Never show a punch line early.
+- A word starts 0.1 s before to 0.25 s after it is spoken (M) and is complete 0.15-0.3 s later. Never show a punch line early.
 - Every hold drifts 3-8% in scale. Only the end card rests.
 - About half person with type, half built scenes. Never three shots of one kind in a row.
 
@@ -59,8 +59,6 @@ Seconds are for the entrance. Layers: background, type, `cut.webm` on top. Sound
 | 23 | Porthole | Person shrinks into a circle on black, words follow its rim | slide |
 | 24 | Block dissolve | Accent silhouette breaks into squares and shows the person, 0-0.6 s. An opening | riser, short |
 
-Exit: words leave with their scene, never one by one.
-
 ## Type
 
 - **Hit:** extra-condensed heavy caps, one word, accent, thin light edge, dark extruded shadow.
@@ -72,20 +70,9 @@ Exit: words leave with their scene, never one by one.
 
 ## Transitions
 
-0.08-0.25 s for a carried cut, 0.3-0.6 s when one scene turns into the next. No plain cuts: see "No felt cuts" in `video.md`. Three or four kinds per film.
+0.08-0.25 s for a carried cut, 0.3-0.6 s when one scene turns into the next; three or four kinds per film, no plain cuts ("No felt cuts" in `video.md`). Default: glide. Into and out of full-screen scenes: slide or glide. Whip (15-25% with blur, both sides the same direction) once or twice. White over-exposure falling in 0.2 s: a new world. Soft diagonal accent wipe: next list item. Orange film burn: memory, humour. Halftone or blocks: into posters. Push into a card until it fills the frame: into an example.
 
-| Kind | Use |
-|---|---|
-| Glide: the person stays, old words leave with blur as new ones come, the camera swings a little | Default |
-| Slide: both scenes travel together like one long board | Into and out of a full-screen scene |
-| Whip: move 15-25% with blur, both sides the same direction | A jump in energy, once or twice |
-| White over-exposure falling to normal in 0.2 s | A new world |
-| Accent wipe, soft edge, diagonal | Next list item |
-| Orange film burn | Memory, humour |
-| Halftone or blocks | Into posters |
-| Push into a card until it fills the frame | Going into an example |
-
-Alternate two framings of the person at cuts: full and 1.3x closer. This replaces a second camera.
+Alternate two framings of the person at cuts, full and 1.3x closer: this replaces a second camera.
 
 ## Grade
 
@@ -93,12 +80,9 @@ Darker, more contrast, colours pulled down except the accent; vignette, a little
 
 ## Sound
 
-- Measured round 221 cuts: airy sound (above 9 kHz) rises 0.1 s before the cut, peaks on it or up to 0.1 s after at 3-5 dB over its surroundings, and is gone 0.3 s later. Low thump rises only 1-2 dB: most cuts get air, not a boom.
-- In pauses the sound left sits 9-15 dB below the voice in most reels (M), peaks near voice level: music, effects and room together, not separable.
-- Loudness: -14 LUFS, all nine (M).
-- Music: one reel has a steady pulse every 0.52 s under the voice, the calm one cuts its montage exactly on a 0.54 s beat (M). The rest show no clear beat, so music under speech is a choice.
-- About one effect for every 0.6-0.9 s, every one a different sound: strong on the payoffs, soft air on the joins, small details between. Repeats are what hurts, not the number: `sound.py mix --world` never uses a sound twice.
-- `sound.py` holds the levels; keep them.
+- Round 221 cuts (M): airy sound rises 0.1 s before the cut, peaks on it or up to 0.1 s after at 3-5 dB over its surroundings, gone 0.3 s later. Low thump rises only 1-2 dB: most cuts get air, not a boom.
+- In pauses the sound left sits 9-15 dB below the voice (M). Loudness -14 LUFS (M). `sound.py` holds the levels; keep them.
+- Music under speech is a choice: only two of the nine show a clear beat.
 
 ## Calm variant
 
@@ -139,10 +123,6 @@ Do not fake a person's pose, clothes or place.
 
 ## Mistakes
 
-- Every word big. If all shout, none does.
-- An object that is not in the sentence.
-- Type over the eyes or mouth, or a hit word hidden by the head.
-- A cutout with a halo, no shadow, or a cut edge in open space.
-- Late words, more than 0.3 s behind the voice.
-- A new font or transition in every shot.
-- Text on screen that nobody said, or a number the user did not give.
+- Every word big: if all shout, none does. A new font or transition in every shot.
+- Type over the eyes or mouth; a cutout with a halo, no shadow, or a cut edge in open space.
+- Words more than 0.3 s behind the voice.

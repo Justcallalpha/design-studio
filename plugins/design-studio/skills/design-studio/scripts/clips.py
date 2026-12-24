@@ -305,7 +305,7 @@ def cut(a, picks, out, one=None):
                 m = (w["start"] + w["end"]) / 2
                 if b / FPS <= m < e / FPS: new.append({"text": w["text"], "start": round(max(0, w["start"] - b / FPS) + at / FPS, 3), "end": round(min(e / FPS, w["end"]) - b / FPS + at / FPS, 3)})
             at += e - b
-        save(path[:-4] + ".words.json", new); done.append(dict(name=str(p.get("name") or name), file=path, seconds=round(at / FPS, 2), why=p.get("why", ""), text=" ".join(w["text"] for w in new)))
+        save(path[:-4] + ".words.json", new); save(path[:-4] + ".jumps.json", [round(sum(e - b for b, e in fr[:k]) / FPS, 3) for k in range(1, len(fr))]); done.append(dict(name=str(p.get("name") or name), file=path, seconds=round(at / FPS, 2), why=p.get("why", ""), text=" ".join(w["text"] for w in new)))
         print(f"  {path}\n  {at / FPS:.1f} s, {log['silence']:.1f} s of silence out" + (f", removed: {', '.join(log['fillers'])}" if log["fillers"] else "") + (f", left in because it is joined to the next word: {', '.join(log['stuck'])}" if log["stuck"] else "") + (f"\n  CHECK: {note}" if note else ""))
     if snd.steady: print("The background is almost as loud as the voice (music or noise), so pauses could not be shortened.")
     if not one: save(os.path.join(out, "clips.json"), done)

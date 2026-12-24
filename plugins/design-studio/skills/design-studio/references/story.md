@@ -14,6 +14,8 @@ Read this before cutting anything where someone talks for more than 10 seconds, 
 6. **`story.py join FOLDER/story --out clip.mp4`** cuts and joins: one size, one loudness, close colours, pauses tightened. It also writes the words and where the pieces meet. The person is cut out in the background from this moment, so write the plan at once.
 7. **Edit** `clip.mp4` as usual (`video.md`). Begin a new shot at every place where pieces meet, or cover it with a full-screen shot; `edit.py` warns where you forgot. A jump between two clips of one person in the same seat looks best covered by a different framing or a new world.
 
+**One seamless film.** Where two pieces meet, plan what covers the jump while you write the plan: a full-screen scene, or a new shot with a move of the whole picture (`video.md`, Cuts of the footage itself).
+
 Clips without speech (the place, the hands, the product) are pictures to lay over the voice: use them as `media` in a `card` shot on the word they show, not as pauses in the story.
 
 One long clip works the same way: put it alone in a folder.
@@ -33,11 +35,17 @@ What makes it stronger:
 - **Hook under 3 seconds**, at most 12 words: the trouble, the number, the claim, or the result before the reason. Never a greeting, "so", "today I will" or who they are.
 - **Therefore or but, never "and then".** Between any two parts, one of these words must fit. If only "and then" fits, one part can go.
 - **Plant and return.** Show or name something early that has a meaning only later: an object, a number, a card turned face down. The film feels finished when it comes back.
+- **The end is made of things already seen.** List everything the last scene needs; each must have appeared earlier for another reason, best inside a joke or a side detail.
+- **Show the danger or the surprise through something else first**: a shadow, a reflection, a gap, a sound. And let the viewer know a little more than the person in the film.
+- **Words never name what the picture shows.** One of the strongest films has 19 words, none about the person it is about.
+- **Quick, quick, quick, then stay.** The longest shot sits on the feeling and is several times longer than the others. Silence belongs on the joke or the turn.
 - **Make the open question visible.** A list with one line still empty, a progress line with a flag marked "?", a covered number. The eye sees that something is still to come. Works very well in lists of steps.
 - **Tell them which part matters**: "the third one is the one people miss" holds better than "three tips". It must be true.
 - **One example instead of three claims**, with a name, a day or an amount they really said.
 - **Say it once.** A second way of saying the same thing goes, even a pretty one. Keep the shorter.
 - **Turn every 20 seconds at the most**, in short films every 8 to 12.
+
+- **Start from a life, not from a list.** The best material is a thing someone lived, with its odd details. Your part is order, gaps and a new angle on it. Do not hand out "viral ideas", and do not rebuild somebody else's film with another face in it.
 
 ## Which beats for which film
 
