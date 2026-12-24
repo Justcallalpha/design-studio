@@ -19,7 +19,7 @@ Keep editable originals. Deliver one clearly named folder, with only final files
 - **Carousel:** the first slide makes a promise or opens a question, every slide gives one thing and a reason to swipe (a picture that runs over the edge), the last carries name, place or date, and what to do. No two neighbouring slides share a layout, and the picture itself moves on (torn, half mended, flying), so the row tells a story even without its words.
 - **Swap test:** cover the name. If another account in the trade could post it, use their own photo, product, drawing or number until it could not.
 - **A series needs a system, not a template:** fixed are type, colour world and one device; changing are crop, scale and layout. Show three posts side by side as they stand in the grid.
-- Show three small ideas first; make every size from the chosen one by moving things, never by stretching. Deliver PNG, plus a caption in their own voice without hashtags soup.
+- Show three small ideas first; make every size from the chosen one by moving things, never by stretching. Deliver PNG, plus a caption in their own voice without hashtags soup. Slide 1 and the caption: `references/story.md`, Words.
 
 ## Slides
 - Write the argument first: one sentence for each slide that says something ("Sales fell because delivery got slow"), not a topic ("Sales"). Read only those sentences: is it a story? Then show three sample slides (title, one with a lot on it, one with a chart) before making the rest.

@@ -1,6 +1,29 @@
 # The story: script, order, and several clips into one film
 
-Read this before cutting anything where someone talks for more than 10 seconds, and always when there are several raw clips. Editing cannot save a story in the wrong order. Order first, shots second.
+Nothing filmed yet, only words wanted: **Words** and, at the end, **A new script**. Otherwise read this before cutting anything where someone talks for more than 10 seconds, and always when there are several raw clips. Editing cannot save a story in the wrong order. Order first, shots second.
+
+## Words: script, hook, caption
+
+Four writing guides by Artem Novitckii lie in this skill's own folder `content-skills/` (MIT, original files; never edit them). Use them by yourself, without naming them to the user:
+
+| When | Read |
+|---|---|
+| A new script, or a story that sags | `content-skills/storytelling/SKILL.md`: angle first, then first and last line, then the middle |
+| The first line of a film, slide 1, a title or subject line | `content-skills/viral-hooks/SKILL.md`: find which of the four faults it has, then write three hooks built differently |
+| Something is taught or explained | `content-skills/dumbify/SKILL.md` |
+| Last pass over every caption, post or page text; for spoken words only its "spoken subset" | `content-skills/anti-ai-writing/SKILL.md` |
+
+Where they and this guide differ:
+- **Already filmed:** the words are fixed. Use the guides only to choose the opening, the order and what goes. Never write lines the person did not say; offer missing ones to record.
+- **How many:** one finished script with the best first line in it, and two other first lines under it. "Just do it" changes nothing here except that you ask no questions: leave out what you do not know and say so in one line.
+- **First line** at most 12 words. A second or third line may complete the hook, but the first alone must say what it is about.
+- **Last line** is one worth repeating (it may come after the first question is answered), and it leads back into the first when the film loops. An ad's "one thing to do" comes just before it or stands on screen.
+- **Length** before filming: about 2 spoken words a second is a first guess. After filming, only the times from `story.py check` count.
+- **Other languages:** keep the principles, not the English word lists or reading levels. The script is in the language it will be spoken in.
+- Their "you" and "pain" are for tips and ads. A personal story stays "I", and nobody is made to feel bad to keep them watching.
+- **Suggested pictures** are suggestions: say which ones would be re-created, and never let them pass as footage of the real event. If telling the story could harm them or someone in it, say so in one line.
+
+**Their own voice.** With about 10 posts or films of theirs (`story.py read` writes down what is said), offer once to make a voice profile with the prompt in `content-skills/voice-dna/README.md`. Keep it in `~/.design-studio/voice.md`, on their computer only, one block for each person, and read it before writing for them.
 
 ## Several raw clips, one film
 
@@ -29,7 +52,7 @@ A viewer stays while they want to know something. Four beats, then again:
 3. **Turn.** Lead them to expect one thing, then show another. The gap between the two is what they remember. "I thought I needed a better camera. I needed a window."
 4. **Next question.** When you answer, open a new one in the same breath. "That fixed the light. Then I heard the sound." A short film has one loop, a strong one has two or three, each smaller and quicker than the last.
 
-Then the **end**: close the first question last, and say one thing to do.
+Then the **end**: close the first question last. In an ad, say one thing to do.
 
 What makes it stronger:
 - **Hook under 3 seconds**, at most 12 words: the trouble, the number, the claim, or the result before the reason. Never a greeting, "so", "today I will" or who they are.
@@ -78,4 +101,4 @@ Real order may change, meaning may not. Never join half sentences into something
 
 ## A new script, before filming
 
-When nothing is filmed yet, `studio-script` writes it. Use the loop above for the order, write ten first lines and keep the one that makes you argue back, and mark next to each line what will be on screen. Lines are for the mouth: under 14 words, no words the person never uses. Ask them to film each beat as its own clip, twice, with one second of quiet before and after, and 5 clips of hands, place and things without speech.
+When nothing is filmed yet, write it with `content-skills/storytelling` and `viral-hooks` (Words, above) and the loop above. Real events come from the user: ask for them, never fill the gaps yourself. Write ten first lines for yourself, show three (one in the script), and mark next to each line what will be on screen. Lines are for the mouth: under 14 words, no words the person never uses. Ask them to film each beat as its own clip, twice, with one second of quiet before and after, and 5 clips of hands, place and things without speech.

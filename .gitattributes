@@ -1,2 +1,3 @@
 * text=auto eol=lf
 plugins/design-studio/skills/design-studio/motion-design/** -text
+plugins/design-studio/skills/design-studio/content-skills/** -text

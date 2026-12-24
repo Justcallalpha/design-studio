@@ -1,6 +1,6 @@
 ---
 name: design-studio
-description: Design partner for websites, apps, dashboards, prototypes, logos, brand guidelines, posters, slides, video editing, reels, ads, motion graphics, Figma screens, AutoCAD plans and Blender scenes. Use whenever the user wants something designed, redesigned, animated, edited, un-slopped, made to look professional, premium or Apple-like, gives a raw video, several raw clips to join into one, or a poster to improve, wants clips from a long video, or wants design options to choose from, even if they never say "design studio".
+description: Design partner for websites, apps, dashboards, prototypes, logos, brand guidelines, posters, slides, video editing, reels, ads, motion graphics, Figma screens, AutoCAD plans and Blender scenes. Use whenever the user wants something designed, redesigned, animated, edited, un-slopped, made to look professional, premium or Apple-like, gives a raw video, several raw clips to join into one, or a poster to improve, wants clips from a long video, a video script, story, hook or caption written or improved, or wants design options to choose from, even if they never say "design studio".
 ---
 
 # Design Studio
@@ -40,6 +40,7 @@ Open the guide in the right column **before** planning. Two jobs in one request:
 | Add or fix animation | Read `references/animations.md`, then go to Build and Check |
 | Edit a video, reel or ad that has footage, motion graphics on a clip | Read `references/video.md`; a shop or product clip or a one-off scene also `references/video-by-hand.md`; things that appear when named: `references/objects.md` |
 | A raw video to edit, several raw clips or parts to make into one film, or a long video to turn into clips | Read `references/video.md`, "Raw video in, finished edit out". Several parts, or a story told in a weak order: `references/story.md` first (`scripts/story.py` hears all parts, you choose the order, it joins them). Do the whole edit yourself. The 4 directions are the same words in four of the 13 looks (`edit.py try`); skip them if they said "just do it" |
+| "Write me a script, a story, a hook, a caption", "my hook is weak", "make this text sound like me" | `references/story.md`, Words. Text only: no design options, no film unless they ask |
 | "This looks like AI", "make it better", fix an existing site or screen | `references/unslop.md` |
 | A film of a **product, app, website or logo** without a person: launch, promo, "motion graphic for my app", logo animation, "start motion design" | `references/product-motion.md` |
 | A video **without footage**: only a script, a voice, a topic, or "make me a video" | `references/video.md`, "No footage at all": words, panels and solid objects on a plain ground. Script and stills are shown before the film is made |
