@@ -10,7 +10,7 @@ param(
 
 $MarketplaceName = 'design-studio'
 $PluginId = "design-studio@$MarketplaceName"
-$PythonPackages = @('faster-whisper', 'onnxruntime', 'opencv-python', 'numpy', 'imageio-ffmpeg', 'fonttools', 'ezdxf')
+$PythonPackages = @('faster-whisper', 'onnxruntime', 'opencv-python', 'numpy', 'imageio-ffmpeg', 'fonttools', 'ezdxf', 'scipy', 'pillow')
 # Makes sound effects. Installed on its own, so a problem here does not stop the others.
 $SoundPackage = 'https://github.com/Leonxlnx/earshot/archive/refs/tags/v1.0.0.zip'
 $Problems = New-Object System.Collections.ArrayList
