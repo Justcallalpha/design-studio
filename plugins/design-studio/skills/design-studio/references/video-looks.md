@@ -1,6 +1,6 @@
 # Which look for this video
 
-These thirteen looks dress type, colour and joins of a talking video; whole pictures made by code: `look.md`. Two videos should not come out alike unless it is a series.
+These thirteen looks dress type, colour and joins of a talking video. Two videos should not come out alike unless it is a series.
 
 ## Choose
 

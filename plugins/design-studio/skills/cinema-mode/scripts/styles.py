@@ -10,6 +10,7 @@
 
 Pictures come from github.com/petergpt/cpp-3d-styles and are kept for the next time.
 """
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "design-studio", "scripts"))   # plain.py: errors in plain words
 import plain
 import argparse, collections, concurrent.futures, io, itertools, json, math, os, re, shutil, subprocess, sys, time, urllib.request
 import numpy as np

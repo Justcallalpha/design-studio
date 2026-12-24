@@ -36,17 +36,28 @@ A talking video and little more than "edit this": do all of it yourself. Do not 
 
 **Only what is true.** `"end"` stays null unless the user gave the name, handle or offer; copy its spelling exactly. Words on screen were spoken. No number, price, name, claim or logo that was not said or given.
 
-`edit.py` does not have the shot you need (an object doing an action, a map)? Make it as its own clip and use it as `"media"` in a `card` or `scene` shot, or build it in `proj/index.html` after a `stills` run, then `npx hyperframes render proj -o silent.mp4 --fps 30` and `sound.py mix`: running `edit.py` again writes the page anew. A product that fills the frame, or something special: `video-by-hand.md`.
+`edit.py` does not have the shot you need (an object doing an action, a map)? Make it as its own clip and use it as `"media"` in a `card` shot, or build it in `proj/index.html` after a `stills` run, then `npx hyperframes render proj -o silent.mp4 --fps 30` and `sound.py mix`: running `edit.py` again writes the page anew. A product that fills the frame, or something special: `video-by-hand.md`.
 
 ### Which picture for this line?
 
-A raw clip is material, not a duty. For every line ask what makes it hardest to scroll on: **the person, big words, a panel, an object (`objects.md`), or a whole scene.** The voice goes on underneath. None of them is compulsory; a film with no 3D at all can be the best one.
+A raw clip is material, not a duty. For every line ask what makes it hardest to scroll on: **the person, big words, a panel, or an object (`objects.md`).** The voice goes on underneath.
 
-- `{"say": "...", "shot": "scene", "media": "clip.mp4"}` shows a finished clip, best from the 630 library styles (`look.md`, `scenes.md`); `"from": 2.5` starts inside it. `"scene": "NAME"` shows a tested scene of your own. `"place"`: `low`, `middle`, `top`, `none`.
-- **A scene shows what words cannot**: the memory while it is told, the inside of the thing, the "imagine that". One that only repeats the word is decoration.
-- One or two in 30 seconds, 2 to 5 seconds each: where people leave (seconds 2 to 6) or on the turn. More only when a story is told. **One look for all scenes of a film**, light and colours near those of the clip.
-- Enter on a word, with a movement that has a reason. Come back to the person for the sentence that is meant personally.
-- The person stays the hero when they are the reason to watch: trust, feeling, a demonstration. Weak raw clip (dark, one angle, long)? Keep the voice and let other pictures carry most of it; show stills first.
+- The person stays the hero when they are the reason to watch: trust, feeling, a demonstration.
+- Weak raw clip (dark, one angle, long)? Keep the voice and let words, panels and objects carry more of it; show stills first.
+- **Whole animated scenes are not part of a normal edit.** They belong to `cinema-mode` and only to a user who asks; `edit.py` refuses them otherwise. "More exciting" is answered here: better first seconds, objects, panels, sound.
+
+### No footage at all
+
+| They have | Do |
+|---|---|
+| A voice recording and a script | `edit.py blank base.mp4 --voice voice.m4a`. The voice leads |
+| Only a script | Read it once against `story.md`, suggest at most three better lines. Then `edit.py blank base.mp4 --script script.txt` (one screen a line, 3 to 9 words). Offer once that they can record it on a phone; a film to be read is a finished film too |
+| Only a topic | **Ask for something that really happened to them** ("When did this last go wrong for you? What did you see, hear, do?"). An idea out of your head is the one everybody gets. Only if they have none: three ideas, two lines each: who, what goes wrong, what turns |
+| Nothing ("make me a video") | One question: "What should someone feel or do after it?" with your best guess |
+
+No computer voice unless they ask. Facts, studies and quotes need a source you opened; without one tell a small invented story and do not call it true. A line that sounds famous probably is: search it, and write your own.
+
+`edit.py blank` makes the base; words (`line`, `behind`, `outline`, `count`, `strike`, `stack`), panels and solid objects then stand on a plain lit ground. Show the script and four to six stills and wait for a yes. **Mention Cinema Mode once, in one line** ("I can also make this as an animated film, if you want"), and do nothing about it until they say yes.
 
 ## First: what only this film does
 

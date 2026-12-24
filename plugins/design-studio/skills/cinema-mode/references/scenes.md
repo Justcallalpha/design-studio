@@ -1,17 +1,8 @@
 # A film without footage
 
-Only a script, a voice, or not even that. The picture is made by code. It must still tell a story a stranger would finish.
+The picture is made by code. It must still tell a story a stranger would finish. Guides not in this folder (`story.md`, `video.md`, `objects.md`) and `edit.py` belong to `design-studio`.
 
-## What did they give you?
-
-| They have | Do |
-|---|---|
-| A voice recording and a script | `edit.py blank base.mp4 --voice voice.m4a`. The voice leads |
-| Only a script | Read it once against `story.md`, suggest at most three better lines. Then `edit.py blank base.mp4 --script script.txt` (one screen a line, 3 to 9 words). Offer once that they can record it on a phone; a film to be read is a finished film too |
-| Only a topic | **Ask for something that really happened to them** ("When did this last go wrong for you? What did you see, hear, do?"). An idea out of your head is the one everybody gets. Only if they have none: three ideas, two lines each: who, what goes wrong, what turns |
-| Nothing ("make me a video") | One question: "What should someone feel or do after it?" with your best guess |
-
-No computer voice unless they ask. Facts, studies and quotes need a source you opened; without one tell a small invented story and do not call it true. A line that sounds famous probably is: search it, and write your own.
+What to ask, and how a script or voice becomes `base.mp4`: `../../design-studio/references/video.md`, "No footage at all".
 
 ## Order of work
 
@@ -43,7 +34,7 @@ No computer voice unless they ask. Facts, studies and quotes need a source you o
 As in `video.md`:
 
 ```json
-{"look": {"style": "film", "palette": 1}, "music": "song.mp3",
+{"cinema": "make an animated film of this", "look": {"style": "film", "palette": 1}, "music": "song.mp3",
  "shots": [
   {"say": "Eleven nights. *One* sentence.", "shot": "scene", "media": "desk.mp4", "place": "top"},
   {"say": "It was from *night one*.", "shot": "scene", "media": "page.mp4", "from": 2.5}]}
@@ -72,7 +63,7 @@ SCENES.winter = (k, o) => {
 1. **Light first**: one source that tells the time of day, a weak second one from the other side, the rest dark. At 360 px wide: place and action in one second?
 2. Something really happens, slowly, with pauses, never exactly repeated.
 3. Everything depends on `t` alone: no random numbers, no clocks. Colours come from the kit. Upper third calm.
-4. `edit.py scene scenes/NAME.js` tests it and saves a picture. **Look at it**: would I believe this place? Films use only scenes that passed.
+4. `edit.py scene scenes/NAME.js` (in `design-studio/scripts`) tests it and saves a picture. **Look at it**: would I believe this place? Films use only scenes that passed.
 
 **The ready room (`writer`, `letter`) and the kit's `figure` are the last resort.** The doll-like person, plump hands and smooth furniture look generated; users called it slop. The tool refuses the room until the plan's `"last_resort"` says why nothing else can work. Views and options are in the source.
 

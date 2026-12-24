@@ -7,7 +7,7 @@
           {
             "type": "command",
             "shell": "powershell",
-            "command": "Write-Output 'Always reply in English, whatever language the user writes in. For any design work (website, app, logo, poster, social post, slides, document, floor plan, Figma, Illustrator, video, animation), use the design-studio skill.'",
+            "command": "Write-Output 'Always reply in English, whatever language the user writes in. For any design work (website, app, logo, poster, social post, slides, document, floor plan, Figma, Illustrator, video, animation), use the design-studio skill. Use cinema-mode only when the user says Cinema Mode or asks for an animated scene.'",
             "timeout": 20
           }
         ]

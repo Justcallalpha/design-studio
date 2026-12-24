@@ -37,10 +37,11 @@ def proof(proj, shots, total, still, full):
 PANELS = dict(notifications=dict(items=[dict(title="First", text="A line of text", icon="cart"), dict(title="Second", text="Another line")]), chat=dict(name="Test", items=["Can you finish it by Friday?", "Sent it last night", "How?"]), comments=dict(text="WORD", reply="Check your messages"), search=dict(text="how to do it", items=[dict(title="One"), dict(title="Two")], pick=1),
     counter=dict(value=45000, unit="$", label="a label of some length"), progress=dict(value=72, label="of all people"), linechart=dict(values=[1, 3, 2, 5, 9], labels=["A", "B", "C", "D", "E"], label="A label"), list=dict(title="A title", items=["First thing", "Second thing", dict(text="Not this", ok=False), "Last thing"]), toggle=dict(label="Test"), slider=dict(label="A label here", value=300, max=500, unit="$"),
     timeline=dict(items=[2019, 2020, 2021, 2022], pick=2021, label="a label"), map=dict(place="There", start="Here"), browser=dict(title="A page title", url="example.com", button="Press"), pricecard=dict(old=120, price=79, unit="$", title="A thing", items=["One part", "Other part"]), profile=dict(name="A Name", text="A role", items=[dict(value="1", label="One")]), versus=dict(items=[dict(title="This", items=["One", "Two"]), dict(title="That", items=["One", "Two"])], win=2), keyframes={})
+CINE = "--cinema" in sys.argv   # also test the scenes of the cinema-mode skill between all other shots
 def matrix(clip):
     """Every kind of scene into every other one, by every soft way in, in looks of each kind."""
     import edit; words = json.load(open(os.path.splitext(clip)[0] + ".words.json", encoding="utf-8")); dur = edit.info(clip)[0]; n = max(3, min(9, int(dur / 1.35))); step = len(words) / n; cut = [" ".join(w["text"] for w in words[round(q * step):round((q + 1) * step)]) for q in range(n)]
-    kinds = [dict(shot="behind"), dict(shot="object", object="clock"), dict(shot="studio"), dict(shot="panel"), dict(shot="poster"), dict(shot="object", object="words"), dict(shot="scene", scene="letter", view="high")]; K = len(kinds)
+    kinds = [dict(shot="behind"), dict(shot="object", object="clock"), dict(shot="studio"), dict(shot="panel"), dict(shot="poster"), dict(shot="object", object="words")]+ [dict(shot="scene", scene="plain")] * CINE; K = len(kinds)
     pairs = [(a, b, h) for h in (None, "slide", "dive") for a in range(K) for b in range(K) if a != b]; films = []
     turn = itertools.cycle(PANELS.items()); fill = lambda k: {**k, "panel": (v := next(turn))[0], **v[1]} if k["shot"] == "panel" else k
     while pairs:   # chains of scenes that use up all pairs
@@ -51,10 +52,11 @@ def matrix(clip):
     looks = ["duo", "mono:1", "mono:2", "candy", "film", "swiss"]; bad = 0
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         for f, chain in enumerate(films):
-            st, _, k = looks[f % len(looks)].partition(":"); pp = os.path.join(d, "p.json"); json.dump(dict(last_resort="this test only checks that every kind of shot joins", look={"style": st, **({"palette": int(k)} if k else {})}, shots=[{"say": s, **fill(kinds[a]), **({"in": h} if h else {})} for s, (a, h) in zip(cut, chain)]), open(pp, "w", encoding="utf-8")); so = sys.stdout; sys.stdout = open(os.devnull, "w", encoding="utf-8")
+            st, _, k = looks[f % len(looks)].partition(":"); pp = os.path.join(d, "p.json"); json.dump(dict(**({"cinema": "test of joins"} if CINE else {}), look={"style": st, **({"palette": int(k)} if k else {})}, shots=[{"say": s, **fill(kinds[a]), **({"in": h} if h else {})} for s, (a, h) in zip(cut, chain)]), open(pp, "w", encoding="utf-8")); so = sys.stdout; sys.stdout = open(os.devnull, "w", encoding="utf-8")
             try: shots, total, *_ = edit.build(clip, pp, os.path.join(d, "p"), None)
             finally: sys.stdout = so
             got = proof(os.path.join(d, "p"), shots, total, edit.still, edit.FULL)   # one folder for all: the clip is prepared once
+            if not CINE and (os.path.exists(os.path.join(d, "p/assets/scenes.js")) or "scenes.js" in open(os.path.join(d, "p/index.html"), encoding="utf-8").read()): sys.exit("A scene entered a normal edit. The wall to cinema-mode is broken.")
             if got is None: sys.exit("The browser gave no answer: nothing was tested.")
             for t, k, i, say in got: bad += 1; print(f"{st:6} {t:6.2f} s  {shots[i - 1]['shot'] if i else '-'} -> {shots[i]['shot']} {shots[i].get('panel', '')} ({shots[i]['how']}): {say}", flush=True)
     print(f"{len(films)} films, {sum(len(c) - 1 for c in films)} transitions, {len(PANELS)} panels: " + (f"{bad} mistakes. Repair them in edit.py before anything else." if bad else "all clean.")); return bad

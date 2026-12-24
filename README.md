@@ -41,6 +41,7 @@ Change the words to fit your work. Put photos, videos and briefs in the folder f
 - "Never use that again" or "I love this". It remembers your taste, colours and fonts for next time, in the file `.design-studio\me.md` in your user folder. You can read, change or delete it.
 - "Just do it", when you want no questions and no options
 - "Be harsh. What is weak here?"
+- "Cinema Mode": whole animated scenes or films in one of 630 styles. It starts only when you ask; normal video edits never use it.
 
 ### Good to know
 
@@ -77,4 +78,4 @@ Design Studio installs these skills from their authors' own repositories. Each b
 | [video-agent-skills](https://github.com/Melvynx/video-agent-skills) | Melvyn Malherbe | MIT |
 | [adobe-illustrator-scripting](https://github.com/github/awesome-copilot) | GitHub, awesome-copilot contributors | MIT |
 
-The recipes for 630 film styles in `styles/` come from [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) by petergpt and contributors (MIT). The 100 interface sounds in `assets/sfx` are by [Kenney](https://kenney.nl), public domain (CC0). Film sounds are made by [Earshot](https://github.com/Leonxlnx/earshot) (MIT), which is installed separately. The face finder in `assets/face` is [YuNet](https://github.com/opencv/opencv_zoo) by Shiqi Yu (MIT).
+The recipes for 630 film styles in `cinema-mode/styles/` come from [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) by petergpt and contributors (MIT). The 100 interface sounds in `assets/sfx` are by [Kenney](https://kenney.nl), public domain (CC0). Film sounds are made by [Earshot](https://github.com/Leonxlnx/earshot) (MIT), which is installed separately. The face finder in `assets/face` is [YuNet](https://github.com/opencv/opencv_zoo) by Shiqi Yu (MIT).

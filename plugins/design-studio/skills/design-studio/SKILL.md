@@ -41,7 +41,8 @@ Open the guide in the right column **before** planning. Two jobs in one request:
 | Edit a video, reel, ad, launch film, motion graphics | Read `references/video.md`; a product film or a one-off scene also `references/video-by-hand.md`; things that appear when named: `references/objects.md` |
 | A raw video to edit, several raw clips or parts to make into one film, or a long video to turn into clips | Read `references/video.md`, "Raw video in, finished edit out". Several parts, or a story told in a weak order: `references/story.md` first (`scripts/story.py` hears all parts, you choose the order, it joins them). Do the whole edit yourself. The 4 directions are the same words in four of the 13 looks (`edit.py try`); skip them if they said "just do it" |
 | "This looks like AI", "make it better", fix an existing site or screen | `references/unslop.md` |
-| A video **without footage**: only a script, a voice, a topic, or "make me a video" | `references/look.md` (choose from 630 film styles first), `references/scenes.md` (how such a film is made), then `references/video.md`. Script and stills are shown before the film is made |
+| A video **without footage**: only a script, a voice, a topic, or "make me a video" | `references/video.md`, "No footage at all": words, panels and solid objects on a plain ground. Script and stills are shown before the film is made |
+| "**Cinema Mode**", or clearly an animated scene, an animated film, a 3D world | The separate skill `cinema-mode`. **Never on your own idea, and never inside a normal edit** |
 | "Go back", "I liked the old one", "mix 2 and 4" | Section 6, Versions |
 
 ## 3. Ask, briefly
@@ -96,7 +97,7 @@ Load only what the step needs. Never load them all.
 | Video | A talking clip: our own `edit.py` first (`references/video.md`). `hyperframes`, `media-use` for built scenes; `cinetic-studio` for a launch film or motion piece with no footage. Every film passes `scripts/flow.py` |
 | Other video jobs | `youtube-editing`: a screen recording plus a camera file. `short-editing`: only when they want the split screen with paper boards. `broll`: their own clips as a library. `studio-script`: a new script before filming, with the loop from `references/story.md` |
 | "Move like this one" | `reanimate`: a site, video or gif rebuilt and measured against the original |
-| "Make one like this reel", or a reel they admire | `reverse-engineer-reel` takes it apart (cuts, captions, beat, sound, what repeats), then **our** `edit.py` or a scene of our own builds theirs: `references/video-looks.md`, "They sent an edit they like". **Offer it in one line** when they send or praise a reel and have not asked |
+| "Make one like this reel", or a reel they admire | `reverse-engineer-reel` takes it apart (cuts, captions, beat, sound, what repeats), then **our** `edit.py` builds theirs: `references/video-looks.md`, "They sent an edit they like". **Offer it in one line** when they send or praise a reel and have not asked |
 | Final check | `impeccable` audit, `review-animations`, `web-perf` |
 | Illustrator | `adobe-illustrator-scripting` |
 

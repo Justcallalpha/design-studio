@@ -27,7 +27,7 @@ Write one line before any geometry: **"The viewer should feel ... , and it turns
 | Way | Take it when |
 |---|---|
 | **1. A library style, changed into your story** (below) | the normal case. 630 finished techniques, made by people who solved light and material already |
-| **2. No 3D at all**: big words, panels, their photos, flat drawing (`video.md`) | the line is a claim, a list, a number, or they want it quick |
+| **2. No scene after all**: big words, panels, their photos. Say so honestly and hand that line back to the normal edit | the line is a claim, a list, a number, or they want it quick |
 | **3. Your own scene** (`scenes.md`) | nothing in the library comes near, and you can say why |
 | **4. A person built by us** (`people.md`) | they ask for a face, or the story dies without one. Slow and never the best part of a film |
 
