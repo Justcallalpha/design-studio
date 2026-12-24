@@ -10,16 +10,20 @@ When someone names a thing, a solid, lit thing can arrive on that word. It is dr
 4. **A new object made of code**, when a clear, physical thing matters to the story and is not in the list (a tower, a tool, a shoe). See below.
 5. **An idea needs a picture too.** Choose the thing everyone connects with it: skill = tools, opportunity = a door that opens, being stuck = a lock, focus = a target, value = a diamond, learning = a graduation cap. If nothing fits at a glance, the word alone in a strong shot.
 
-## How many: as many as the film can use
+## How many: often, but one at a time
 
-**There is no limit.** The old rule "two to four in a film" made films that were boring for fifteen seconds at a time. Now:
+**There is no fixed limit, and no filling up either.** Two to four in a whole film was boring; 45 in 48 seconds was tiring, because the viewer has to read, listen and look at the same time. The film must be easy to understand at first sight:
+
+- **Something in almost every scene, normally one thing for one idea**: the one that shows the word being said. Two when the line names two ("practice plus consistency"). Three or four only for a real list, once in a film.
+- Ask of each: would the line lose something without it? A second thing that says the same (lock beside the loop, medal beside the hourglass) goes.
+- After a full-screen object, or before one, the person may stand alone for a moment: that is rest, not a hole.
 
 - **The first object stands there within the first second**, the next ones follow at once. The opening decides whether anyone stays.
-- **No stretch longer than about 3 seconds without something solid or a panel.** Go through the plan before rendering and fill every gap.
+- **No stretch longer than about 3 seconds without something solid or a panel.** Go through the plan before rendering and close a longer gap with one thing.
 - Lists get their things one by one ("jack of all trades": camera, palette, microphone, tools), and may lose them again: `"off": "none"` makes them fall on that word.
-- **Not always one left, one right.** That is a template by the fourth time. Change it: one large thing alone (`"top"`, or `"size": 1.4`), two at different heights (`left` + `lowright`, `lowleft` + `topright`), four corners for a list.
+- **Not always one left, one right.** That is a template by the fourth time. Change it: one large thing alone (`"top"`, or `"size": 1.4`), two at different heights (`left` + `lowright`, `lowleft` + `topright`) when the line names two, four corners for the one list.
 - **A black screen is never empty.** The object is there from the first frame by itself; only a word made solid waits until it is spoken, so give the words before it to the shot before.
-- Search, slider, counter and other small panels have room below: `"with"` puts one or two things there.
+- Search, slider, counter and other small panels have room below: `"with"` puts one thing there.
 - **Things act for as long as they are seen**, not once at the start: the phone rings again, the camera turns and flashes, the brush takes the next colour and paints, leaves turn, the clock rattles. While people read the words they miss the first time.
 - **Bring things back with a meaning.** What fell at the start can return where the story picks it up. Otherwise do not show the same object again.
 - Every one belongs to a word that is said. Full screen for the few that carry the story, beside the person for all others.

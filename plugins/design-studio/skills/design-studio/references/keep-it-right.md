@@ -67,7 +67,7 @@ If a script really has a mistake: keep a copy, change the smallest thing, then *
 | Words vanished in a busy, bright place | the look left the room as it was | busy ground (flowers, shelves, windows): darken the room behind the person, keep the person bright, light words. Keep the place itself; do not swap it for black when it is pretty |
 | Light words were lost on light clothes | nothing lay between them | a soft shade under the words on the chest, put there by itself |
 | Captions were misspelt | the listener is weak in some languages | with a script: put the script's spelling on the heard times, word by word. Never show a word that was not said |
-| The first fifteen seconds had only words | a rule allowed two to four objects in a film, and only on full screens | no limit; objects also stand round the person (`"with"`). First one within a second, no gap over 3 s |
+| The first fifteen seconds had only words | a rule allowed two to four objects in a film, and only on full screens | something in almost every scene; objects also stand round the person (`"with"`). First one within a second, no gap over 3 s |
 | Fingers and half a hand went dark | the photo cutout model saw each picture alone and lost spread fingers | a video model cuts out the person, the photo model only helps with the legs. After a cutout look at the hands at several moments, not only at the face |
 | A reflection in a mirror stood in full light | the model takes it for a second person | a figure without a face of its own is left out |
 | "Passed" was said of a boring film | the test measures movement, not interest | before showing a film, go through it second by second and ask: would I scroll on here? |
@@ -77,6 +77,10 @@ If a script really has a mistake: keep a copy, change the smallest thing, then *
 | A render ran to the end and then failed at the sound | the sound list was read last | it is read before the render |
 | Objects looked like pictures | their action came once, in the first second, and was small | every action repeats and is large enough for a phone; the object test measures the movement after the first second |
 | The disk lost 40 GB in a day | the renderer keeps every clip it unpacks (6 GB for a 49 s film), test browsers and look tests stayed behind | `edit.py` deletes the frames after each run and the look projects after the sheet. When you render by hand, set `HYPERFRAMES_EXTRACT_CACHE_DIR` to a folder of your own and delete it afterwards. Close a job by deleting the test files you made yourself; never the user's files, and ask when unsure |
+| Too heavy to follow: three or four objects round the person in scene after scene | "no limit" was read as "fill every corner" | one thing for one idea, two when the line names two, more only for one list; `edit.py check` counts them |
+| Changes felt hard all the way through | every way into and out of a full-screen scene was a slide or a dive | strong changes in the first 15 seconds and on the two or three biggest words; everywhere else `"in": "glide"`, which works for full-screen scenes too |
+| A face seen through a calendar and coins | the soft change laid both scenes over each other | a glide to or from a full-screen scene passes through the dark (`edit.py` does it in dark looks) |
+| A hard blink came back after another change had been edited | changes without `"in"` are chosen in turn, so one edit moves all later ones | when a film that is already approved is edited, write `"in"` on every shot first |
 | New parts worked alone and failed together | each was tested by itself | new parts are tested in every combination |
 
 When the user points out a mistake: repair it, find **why** it was possible, and save one general rule for it in your memory, not a note about that one film.

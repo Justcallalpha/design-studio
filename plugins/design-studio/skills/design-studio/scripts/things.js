@@ -393,8 +393,8 @@ window.thing = (canvas, name, o = {}) => {
   const fit = {phone: 1.08, coins: .82, pillow: .93, words: 1.08, watch: .9, laptop: 1.02, eiffel: .93, house: .86, medal: .87, book: .9, car: .86, mic: .88, plane: .88, puzzle: .86, gift: .94, lock: .95, cart: .95, flipboard: .95, magnifier: .92, door: .92, palette: .88}[name] || 1, calm = name === 'watch' || name === 'words';
   const pose = a => {
     q.tick(a); if (o.fixed) a = Math.min(a, 1);   // for the test: the thing's own movement, without the turning that every object gets
-    const big = a < .24 ? .1 + 1.0 * ease(a / .24) : 1 + .1 * Math.exp(-(a - .24) * 9); turn.scale.setScalar(big * fit * (1 + Math.min(a, 5) * .018));   // it keeps coming closer, slowly
-    turn.rotation.y = side * ((calm ? -.5 : -1.5) * Math.exp(-a * 5.5) - .3 + Math.min(a, 6) * .13); turn.rotation.x = .1 * Math.exp(-a * 4) + .06 * Math.sin(a * .8); turn.position.y = Math.sin(a * 1.5) * .03; };
+    const big = o.soft ? .3 + .7 * ease(a / .5) : a < .24 ? .1 + 1.0 * ease(a / .24) : 1 + .1 * Math.exp(-(a - .24) * 9); turn.scale.setScalar(big * fit * (1 + Math.min(a, 5) * .018));   // it keeps coming closer, slowly
+    turn.rotation.y = side * ((calm ? -.5 : o.soft ? -.9 : -1.5) * Math.exp(-a * (o.soft ? 4.2 : 5.5)) - .3 + Math.min(a, 6) * .13); turn.rotation.x = .1 * Math.exp(-a * 4) + .06 * Math.sin(a * .8); turn.position.y = Math.sin(a * 1.5) * .03; };
   return t => {
     canvas.style.visibility = t < 0 ? 'hidden' : 'visible'; if (t < 0) return; const n = t < .5 ? 9 : t < 1 ? 4 : 1; pic.clearRect(0, 0, S, canvas.height); add.clearRect(0, 0, S, canvas.height); add.globalCompositeOperation = 'lighter'; add.globalAlpha = 1 / n;   // blur frames are averaged in 16 bits where the browser can, so greys stay grey
     for (let i = 0; i < n; i++) { pose(Math.max(0, t - i / n * .024)); R.render(sc, cam); if (n > 1) add.drawImage(gl, 0, 0); else pic.drawImage(gl, 0, 0); }

@@ -24,7 +24,7 @@ Look: a style from looks.py and one of its colour sets. "accent" "alt" "light" "
 Shots: behind arc orbit (over the head and round the chest, 4-8 words) stack chips caption outline floor count band ring pair glow speech note strike ask (on the person) - eyes (the room goes dark, the camera jumps close to the face, one short line: for the one or two sentences said straight to the viewer, never more) - silhouette studio window ticker poster (person cut out on a new world)
 - panel (full screen: a piece of interface made of code; "panel" names it, its texts and numbers come from what was said or given: list and options: python panels.py)
 - object (full screen: a solid 3D thing arrives on its word: list: edit.py thing; "object": "words" makes the *big* word itself solid; "object" names it if the word does not; "text" on the coin or calendar, "days" ringed) card panels torn menu news (full screen; card needs media: a picture or a clip, news can have it).
-- "with" on any shot with the person: solid things standing round them, as many as the line names: [{"object": "camera", "at": left right topleft topright top lowleft lowright, "on": word it arrives with, "off": word it falls on, "size": 1, "wait": 0}]
+- "with" on any shot with the person: solid things standing beside them, one for one idea, more only for a list: [{"object": "camera", "at": left right topleft topright top lowleft lowright, "on": word it arrives with, "off": word it falls on, "size": 1, "wait": 0}]
 Options per shot: "in": glide (default: the camera swings over, old words leave as new ones come) slide dive whip push zoom flash wipe blink dip bubble pixels cut (hard, felt) | "cam": in out punch hold up down open (starts close, pulls back fast: the first shot does it by itself) | "media" | "at"/"to" seconds | "sound": "none" or words
 """
 import plain
@@ -308,6 +308,9 @@ def timeline(plan, words, dur):
         if q["shot"] == "object" and q.get("object") == "words" and (w := next((w for w in q["words"] if w["big"]), q["words"][0]))["t"] - q["t0"] > .5: print(f"  LOOK: the black screen at {q['t0']:.1f} s stands empty for {w['t'] - q['t0']:.1f} s before '{w['show']}'. Give the words before it to the shot before")
     near_ = [q["t0"] for q in shots if q["shot"] == "eyes"]
     if len(near_) > max(2, dur / 30): print(f"  LOOK: {len(near_)} times eye to eye: it only shocks when it is rare. Keep the one or two strongest lines")
+    crowd = [q for q in shots if len(q.get("with") or []) > 2]; round_ = [len(q["with"]) for q in shots if q.get("with")]
+    if len(crowd) > max(1, dur / 40): print(f"  LOOK: {len(crowd)} shots have three or more things round the person (" + "; ".join("'" + " ".join(w["show"] for w in q["words"])[:44] + "'" for q in crowd) + "): too much to look at while reading. Only a list needs that; elsewhere keep the one thing the line is about")
+    elif round_ and sum(round_) / len(round_) > 1.6: print(f"  LOOK: {sum(round_)} things in {len(round_)} shots: crowded. One thing for one idea, two when the line names two")
     pairs = [i for i, q in enumerate(shots) if q.get("with") and {x.get("at") for x in q["with"]} == {"left", "right"}]
     if len(pairs) > 3 and len(pairs) > .25 * len([q for q in shots if q.get("with")]): print(f"  LOOK: one thing left and one right in {len(pairs)} shots ({', '.join(str(i + 1) for i in pairs)}): a template. Keep three; elsewhere one large thing, two at different heights, or top and low")
     if dur > 12:   # the first seconds decide whether anyone stays: the biggest things belong there, not after them
@@ -466,9 +469,10 @@ def props(P, s, n, q, back, front, low):
     tag = f'</svg><div id="{d}" style="position:absolute;left:{x - css / 2:.0f}px;top:{y - css / 2:.0f}px;width:{css:.0f}px;height:{css:.0f}px"><canvas id="{c}" width="{S}" height="{S}" style="width:100%;height:100%;visibility:hidden;filter:drop-shadow(0 {css * .03:.0f}px {css * .035:.0f}px rgba(0,0,0,.5))" data-layout-allow-overflow></canvas></div><svg class="v" viewBox="0 0 {W} {H}">'
     (front if spot.startswith("low") or q.get("front") else back).append(tag); turn = 1 if x < W / 2 else -1; end = min(t1 + .4, off + .6) if off else t1 + .4
     P.move(f"tl.fromTo('#{d}',{{y:{26 if n % 2 else -20},rotation:{turn * 3}}},{{y:{-20 if n % 2 else 26},rotation:{-turn * 3},duration:{max(.3, (off or t1 + .3) - at):.2f},ease:'sine.inOut'}},{at:.3f});")
+    if not off: P.move(f"tl.fromTo('#{c}',{{scale:1,opacity:1}},{{scale:.86,opacity:0,duration:.34,ease:'power1.in',immediateRender:false}},{max(at + .5, t1 - .14):.3f});")   # it goes quietly, a little before the picture does
     if off: P.move(f"tl.fromTo('#{d}',{{y:{-20 if n % 2 else 26},rotation:{-turn * 3}}},{{y:{H:.0f},rotation:{turn * 70},duration:.55,ease:'power2.in',immediateRender:false}},{off + .03 * n:.3f});"); P.cue(off + .3, "whoosh", "", "-6dB") if n == 0 else None
     extra = {"path": P.t.letters(str(q.get("text", "?"))[:8])} if name == "words" else {"text": q.get("text") or "\u2605"} if name == "coins" else {k: q[k] for k in ("text", "days") if q.get(k)}
-    P.things.append((c, name, at, at - .1, end, dict(accent=acc if bright(acc) > .12 else mix(acc, "#ffffff", .3), light=light, dark=mix(dark, "#ffffff", .1) if bright(dark) < .02 else dark, side=turn, mono=max(sat(acc), sat(L["light"])) < .14 or "grayscale(1)" in L["video"], **extra)))
+    P.things.append((c, name, at, at - .1, end, dict(accent=acc if bright(acc) > .12 else mix(acc, "#ffffff", .3), light=light, dark=mix(dark, "#ffffff", .1) if bright(dark) < .02 else dark, side=turn, soft=True, mono=max(sat(acc), sat(L["light"])) < .14 or "grayscale(1)" in L["video"], **extra)))
     own = P.voice(name, q.get("sound") or ""); P.cue(at + .05, *(("object", own, "keep" + (" -3dB" if n else "")) if own else ("pop", "", "-4dB")))
 def draw(P, s, i, proj):
     L = P.look; hd = s["head"]; t0, t1 = s["t0"], s["t1"]; ws = s["words"]; big = [w for w in ws if w["big"]]; small = [w for w in ws if not w["big"]]; back, front = [], []
@@ -805,12 +809,12 @@ def build(clip, plan_path, proj, given=None):
         how = s.get("in"); new = s["shot"] not in ON_PERSON or (i and shots[i - 1]["shot"] not in ON_PERSON)
         if not how: how = "cut" if i == 0 else "glide" if s.get("auto") and not new else auto_in[k % len(auto_in)] if new or k % 2 == 0 else "glide"; k += 0 if s.get("auto") else 1
         if s["shot"] in ("panel", "object") and i and not s.get("in"): how = "glide"   # carried in, never cut to
-        if how == "glide" and new: how = ("slide", "dive")[seen % 2]; seen += 1
+        if how == "glide" and new and not s.get("in"): how = ("slide", "dive")[seen % 2]; seen += 1
         if not s.get("in") and i and how not in SOFT and used_in.get(how, 0) >= 2 or not s.get("in") and i and how != "glide" and shots[i - 1]["how"] == how: how = min((q for q in (("slide", "dive") if new else ("glide", "slide", "dive")) if q != shots[i - 1]["how"]), key=lambda q: used_in.get(q, 0))   # no effect more than twice, never the same one twice in a row
         used_in[how] = used_in.get(how, 0) + 1; s["how"] = how
     for i, s in enumerate(shots):
-        P.dark = any(q["shot"] == "object" for q in shots); draw(P, s, i, proj); t0, t1 = s["t0"], s["t1"]; hd = s["head"]; ox, oy = hd["x"], (hd["top"] + hd["chin"]) / 2; how = s["how"]; room = min(t1 - t0, t0 - shots[i - 1]["t0"] if i else 9)
-        nxt = shots[i + 1]["how"] if i + 1 < len(shots) else "dive"; over = min(.36, room * .6) if how in SOFT else 0; early = min(.54, room * .9) * .58 if how == "slide" else min(.5, room * .9) * .4 if how == "dive" else .05 if how == "glide" else 0
+        P.dark = any(q["shot"] == "object" for q in shots); draw(P, s, i, proj); t0, t1 = s["t0"], s["t1"]; hd = s["head"]; ox, oy = hd["x"], (hd["top"] + hd["chin"]) / 2; how = s["how"]; world = lambda q: q["shot"] in FULL or solid(q); room = min(t1 - t0, t0 - shots[i - 1]["t0"] if i else 9)
+        nxt = shots[i + 1]["how"] if i + 1 < len(shots) else "dive"; over = min(.5 if how == "glide" and (world(s) or i and world(shots[i - 1])) else .36, room * .6) if how in SOFT else 0; early = min(.64, room * .9) * .58 if how == "slide" else min(.6, room * .9) * .4 if how == "dive" else over * .55 + .02 if how == "glide" and look["grade"] in ("dark", "black") and i and (world(s) or world(shots[i - 1])) else .05 if how == "glide" else 0
         J(f"tl.set('.s{i}',{{autoAlpha:1}},{max(0, t0 - early):.3f});")
         if i + 1 < len(shots) or end: J(f"tl.set('.s{i}',{{autoAlpha:0}},{t1 + (.36 if nxt in SOFT else 0):.3f});")
         # one camera for the whole film: it swings to the next shot, then keeps drifting. It never jumps and never stops
@@ -837,15 +841,22 @@ def build(clip, plan_path, proj, given=None):
         dx, dy = ((-1, 0), (0, -1), (1, 0), (0, 1))[i % 4]; old, me = f"'.s{i - 1}'", f"'.s{i}'"; full = lambda q: q["shot"] in FULL; covers = lambda q: full(q) or solid(q)
         if how == "glide":
             still = solid(s) or solid(shots[i - 1]); go = f"scale:1.22" if still else f"x:{dx * W * .2:.0f},y:{dy * H * .1:.0f},scale:1.06"; come = "scale:1.14" if still else f"x:{-dx * W * .16:.0f},y:{-dy * H * .08:.0f}"
-            J(f"tl.fromTo({old},{{x:0,y:0,scale:1,opacity:1,{B(0)}}},{{{go},opacity:0,{B(16)},duration:{over:.3f},ease:'power2.in',immediateRender:false}},{t0 - over * .55:.3f});tl.fromTo({me},{{{come},opacity:0,{B(14)}}},{{x:0,y:0,scale:1,opacity:1,{B(0)},duration:{over + .06:.3f},ease:'expo.out',immediateRender:false}},{t0 - .05:.3f});"); P.cue(t0, "slide", "", "-5dB")
+            if (world(s) or world(shots[i - 1])) and look["grade"] in ("dark", "black"):   # softly through the dark: a face never shines through an object, nor two scenes through each other
+                st, h = t0 - over * .55, over * .5; F = lambda b, x: f"filter:'brightness({b}) blur({x}px)'"
+                if world(shots[i - 1]): J(f"tl.set({me},{{opacity:0}},{max(0, st - .02):.3f});tl.fromTo({old},{{scale:1,opacity:1,{F(1, 0)}}},{{scale:1.08,{F(0, 6)},duration:{h:.3f},ease:'sine.in',immediateRender:false}},{st:.3f});tl.fromTo({old},{{opacity:1}},{{opacity:0,duration:{h + .06:.3f},ease:'sine.out',immediateRender:false}},{st + h:.3f});")
+                else: J(f"tl.fromTo({old},{{opacity:1}},{{opacity:0,duration:{h:.3f},ease:'sine.in',immediateRender:false}},{st:.3f});")
+                if world(s): J(f"tl.set({me},{{opacity:0}},{max(0, t0 - early):.3f});tl.fromTo({me},{{opacity:0,scale:1.08,{F(0, 6)}}},{{opacity:1,duration:{h:.3f},ease:'sine.out',immediateRender:false}},{st:.3f});tl.fromTo({me},{{scale:1.08,{F(0, 6)}}},{{scale:1,{F(1, 0)},duration:{h + .1:.3f},ease:'sine.out',immediateRender:false}},{st + h:.3f});")
+                else: J(f"tl.fromTo({me},{{opacity:0}},{{opacity:1,duration:{h + .06:.3f},ease:'sine.out',immediateRender:false}},{st + h:.3f});")
+                P.cue(t0, "slide", "", "-5dB")
+            else: J(f"tl.fromTo({old},{{x:0,y:0,scale:1,opacity:1,{B(0)}}},{{{go},opacity:0,{B(16)},duration:{over:.3f},ease:'power2.in',immediateRender:false}},{t0 - over * .55:.3f});tl.fromTo({me},{{{come},opacity:0,{B(14)}}},{{x:0,y:0,scale:1,opacity:1,{B(0)},duration:{over + .06:.3f},ease:'expo.out',immediateRender:false}},{t0 - .05:.3f});"); P.cue(t0, "slide", "", "-5dB")
         elif how == "slide":   # like walking along one long board: the new scene pushes in, the old one moves off slower behind it
-            dx = -1 if i % 4 < 2 else 1; D = min(.54, room * .9); st = t0 - D * .58; e = "power2.inOut"; blur = f"filter:'url(#mb)'"
+            dx = -1 if i % 4 < 2 else 1; D = min(.64, room * .9); st = t0 - D * .58; e = "power2.inOut"; blur = f"filter:'url(#mb)'"
             J(f"tl.set({me},{{clipPath:'inset(0% round 0px)'}},{max(0, st - .02):.3f});tl.set({me},{{clipPath:'none'}},{st + D + .01:.3f});")
             if not covers(s) or full(shots[i - 1]) and not full(s): J(f"tl.set({me},{{opacity:0}},{max(0, t0 - early):.3f});tl.set({old},{{{blur}}},{st:.3f});tl.fromTo({old},{{x:0}},{{x:{dx * W * 1.12:.0f},duration:{D:.3f},ease:'{e}',immediateRender:false}},{st:.3f});tl.fromTo({me},{{opacity:0,x:{-dx * W * .25:.0f}}},{{opacity:1,x:0,duration:.34,ease:'expo.out',immediateRender:false}},{t0 - .02:.3f});")
             else: J(f"tl.set({me},{{{blur}}},{st:.3f});tl.fromTo({old},{{x:0}},{{x:{dx * W * .4:.0f},duration:{D:.3f},ease:'{e}',immediateRender:false}},{st:.3f});tl.fromTo({me},{{x:{-dx * W * 1.12:.0f}}},{{x:0,duration:{D:.3f},ease:'{e}',immediateRender:false}},{st:.3f});tl.set({me},{{filter:'none'}},{st + D:.3f});tl.fromTo({old},{{opacity:1}},{{opacity:0,duration:{D * .22:.3f},ease:'none',immediateRender:false}},{st + D * .76:.3f});")   # nothing of the old scene stays over the new one
             J(f"tl.fromTo('#mbx',{{attr:{{stdDeviation:'0 0'}}}},{{attr:{{stdDeviation:'46 0'}},duration:{D / 2:.3f},ease:'power2.in',immediateRender:false}},{st:.3f});tl.to('#mbx',{{attr:{{stdDeviation:'0 0'}},duration:{D / 2:.3f},ease:'power2.out'}},{st + D / 2:.3f});"); P.cue(t0, "whoosh", "", "-1dB")
         elif how == "dive":   # through the old scene into the next one
-            D = min(.5, room * .9); st = t0 - D * .4
+            D = min(.6, room * .9); st = t0 - D * .4
             gone = f"tl.fromTo({old},{{scale:1,opacity:1,{B(0)}}},{{scale:{2.1 if covers(shots[i - 1]) else 1.5},transformOrigin:'{ox:.0f}px {oy:.0f}px',opacity:0,{B(14)},duration:{D * (.8 if covers(shots[i - 1]) else .55):.3f},ease:'power2.in',immediateRender:false}},{st:.3f});"
             if full(s):   # a whole new world rises over the old one, which steps back a little. Nothing opens over a face and nothing is half visible
                 under = old + ("" if full(shots[i - 1]) else ",'#base','#man'")
