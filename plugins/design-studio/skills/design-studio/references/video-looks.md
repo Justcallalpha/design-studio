@@ -29,14 +29,20 @@ These thirteen looks dress type, colour and joins of a talking video. Two videos
 
 ## They sent an edit they like
 
-**`reverse-engineer-reel` does the measuring**: every cut, the exact time of each caption change, tempo and how many cuts fall on the beat, a sheet of the first three seconds. Take its first four steps (video, picture, sound, repeated patterns) and its teardown; build with our own tools, words, sounds and story. A file they have is best; do not get round a login.
-Its scripts call `python3`, which Windows does not have. In Git Bash first: `python3(){ python "$@"; }; export -f python3; export PYTHONUTF8=1`. Its paid sound and video services are never needed: ours is free.
+**First: `python scripts/study.py reel.mp4`** (several files at once work too). It makes the whole film as one sheet, the strongest changes frame by frame, and a report: real cuts apart from blur and flashes, where the loudness tells something, and whether the changes are cut to the beat or only seem so. A file they have is best; do not get round a login.
 
-Without it, measure by hand, do not guess from one frame:
-1. A contact sheet at 2 frames a second for the layouts, then a strip at 10-15 a second round two or three word entrances and transitions. If `reanimate` is installed its `frames.ts` and `sheet.ts` make both with times on them.
-2. The cuts: `ffmpeg -i ref.mp4 -vf "scdet=threshold=12" -an -f null -` prints the time of each. Length divided by cuts gives the rhythm. A reference with no cuts at all lives from its camera and its type.
-3. Write down: room kept, darkened or removed; how the big word is made and how it arrives; what the small words look like; what stands round the word; the one accent colour; how shots change; how much of the time there is no type.
-4. Start from the nearest look, change it through the plan, and put a still of yours beside a still of theirs before rendering.
+Then, in this order:
+1. **Look at every picture of the sheet**, then at the moments. The numbers say when, only the eye says what and why.
+2. **Find the one idea** that holds the film together, then the 5 to 10 things it repeats: how a word arrives, how scenes change, what the camera does, how it opens and how it ends. Write each with its length and size, never "dynamic" or "smooth".
+3. **Read the loudness beside the pictures.** Quiet before the turn? The voice coming back together with a new scene? Calm when the name appears? This is what is easiest to miss.
+4. **Follow the beat as much as they did.** The report says "cut to the beat": put your changes on it too. Otherwise only the three to six largest moments. The speed of a song can be read wrong; check it by ear or by counting.
+5. **Build theirs with our tools**: the kind of film decides the JOB (`SKILL.md`, table). Before that say in three lines what makes it good and what you would leave out. Ask what theirs is about. Take over the way it is made, never the words, marks, music or people.
+
+`reverse-engineer-reel`, when installed, adds one thing: the exact time of each caption change in a chosen band of the picture (`region_changes.py`). Not for the cuts (it counts blur and flashes too), and its paid sound and video services are never needed. `reanimate` rebuilds a movement exactly.
+
+Before building:
+1. Write down: room kept, darkened or removed; how the big word is made and how it arrives; what the small words look like; what stands round the word; the one accent colour; how shots change; how much of the time there is no type.
+2. Start from the nearest look, change it through the plan, and put a still of yours beside a still of theirs before rendering.
 
 Leave behind what does not suit this video. Several edits in one message mean "I like this range", not "mix them all".
 
@@ -49,6 +55,18 @@ When the user has not named a style and is there to answer, make the plan once a
 `python scripts/edit.py try clip.mp4 plan.json proj --looks print,editorial:2,sport,film`
 
 Look at the sheet before you send it: words readable, nothing on the face, nothing cut off. Send it, say in one line which you would take and why, and let them pick. "Just do it": pick one yourself. Then write `"look": {"style": "film", "palette": 2}` in the plan. Brand colours go on top: `"accent"`, `"alt"` (second colour), `"light"`, `"dark"`.
+
+## Seen too often (December 2026)
+
+In 47 admired films from the same weeks these came again and again. Each was good once; now it says "template". Use at most one in a film, and only when the subject asks for it:
+
+- A selection frame with corner dots and a mouse pointer round a word. Right for a film about design or software, empty anywhere else.
+- Yellow-green on black. A blurred coloured glow along the lower edge.
+- Squares or pixels that dissolve the picture.
+- Letters that scramble before they settle. A light grid with tiny coordinates that mean nothing.
+- "Before / after" in one frame with "Comment WORD" below: that sells an editor, not the user's subject.
+
+What did not look like the others had **one idea from its own subject**: a watch that builds itself, bank cards turning into a ring, one glowing line that draws every thought, a tin can standing for the word "can".
 
 ## Change more than the look
 

@@ -1,26 +1,30 @@
 # Animation library
 
+**Which effect for which project: `references/choose.md`, first.** Then `python "<folder of this skill>/scripts/choose.py" find WORDS` prints only the entries that match, so this file need not be read whole.
+
 Choose by what the moment needs to say, not by what looks impressive.
 **Budget per project: one signature, three to five supporting, quiet feedback on every control.**
 
 Entries read `Effect (use it for): build`.
 - `Kit.x` is finished code in `assets/motion-kit.js`; markup in `assets/gallery.html`, except `Kit.scrub(el, (p) => {…}, {from: 1, to: 0})`, p running 0 to 1 as `el` crosses the screen.
 - **Recipe** (also any note naming no tool): write it with the kit's `Spring`, `drag`, `scrub` and `flip`.
-- **GSAP**: load the matching `gsap-*` skill. GSAP and its plugins are free on websites.
+- **GSAP**: load the matching `gsap-*` skill (which one when: `tools.txt`). GSAP and its plugins are free on websites.
 - **GL**: WebGL shader. One per page, capped pixel ratio, paused off screen, still image as fallback.
 
-## Good combinations
+## Good supporting sets
 
-| Project | Signature | Supporting |
-|---|---|---|
-| Shop | Card to page | Fly to bag, dynamic island cart, filter glide, rolling total |
-| Luxury or perfume brand | Light passing over the product (GL) | Masked headline, slow image parallax, mask reveal |
-| Portfolio | Image handoff between list and project | Hover image preview, stacking cards, masked headline |
-| Food ordering | Dish card to sheet | Dynamic island cart, swipe row, button to progress |
-| Phone app | A navigation idea built on drag | Bottom sheet, tab pill, toggle squash, toast stack |
-| Dashboard | Chart draws and morphs between ranges | Rolling number, tab pill, skeleton handoff |
-| Event or invitation | Envelope or curtain opening | Queued reveal, countdown flip, gentle particles |
-| Fashion or closet | Swipe deck or garment rail | Before and after, velocity tilt, card to page |
+The signature is chosen in `choose.md`. These go well beside it.
+
+| Project | Supporting |
+|---|---|
+| Shop | Fly to bag, dynamic island cart, filter glide, rolling total |
+| Luxury or perfume brand | Masked headline, slow image parallax, mask reveal |
+| Portfolio | Hover image preview, stacking cards, masked headline |
+| Food ordering | Dynamic island cart, swipe row, button to progress |
+| Phone app | Bottom sheet, tab pill, toggle squash, toast stack |
+| Dashboard | Rolling number, tab pill, skeleton handoff |
+| Event or invitation | Queued reveal, countdown flip, gentle particles |
+| Fashion or closet | Before and after, velocity tilt, card to page |
 
 ## 1. Touch and buttons
 
@@ -127,6 +131,7 @@ Entries read `Effect (use it for): build`.
 - Sticker peel (playful brand): clip-path fold line plus mirrored back side
 - Pull to refresh (phone feeds): rubber band, brand shape draws with distance
 - Folder tabs (services, chapters): tabs overlap like dividers, chosen panel comes forward in its own colour
+- Cards hang and sway (packages, tags, menus): each card swings a few degrees from its top edge as it arrives, each with its own weight, then rests
 - Searchable questions (long help pages): `Kit.accordion` + `Kit.flip`; matches open by themselves
 - Quote change by line (reviews): lines leave up, enter from below, 40 ms apart; card height with `Kit.flip`
 - Collage focus (five to ten photos): chosen grows, neighbours move away by distance; tap on phones
@@ -211,6 +216,13 @@ Never slow, block or take over the user's scrolling. Works the same with a finge
 - Things cross the headline (product names, big numbers): `Kit.scrub`, a few small cut-outs pass huge words at different speeds, some in front, some behind
 - Project wheel (portfolio index): names on a curve turn with scroll or drag, centre one swaps large picture; keep plain links
 - Loose pictures drifting past (gallery intro, lookbook): `Kit.scrub`, scattered mixed sizes rise at different speeds, smaller slower
+- Scroll film (a product or place with real film or a good render): `Kit.scrub` moves a film forwards and back, it stands still when the scroll stops. Up to about 150 pictures: WebP frames on a canvas, decoded ahead. Longer: a short muted video per chapter with every frame a key frame (`ffmpeg -g 1`), `currentTime` set once per animation frame, only when the last jump has finished. Words are real text above it. Phones and reduced motion: separate sections, each a still or a short loop
+- X-ray (machines, vehicles, devices): `Kit.scrub`, outer picture fades to a see-through render of the same view while going nearer; a list of parts stands beside it, the part being read lights up in the brand colour
+- Same object, new conditions (materials, protective or technical products): object stays put, light and background change with each property (heat orange, current blue), the property's words change with them
+- One line through everything (drawn or handmade brands): one thick SVG path runs down the page, `stroke-dashoffset` from `Kit.scrub`; it touches each picture, and at the end grows until it fills the next section
+- Trade object turns (music, craft, tools, clocks): one real object of the trade turns or moves with the scroll distance, passes behind the section edge, and comes back in the footer or in the name
+- One world with one camera (3D studios, games, launches): GL, sections are places in one scene, scroll moves the camera down through them, light colour changes from place to place; real links and text in HTML above. Heaviest thing in this file: a still first, and a plain page for phones
+- Two ways through (long story pages): a small switch in the header, *story* and *overview*; overview is one screen of tiles with the same content and links. The choice is kept, and the address can be shared
 
 ## 7. Pictures, galleries and pointer
 
@@ -263,6 +275,8 @@ Never slow, block or take over the user's scrolling. Works the same with a finge
 - Stream of cards along an arc (journal, season recap): scroll moves cards along a curve from tiny and far to large and near; headline stays still in middle
 - Score dots on rails (survey results by year): numbered circles on vertical tracks spring to new heights on year change, numbers count along
 - Focus follows pointer (one still life or product photo): blurred copy on top, soft radial mask hole at pointer so only that spot is sharp; scroll-driven on touch
+- World swap (three to seven heroes: drinks, dishes, shades, models): choosing one changes everything at once. Background floods in its colour first, the old object leaves the way you swiped, the new one lands within 400 ms with its big word, small things follow 40 ms apart, price and button last but in the same place every time. Row of thumbnails, swipe and arrow keys; next pictures loaded ahead; text colour chosen per world for contrast; changes by itself only until the first touch
+- Ring opens to a wheel (selected work, six to nine pieces): pieces stand in a ring round a title; on scroll the ring folds together and becomes a vertical wheel, one piece facing you with its name, neighbours tipped away. CSS 3D, plain list for phones
 
 ## 8. Loading, waiting and change
 
@@ -289,6 +303,7 @@ Never slow, block or take over the user's scrolling. Works the same with a finge
 - Circle page change (playful or brand sites): View Transitions or clip-path; circle grows from tapped control, covers, opens on new page
 - Picture preview page change (portfolios, catalogues): old page leaves, next page's picture appears small in centre, grows into its hero
 - Staircase wipe (architecture, fashion): stepped-edge panel (clip-path polygon) sweeps diagonally across, then off
+- Bellied curtain (events, luxury, film): `Kit.scrub` or once; brand-coloured panel leaves upwards, its lower edge hangs in the middle and flattens as it goes (SVG path), about 600 ms; headline and pictures rise out of masks while it is still leaving
 - Ring of steps (process of four to six steps): circle outline fills to next label on a ring around a changing picture; number and text swap with it
 
 ## 9. Backgrounds and materials

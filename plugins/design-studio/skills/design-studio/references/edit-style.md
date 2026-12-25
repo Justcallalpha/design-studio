@@ -2,14 +2,14 @@
 
 One quick, loud style, measured closely; its type, grade and colours belong to the `studio` look. The others: `video-looks.md`.
 
-Learned from nine finished reels (30-53 s, vertical). **(M)** = measured, the rest is judgement from looking. Technique only: the words, colours, logo and pictures are always the user's own. "Accent" is their one brand colour.
+**(M)** = measured in nine finished reels, the rest is judgement from looking. Technique only: the words, colours, logo and pictures are always the user's own. "Accent" is their one brand colour.
 
 ## Rhythm
 
 - A cut every 1.1 s (M, middle value; half fall between 0.8 and 1.8 s; 0.4-0.8 cuts a second). One hold of 3-8 s is normal when a scene keeps changing inside.
 - One idea = one shot. Cut where the sentence turns, not on a grid.
 - First type within 0.4 s. No intro, no logo first.
-- A word starts 0.1 s before to 0.25 s after it is spoken (M) and is complete 0.15-0.3 s later. Never show a punch line early.
+- When a word lands: `craft.md`. It is complete 0.15-0.3 s later (M). Never show a punch line early.
 - Every hold drifts 3-8% in scale. Only the end card rests.
 - About half person with type, half built scenes. Never three shots of one kind in a row.
 
@@ -65,7 +65,7 @@ Seconds are for the entrance. Layers: background, type, `cut.webm` on top. Sound
 - **Voice:** rounded or geometric sans, bold on curves, light for captions, white.
 - **Feeling:** script or italic serif for one or two words.
 - Three voices at most, two in a shot, one accent word in a phrase.
-- The head may hide 15-30% of a word. If it no longer reads, move or stretch it.
+- If a word behind the head no longer reads, move or stretch it.
 - Keep words inside the middle 85%, unless a giant blurred one runs off on purpose.
 
 ## Transitions
@@ -101,7 +101,7 @@ The references also use generated scenes, props, several cameras and extra filmi
 | Built or generated room | Person cut out on an accent, paper or black world, with a shadow |
 | Props | SVG or CSS objects, drawn simply |
 | Second camera | Two framings of the same shot |
-| Extra shots | The user's photos; free-licence or public domain images, checked |
+| Extra shots | The user's photos; public domain pictures (`scripts/pictures.py`), looked at |
 | Full-body poses | Only if filmed. Otherwise crop at the chest behind a card or the frame edge |
 
 Do not fake a person's pose, clothes or place.

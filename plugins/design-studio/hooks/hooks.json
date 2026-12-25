@@ -7,7 +7,7 @@
           {
             "type": "command",
             "shell": "powershell",
-            "command": "Write-Output 'Always reply in English, whatever language the user writes in. For any design work (website, app, logo, poster, social post, slides, document, floor plan, Figma, Illustrator, video, animation), use the design-studio skill. Use cinema-mode only when the user says Cinema Mode or asks for an animated scene.'",
+            "command": "Write-Output 'Always reply in English, whatever language the user writes in. For any design work (website, app, logo, poster, social post, slides, document, floor plan, Figma, Illustrator, video, animation), open the design-studio skill first, before any other design or video skill, and begin new work with its scripts/used.py: it chooses the tools and skills that fit. Never build from memory. Cinema Mode (the cinema-mode skill) is slow and stays off until the user switches it on by its name or says yes to a question that names it.'",
             "timeout": 20
           }
         ]

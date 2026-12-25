@@ -3,7 +3,7 @@
   python sound.py moments film.mp4                 cuts and movements in the picture, with a picture sheet
   python sound.py mix film.mp4 cues.txt out.mp4    adds the effects; also writes the effects alone as a wav
         [--voice v.wav] [--music m.mp3] [--mute]   a voice or music to add; --mute drops the film's own sound
-  python sound.py search "glass shatter" [--get 2] public domain recordings on Openverse (needs internet)
+  python sound.py search "glass shatter" [--get 2] public domain recordings on Openverse (needs internet, 10 searches a day)
 
 cues.txt, one sound per line:   seconds  role  what you want  | options
   0.62  whoosh

@@ -39,16 +39,12 @@ Learned the hard way; these cost more than any technical mistake.
 
 - **What they reject goes into `look.txt` in the job folder under Forbidden, at once, in their words**, and what they like under Liked. Read it before every new still. A rejected look that comes back in another shot is the worst mistake there is.
 - **Hear the whole complaint.** "The doll in the room is slop" means the doll, its hands, and the room. Look at each new picture and ask: is any of it still there?
-- **"Continue" or "ok" is not a choice** between options. Say which one you take it for.
-- **Ready-made is not a reason.** Never take a scene, look or object because it already exists.
 - When the direction was wrong, start again from what they want. Do not patch the old thing.
 - **Say what you see.** Before you tell them something is removed, done or from the library, look at the picture or the file. An imitation of a style is called an imitation.
-- **Have an opinion.** If their idea or complaint looks wrong to you, say so with the reason, once; then do what they decide.
-- One job at a time. The next one starts when they say so.
 
 ## Do not touch the scripts for one film
 
-Everything is in the plan's options; if one is missing, say so. If a script really has a mistake: keep a copy, change the smallest thing, then **`python scripts/proof.py any-talking-clip.mp4`**, which plays every kind of scene into every other. Only "all clean" counts. New parts are tested together, not only alone. A mistake a script could have seen becomes a check in the script.
+Everything is in the plan's options; if one is missing, say so.
 
 ## Rules left by real mistakes
 
@@ -65,7 +61,7 @@ The tools take care of much of this. Keep to it whenever you build or change som
 
 **Words**
 - Words that stand alone fill the screen, two lines at most. Big words need clear contrast, otherwise the light colour.
-- No word crosses a face. The head may cover up to a third of a big word behind it, at its feet; no room above the head means another shot.
+- No word crosses a face. How much the head may cover: `craft.md`; no room above the head means another shot.
 - Busy, bright place: darken the room behind the person and keep it recognisable. Light clothes: a soft shade under the words.
 - Languages the listener is weak in: put the script's spelling on the heard times. Never show a word that was not said.
 

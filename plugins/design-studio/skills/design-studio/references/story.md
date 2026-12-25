@@ -4,7 +4,7 @@ Nothing filmed yet, only words wanted: **Words** and, at the end, **A new script
 
 ## Words: script, hook, caption
 
-Four writing guides by Artem Novitckii lie in this skill's own folder `content-skills/` (MIT, original files; never edit them). Use them by yourself, without naming them to the user:
+Four writing guides by Artem Novitckii lie in this skill's own folder `content-skills/` (MIT, original files; never edit them). Use them by yourself, without naming them to the user. Where one names another "skill" of the pack (`voice-dna`, `viral-hooks`), open its file here:
 
 | When | Read |
 |---|---|
@@ -16,14 +16,14 @@ Four writing guides by Artem Novitckii lie in this skill's own folder `content-s
 Where they and this guide differ:
 - **Already filmed:** the words are fixed. Use the guides only to choose the opening, the order and what goes. Never write lines the person did not say; offer missing ones to record.
 - **How many:** one finished script with the best first line in it, and two other first lines under it. "Just do it" changes nothing here except that you ask no questions: leave out what you do not know and say so in one line.
-- **First line** at most 12 words. A second or third line may complete the hook, but the first alone must say what it is about.
+- **First line** at most 12 spoken words; on a picture (slide 1, cover, thumbnail) about six. A second or third line may complete the hook, but the first alone must say what it is about.
 - **Last line** is one worth repeating (it may come after the first question is answered), and it leads back into the first when the film loops. An ad's "one thing to do" comes just before it or stands on screen.
 - **Length** before filming: about 2 spoken words a second is a first guess. After filming, only the times from `story.py check` count.
 - **Other languages:** keep the principles, not the English word lists or reading levels. The script is in the language it will be spoken in.
 - Their "you" and "pain" are for tips and ads. A personal story stays "I", and nobody is made to feel bad to keep them watching.
 - **Suggested pictures** are suggestions: say which ones would be re-created, and never let them pass as footage of the real event. If telling the story could harm them or someone in it, say so in one line.
 
-**Their own voice.** With about 10 posts or films of theirs (`story.py read` writes down what is said), offer once to make a voice profile with the prompt in `content-skills/voice-dna/README.md`. Keep it in `~/.design-studio/voice.md`, on their computer only, one block for each person, and read it before writing for them.
+**Their own voice.** With about 10 posts or films of theirs (`story.py read` writes down what is said), offer once to make a voice profile with the prompt in `content-skills/voice-dna/README.md`. Keep it in `~/.design-studio/voice.md` (not where that README says), on their computer only, one block for each person, and read it before writing for them.
 
 ## Several raw clips, one film
 

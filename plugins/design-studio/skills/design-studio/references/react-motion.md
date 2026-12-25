@@ -23,23 +23,11 @@ React Bits names end in `-TS-TW`, `-JS-TW`, `-TS-CSS` or `-JS-CSS` to suit the p
 
 ## Picks
 
-All 241 React Bits pieces, sorted by job and with their weak points: `react-bits.md`. Short list:
+All 241 React Bits pieces, sorted by job and with their weak points: `react-bits.md`. From the others:
 
-**Buttons and small controls (React Bits "Micro")**: HoldButton, FuseButton (burns down before a risky action), SlingButton, SlideCommit, FoldSend, SquishSwitch, JellyRadio, RubberSegment, SwipeRow, SwipeToast, WarmTooltip, BranchedMenu, TimeWheel, CometDial, TrimRange, ScrubField, VoicePill, SloshGauge.
-
-**Delight, used once**: PaperCrumple (discard), Shredder (delete), TearTicket (redeem, book), FlipCard, StickerPeel, Folder, Lanyard (event or staff card).
-
-**Glass and liquid**: FluidGlass, GlassSurface, LiquidDrag, MetallicPaint (logo), Ferrofluid, MoltenMetal, LiquidEther; Animate UI liquid button.
-
-**Galleries**: DomeGallery, InfiniteMenu, FlyingPosters, DepthCarousel, MorphSlider, CircularGallery, DriftWall, AccordionGallery, HoloCard, CardSwap; Magic UI lens; Motion Primitives image-comparison.
-
-**Panels and navigation**: StaggeredMenu, ScrollStack, ScrollExpand; Motion Primitives morphing-dialog, morphing-popover, toolbar-expandable, toolbar-dynamic, transition-panel; Magic UI animated-theme-toggler.
-
-**Text**: SplitFlapText, FoldText, DepthText, MaskedHeading, ParticleText, TextPressure, VariableProximity, CurvedLoop, WarpText; Magic UI morphing-text, video-text, text-3d-flip, highlighter, kinetic-text; Motion Primitives text-morph, sliding-number.
-
-**Pictures**: HalftoneReveal, RippleDistortion, ElasticMesh, PixelTransition, ImageTrail; Magic UI pixel-image, dither.
-
-**Backgrounds**: Silk, Grainient, Topography, LightRays, Heatwave, GradientASCII; Magic UI glyph-matrix.
+- **Animate UI:** liquid button.
+- **Motion Primitives:** image-comparison, morphing-dialog, morphing-popover, toolbar-expandable, toolbar-dynamic, transition-panel, text-morph, sliding-number.
+- **Magic UI:** lens, animated-theme-toggler, morphing-text, video-text, text-3d-flip, highlighter, kinetic-text, pixel-image, dither, glyph-matrix.
 
 ## Limits
 

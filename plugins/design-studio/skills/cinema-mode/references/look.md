@@ -11,6 +11,7 @@ Write one line before any geometry: **"The viewer should feel ... , and it turns
 | Longing, memory | painted strokes, long lens, warm dream against one cold fact |
 | Tired, daily life | even warm room, low contrast, worn objects, heavy eyelids |
 | Sleepless, alone | one cold colour, seen from above, nothing moves |
+| Stuck, alone at work | one warm lamp in the dark, one cold window, the person only as shadow or from behind |
 | Grief, tenderness | black shapes against dusk, one tiny warm light; or a single flat colour with a very small figure |
 | Dread | about 80% dark, one sick lamp colour, still lens, silence |
 | Panic, chase | side view, dark pillars passing the lens, one colour for each room |
@@ -41,7 +42,7 @@ Never build from nothing what the library already does. Movement, light at the t
 2. **Search at least three times**, in quotes, with different kinds of words, never with the plot: a material (`find "torn paper"`), a light (`"one lamp in the dark"`), a feeling (`"quiet tender"`). `--mood`, `--family` and `--simple` narrow it.
 3. `styles.py sheet 453 568 439 ... --out looks.jpg` and **look at the pictures**. Throw out weak ones, ones that fight the script, and the one everybody would take for this topic.
 4. Offer 3 or 4 from different families, one line each why it suits **this** script. Say that these are the library's pictures, not yet yours. They choose; "just do it" means you choose and say why.
-5. `styles.py show N` gives the recipe: form, surface, light, movement, what to check. Then `scenes.md`, "A scene from the library". Take the **technique**, never subject or composition. You may mix the paper of one with the light of another.
+5. `styles.py show N` gives the recipe: form, surface, light, movement, what to check. Then `scenes.md`, "A scene from the library". Take the **technique** and their finished models as a start, never the story or composition (`scenes.md`, "Keep what makes it good"). You may mix the paper of one with the light of another.
 6. Not the style of the last film again, unless they ask. **One film, one look**: every shot from the same material and light.
 
 Say honestly which is quickest to do well by code: paper, flat shapes, hard two-tone, outlines against light and objects are strong; realistic people, hair and crowds are not.

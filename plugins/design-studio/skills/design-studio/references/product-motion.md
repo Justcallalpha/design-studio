@@ -1,8 +1,8 @@
 # Product motion: an app, website, brand or logo as a short film
 
-No footage, no person: the real interface, logo or product moves through space. 8-20 seconds. For a launch, an app, a website, a logo sting. A talking video is `video.md`; a place, a character or a story is Cinema Mode and only when asked.
+No footage, no person: the real interface, logo or product moves through space. 8-20 seconds. For a launch, an app, a website, a logo sting. A talking video is `video.md`; a place, a character or a story is Cinema Mode, and only when the user switches that on by its name.
 
-**Tool: the Motion Design engine by PYNK Society, in `motion-design/` beside this skill's `scripts/`** (included with permission, original files; never edit them there). Read `motion-design/references/engine-3d.md` and `style-rules.md` before the storyboard, `sound-and-music.md` before the sound, `pitfalls.md` when something looks wrong. Its `SKILL.md` is the author's own step-by-step workflow: follow its seven steps and its waiting points.
+**Tool: the Motion Design engine by PYNK Society, in `motion-design/` beside this skill's `scripts/`** (included with permission, original files; never edit them there). Read `motion-design/references/style-rules.md` before the storyboard, `engine-3d.md` before you build, `pitfalls.md` when something looks wrong. **The order below replaces the workflow in its `SKILL.md`: do not read that file.** Sound: ours (`scripts/sound.py`, about -14 LUFS), not its mixer. Its guides mention `blender.md`, `engine-2d-puppet.md`, `tracks.py` and a cut-out tool: they are not included, so do not look for them or say you used them.
 
 - Project folder: one of its own beside the user's files (`<name>/assets`, `sounds`, `out`), never inside the skill. Copy `motion-design/templates/` and `motion-design/scripts/` into it and work on the copies.
 - Where it and Design Studio differ, Design Studio wins: plain English without the emoji status line, the user's taste file, no time estimates, one render at a time, no sound used again and again, no paid tools.
@@ -16,7 +16,7 @@ No footage, no person: the real interface, logo or product moves through space. 
 3. **The ending first:** site, store, sign-up, a search box that types the address. The film is built backwards from it.
 4. **Storyboard as a picture:** 5-10 numbered frames made with the real material, and under each: what moves, and **what it turns into**. *Wait for their yes.* Nothing is cheaper to change than this.
 5. All beat times in one block at the top of the file, and from the same block a list of events (`card.open`, `logo.land`). Stills at three or four points of **every change**, not only of the holds. One harsh review. *Wait for their yes*, then one render.
-6. **Sound last**, placed on the events by name, never by hand: when a time changes, its sound moves with it. `sound.py` and its rules apply.
+6. **Sound last**, placed on the events by name, never by hand: when a time changes, its sound moves with it. `sound.py` and the part "Sound" in `video.md` apply.
 
 ## What makes it look expensive
 
@@ -27,9 +27,31 @@ No footage, no person: the real interface, logo or product moves through space. 
 - **Slower than the first draft.** The first version is nearly always too fast to read.
 - **Swap things when they cannot be seen:** go round a card and change it while it stands edge-on.
 - **Depth by focus:** the subject sharp, what is behind and in front soft. One light. Motion blur from about twelve steps in each frame; five show ghosts.
-- **Few words**, in the brand's font, word by word from soft to sharp with a small rise. No bounce, no letter-by-letter, no hard edge that uncovers them.
+- **Few words**, in the brand's font, word by word from soft to sharp with a small rise. No bounce, no letter-by-letter (here this wins over `craft.md`), no hard edge that uncovers them.
 - **Shapes keep their character:** a curve never turns inside out, parts that travel together keep one speed and one distance.
 - **A series:** each film gets its own kind of camera and its own turn. The same move again with another logo is a template.
+
+## More from 17 product films
+
+- **The words argue, the product proves.** The best ones have one sentence with a turn, not a list of functions: a trouble ("too many tasks, too many goals"), or the same sentence twice with another end. Write that line first. Three functions are enough.
+- **Stay on one screen and travel in it.** From the post to its likes in about .15 s, then stop: the same card gives the next fact. New screens for every point tire.
+- **A press is the best join.** Pointer arrives, button gives way, and out of that point the next scene opens: a ring, a burst, a hole. Cause and effect in one second. One pointer, one hand, and it travels in curves.
+- **A letter, a pill, a dot becomes the window.** The o of a word swells into a pill, the pill into the browser.
+- **Interface needs a place.** A dark or white screen before a real landscape, soft and far away, looks more costly than another gradient. Use a photo the user owns or a free one.
+- **Slow is allowed.** One film stands 30 s without a single cut and holds, because each sentence gets about four seconds and its own form.
+- **Many of one thing:** cards or pages in a ring or fan; the group turns, a few lift out and take the colour. For anything that comes in numbers. Speed it up until it is only a streak, slow down, and the end is the beginning again.
+- **A real object** (watch, engine, bottle): its parts fly together, near, nearer, then the whole thing at rest. Black ground, one narrow light that travels along the edges. It needs a real 3D model or the user's photos: without them do not promise it. Check the movement first with grey shapes, light and material after.
+- Numbers and data beside it only when they are true. Invented figures as decoration are the sign of a template.
+- **Too small on a phone:** nearly all are wide films, and their interface texts cannot be read in a feed. For upright video build upright, one card filling the width.
+
+**What this engine is for:** panels, cards, logos, interface, rings of cards, one camera. **Not for:** a talking person (`edit.py`), words only (`kinetic.js`), rooms and figures (Cinema Mode).
+
+## With a voice
+
+- **Voice first, picture second.** Write the start and end of every line into a file; every movement in the page reads its time from there. A faster voice then moves the whole film, and nothing is timed twice.
+- A free computer voice (only when they ask for one, see `video.md`) is often too slow as it comes: about 3.4 spoken words a second, measured on the finished voice, suits a short film (a person: `story.md`). Let speech recognition write it down afterwards; a word it mishears, a listener mishears too ("A.I." was heard as "a I", "AI" was right).
+- A place without words, about 2.5 seconds, belongs to the strongest picture.
+- No effect louder than 12 dB under the voice while it speaks.
 
 ## Sound for this kind
 
@@ -49,5 +71,10 @@ Movement gets a soft whoosh, far back. A change of shape or a landing gets a pop
 | Icon blurs when the camera comes near | Redraw that one as shapes and lay it over the picture |
 | Thin grid lines flicker | 3-4 px, paler |
 | Logo looks off centre | Measure its visible box |
+| Rings in a soft, blurred background | Average the in-between pictures in a float16 canvas, then a very fine grain on top |
+| Ghost copies of a picture in a fast dive | 24-40 in-between pictures for that half second only; 12 are enough elsewhere |
+| A box or card arrives on words that are still standing | The words leave first: their last frame is before its first |
+| The voice says "four" and three and a half are seen | Whatever is counted stands there whole, inside the picture, at the moment it is said |
+| A photo ends in a hard line behind the subject | Carry its last row of pixels on to the edge, or fade it before the frame |
 
 Engine and many of these rules: PYNK Society, see `motion-design/NOTICE.md`.

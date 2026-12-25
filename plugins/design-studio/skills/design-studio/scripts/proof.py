@@ -52,7 +52,7 @@ def matrix(clip):
     looks = ["duo", "mono:1", "mono:2", "candy", "film", "swiss"]; bad = 0
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         for f, chain in enumerate(films):
-            st, _, k = looks[f % len(looks)].partition(":"); pp = os.path.join(d, "p.json"); json.dump(dict(**({"cinema": "test of joins"} if CINE else {}), look={"style": st, **({"palette": int(k)} if k else {})}, shots=[{"say": s, **fill(kinds[a]), **({"in": h} if h else {})} for s, (a, h) in zip(cut, chain)]), open(pp, "w", encoding="utf-8")); so = sys.stdout; sys.stdout = open(os.devnull, "w", encoding="utf-8")
+            st, _, k = looks[f % len(looks)].partition(":"); pp = os.path.join(d, "p.json"); json.dump(dict(**({"cinema": "Cinema Mode, test of joins"} if CINE else {}), look={"style": st, **({"palette": int(k)} if k else {})}, shots=[{"say": s, **fill(kinds[a]), **({"in": h} if h else {})} for s, (a, h) in zip(cut, chain)]), open(pp, "w", encoding="utf-8")); so = sys.stdout; sys.stdout = open(os.devnull, "w", encoding="utf-8")
             try: shots, total, *_ = edit.build(clip, pp, os.path.join(d, "p"), None)
             finally: sys.stdout = so
             got = proof(os.path.join(d, "p"), shots, total, edit.still, edit.FULL)   # one folder for all: the clip is prepared once

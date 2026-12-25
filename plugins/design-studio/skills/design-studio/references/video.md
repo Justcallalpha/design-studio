@@ -2,28 +2,15 @@
 
 For: "edit this video", reels, ads, launch films, explainers, animated posters, logo reveals, anything exported as a video. A plain clip in, a designed edit out.
 
-## Pick the tool
-
-| Job | Use |
-| --- | --- |
-| A person talking, one clip or several | `scripts/edit.py`, "Raw video in, finished edit out" below. It renders with HyperFrames |
-| Other footage, built scenes | **HyperFrames** (`/hyperframes`, `/media-use`): HTML and GSAP rendered to MP4 |
-| Launch film or product promo from a brief | HyperFrames `references/types/launch.md`; or Cinetic (`/cinetic-studio`) when it is installed |
-| A whole film in one strong look (paper-cut, neon, blueprint, claymation…) | **Lemo-Opuscar**: 99 styles, choose from its gallery. The film belongs to the maker, paid work included |
-| Copy how an animation on a site or in a clip moves, then make it ours | Reanimate method (below) |
-| Maths or diagrams | Manim. True 3D: Three.js in HyperFrames, or Blender |
-
-HyperFrames and Cinetic come with Design Studio. If one is missing, ask the user to run the Design Studio installer again. Lemo-Opuscar is extra: say that its films take long and use many tokens, ask, then `claude plugin marketplace add lemomo-ai/lemo-opuscar` and `claude plugin install lemo-opuscar@lemolab`.
-
-Remotion, and Video-Shotcraft which runs on it, are free for individuals, non-profits and companies of up to 3 employees. Larger companies need a paid licence, so do not choose either for office work.
+This guide is for a person who talks, and for films without footage. All other films: the table in `SKILL.md`. Maths or diagrams: Manim. True 3D that `things.js` does not have: Three.js in HyperFrames, or Blender.
 
 `scripts/` below is inside this skill's folder; use its full path.
 
-**First video on this computer, or a tool is missing:** `video-setup.md`. Work in `%USERPROFILE%\Videos\Design Studio\JOB\`, leave the originals alone, put every path in quotes. Never without asking, because they upload or need an account: HyperFrames `share`, `publish`, `cloud`, `auto`, `reverse`, `templates`, `transcribe --engine heygen`, `snapshot --describe`, its music catalogue and avatars. Set `HYPERFRAMES_NO_TELEMETRY=1`, skip `usage --json`. Office footage stays on the computer.
+**First video on this computer, or a tool is missing:** `video-setup.md`. Work in `%USERPROFILE%\Videos\Design Studio\JOB\`, leave the originals alone, put every path in quotes. Never without asking, because they upload or need an account: HyperFrames `share`, `publish`, `cloud`, `auto`, `reverse`, `templates`, `transcribe --engine heygen`, `snapshot --describe`, its music catalogue and avatars. Set `HYPERFRAMES_NO_TELEMETRY=1`; skip the "usage note" and `usage --json` its skills ask for: the answer is no unless the user says yes. Office footage stays on the computer.
 
 ## Raw video in, finished edit out
 
-A talking video and little more than "edit this": do all of it yourself. Do not ask for shots, fonts or effects. The look is chosen for this video each time (`video-looks.md`, before the plan). Use their brand colour or logo if they have one.
+A talking video and little more than "edit this": do all of it yourself. Do not ask for shots, fonts or effects (showing finished looks to choose from is not asking). The look is chosen for this video each time (`video-looks.md`, before the plan). Use their brand colour or logo if they have one.
 
 0. **Several raw clips, or a talk whose order can be better:** `story.md` first. It gives you `clip.mp4`. Decide the order yourself from what is said.
 1. **Long video, or they want clips:** `clips.md`. **One short raw clip:** `python scripts/clips.py tidy raw.mp4 --out clip.mp4` takes out silences and "um" and reports repeated takes.
@@ -36,7 +23,7 @@ A talking video and little more than "edit this": do all of it yourself. Do not 
 
 **Only what is true.** `"end"` stays null unless the user gave the name, handle or offer; copy its spelling exactly. Words on screen were spoken. No number, price, name, claim or logo that was not said or given.
 
-`edit.py` does not have the shot you need (an object doing an action, a map)? Make it as its own clip and use it as `"media"` in a `card` shot, or build it in `proj/index.html` after a `stills` run, then `npx hyperframes render proj -o silent.mp4 --fps 30` and `sound.py mix`: running `edit.py` again writes the page anew. A product that fills the frame, or something special: `video-by-hand.md`.
+`edit.py` does not have the shot you need (an object doing an action, a map)? Make it as its own clip and use it as `"media"` in a `card` shot, or look in HyperFrames' 450 ready blocks (skill `hyperframes-registry`: `catalog --query "what it should do"`, then `add NAME --no-clipboard`, or it replaces what the user has copied), or build it in `proj/index.html` after a `stills` run, then `npx hyperframes render proj -o silent.mp4 --fps 30` and `sound.py mix`: running `edit.py` again writes the page anew. A product that fills the frame, or something special: `video-by-hand.md`.
 
 ### Which picture for this line?
 
@@ -44,7 +31,7 @@ A raw clip is material, not a duty. For every line ask what makes it hardest to 
 
 - The person stays the hero when they are the reason to watch: trust, feeling, a demonstration.
 - Weak raw clip (dark, one angle, long)? Keep the voice and let words, panels and objects carry more of it; show stills first.
-- **Whole animated scenes are not part of a normal edit.** They belong to `cinema-mode` and only to a user who asks; `edit.py` refuses them otherwise. "More exciting" is answered here: better first seconds, objects, panels, sound.
+- **Whole animated scenes are not part of a normal edit.** They belong to `cinema-mode` and only to a user who switches it on by its name; `edit.py` refuses them otherwise. "More exciting" is answered here: better first seconds, objects, panels, sound.
 
 ### No footage at all
 
@@ -57,7 +44,7 @@ A raw clip is material, not a duty. For every line ask what makes it hardest to 
 
 No computer voice unless they ask. Facts, studies and quotes need a source you opened; without one tell a small invented story and do not call it true. A line that sounds famous probably is: search it, and write your own.
 
-`edit.py blank` makes the base; words (`line`, `behind`, `outline`, `count`, `strike`, `stack`), panels and solid objects then stand on a plain lit ground. Show the script and four to six stills and wait for a yes. **Mention Cinema Mode once, in one line** ("I can also make this as an animated film, if you want"), and do nothing about it until they say yes.
+`edit.py blank` makes the base; words (`line`, `behind`, `outline`, `count`, `strike`, `stack`), panels, solid objects **and real pictures** (`"shot": "card", "media": "photo.jpg"`) then stand on a plain lit ground. A script about something alive (bees, a sea, a street) with only words and icons is a weak film: find two to five pictures with `scripts/pictures.py`. Show the script and three stills with different ideas and wait for a yes. **Mention Cinema Mode once, in one line** ("I can also make this as an animated film in Cinema Mode, but that takes much longer"), and do nothing about it until they say yes.
 
 ## First: what only this film does
 
@@ -87,6 +74,7 @@ A film should feel like one movement from first frame to last. In 40 good reels 
 | Into the thing | The camera goes into a screen, cup, watch, pocket or letter, and its surface is the next scene |
 | One thing becomes another | A pill grows into a card, a dot into a sun, a word leaves its comma behind. One liquid-glass object can live through the whole film like this |
 | Carried cut | A real cut on the fastest frame of a move. The next shot arrives in the same direction and slows down |
+| The film's own colour | The accent rises from below, fills the screen, and the next scene comes out of it: `"in": "bloom"`. For a new chapter. At most twice |
 | Flash or burn | 1-3 bright frames with a zoom. At most twice in a film |
 
 ### Cuts of the footage itself
@@ -102,7 +90,7 @@ Several clips, or one clip that was cut before you got it, must look like one ta
 - **No dead time.** In a lively film nothing stands still for more than 0.6 s, except the name at the very end. During a hold the camera drifts, a detail arrives, a line draws, light moves. Drift the scene, not the words alone, and never so far that words touch the edge.
 - Empty space needs a reason. If a hold shows only one line of text on a plain colour, add depth: something large behind, something small in front, both moving at different speeds.
 - Hand-made films: copy `scripts/joins.js` into the project. `J.swap`, `J.travel`, `J.dive`, `J.morph` and `J.drift` are these joins, ready for the GSAP timeline. `edit.py` uses them by itself (`glide`, `slide`, `dive`); write `"in": "cut"` only for a cut that should be felt.
-- **Always measure before handing over: `python scripts/flow.py finished.mp4 --sheet joins.jpg`.** Goal: at most 2 bare cuts a minute, no DEAD line, still under 12 %. Fix what it names, then look at frames 1/15 s apart across every join: no leftovers of the old scene, no unreadable pile of two texts, no jump in the person.
+- **Always measure before handing over: `python scripts/flow.py finished.mp4 --sheet joins.jpg`.** Goal for a lively film: at most 2 bare cuts a minute, no DEAD line, still under 12 %. **Films of words only may stand still for up to a third of the time, calm films as the pace table says: there only the bare cuts count.** Never repair a rest away that has a reason. Fix what it names, then look at frames 1/15 s apart across every join: no leftovers of the old scene, no unreadable pile of two texts, no jump in the person.
 
 ## Sound
 
@@ -172,9 +160,8 @@ More than 10 seconds of film: read `story.md` (order, first line, stakes, turn) 
 - Emoji pops. Default zooms on every sentence.
 - Type over the face. In a 1080×1920 reel, words that must be read belong where no app covers them: 288-1248 px down, 120-888 px across (only to 780 px below 840 px). Big decorative type may run past it. `npx hyperframes check` warns; `--safe-zone reels` tests one app.
 - Text fading and sliding up every time. Titles that keep drifting.
-- Fake numbers, fake logos, or stock clips that only fill time.
+- Stock clips that only fill time.
 - A big word nobody says in the clip. A finished element still lying in the next shot. A cutout with a halo, a floating person with no shadow, or feet and shoulders cut by nothing.
 - Changing how a real person looks or what they said.
-- The soft 3D doll in a cosy room, or any scene taken because it was ready.
 
 Before handing over: right length and size, no black last frame, sound present and not clipping, captions match the speech, safe areas clear, each shot looked at in full size.

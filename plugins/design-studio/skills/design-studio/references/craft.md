@@ -1,6 +1,6 @@
 # Words, camera, cuts and sound together
 
-What 40 finished films do, each compared frame by frame (about 30,000 frames; camera and sound measured by computer). **(M)** = measured. The rest was seen. Technique only: never copy anyone's words, mark or pictures. These films are quick and made for a feed; for a calm film read the table "choose the pace" in `video.md` first.
+**(M)** = measured in 40 finished films. The rest was seen. Technique only: never copy anyone's words, mark or pictures. These films are quick and made for a feed; for a calm film read the table "choose the pace" in `video.md` first.
 
 The main thing: **voice, word, camera and sound are one event.** The word appears as it is spoken, the camera is already moving toward it, one small sound lands with it. When one of the four comes alone, it feels cheap.
 
@@ -21,7 +21,7 @@ A word belongs to the place, not to the screen. Choose by meaning, and change th
 | In the thing it names: a phone, a calendar, a search field | An action, a time, a message | `card`, or built by hand |
 | Alone on an empty screen | The point of the whole film, once | `card`, `ticker` |
 
-The head may cover up to a third of a word behind it. Hair, hands and shoulders in front of letters are what make it look filmed. Curved text is never closer to the face than a hand's width and always reads left to right.
+The head covers 15-30 % of a word behind it, never more than a third. **When a word lands:** aim at the spoken word or just before it; good films reach 0.25 s after (M); from 0.3 s it is a fault. Hair, hands and shoulders in front of letters are what make it look filmed. Curved text is never closer to the face than a hand's width and always reads left to right.
 
 ## The first fifteen seconds come first
 
@@ -39,6 +39,21 @@ Shot `eyes`: the room goes dark, everything falls away, the camera jumps to the 
 - **Once or twice in a film.** The third time it is only a zoom.
 - The person must look into the camera there. Look at the still: eyes open, not turned away. Otherwise choose another line.
 - Nothing beside the face. A loud, full shot before it makes it stronger.
+
+## Person and built world
+
+
+- **The picture is made ready first.** Beside the raw clip the finished one has a quieter, darker room, warm skin, and **the lower third falling softly into black or the film's colour**. The words stand there: no box, no outline needed. Only as much as the words need, never over the face or a product.
+- **The person comes along into the next world.** On a list or a fact the picture shrinks in about .2 s into a circle or card with the face in it, the ground turns pale, and the points arrive beside it. Better than cutting the person away. Shots `window` and `card` are near it; the circle is built by hand.
+- **One motif from the subject**, returning in many jobs: a flower as a bullet, a frame, a background, a logo. That makes a film its own. Five unrelated icons do the opposite.
+- **Dropping one tired effect is not dropping a whole kind.** "Too many cards" means fewer cards, not a flat film without solid things. When you take a whole kind of thing out (3D, sound, movement), say so before you build.
+- **A motif is a guest, not the furniture.** One strong idea (a card, a flower, a line) stays where the words name it and may come back once, at most twice, in another job. What holds a film together is colour, type and light; every scene still gets its **own** idea and is built another way. Test on one sheet of all stills: cover the words. If two scenes could be mistaken for each other, or one object stands in more than three, replace them before showing anything.
+- **Dark room, pale built scene, dark room.** The change of brightness is the surprise. The person may stand in the pale one as a black and white cutout.
+- **Wide and close are two voices.** The wide shot, with much empty room, for the honest or large thought; close for the argument.
+- **Two lines that touch**: a small plain line tucked into a large heavy or italic word, overlapping a little. Set far apart they read as captions.
+- **Quiet before the turn.** The music sinks for about a second before the word that changes the meaning and comes back full on it. In one of the best, the person also leaves the picture for the one question put to the viewer, and returns for the answer.
+- A list builds up and stays: the spoken line full, the earlier ones pale. The eye always knows where it is.
+- **What they do badly:** three or four effects on one word; tiny labels nobody can read on a phone; a busy frame round the video. Leave it out.
 
 ## Type
 

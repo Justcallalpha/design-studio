@@ -10,11 +10,20 @@ When someone names a thing, a solid, lit thing can arrive on that word. It is dr
 4. **A new object made of code**, when a clear, physical thing matters to the story and is not in the list (a tower, a tool, a shoe). See below.
 5. **An idea needs a picture too.** Choose the thing everyone connects with it: skill = tools, opportunity = a door that opens, being stuck = a lock, focus = a target, value = a diamond, learning = a graduation cap. If nothing fits at a glance, the word alone in a strong shot.
 
+## A film drawn by hand has solid things too
+
+Kinetic type, flat drawing and the panel engine never replace solid things: a film without a single one feels empty to people who liked them. Leaving them out is the person's choice, not yours. Say it before you build if a look seems to need none.
+
+- **Where:** go through the scenes and ask of each one: does the line name or mean a thing you could hold? Then it gets one. A scene that already has a strong idea of its own (a drawn line, a giant number, a wall of flowers) stays without. About five to seven solid objects in 50 seconds, fewer when fewer lines earn one, never two scenes in a row with the same kind of entrance.
+- **New before old.** For a new film build new models first; the ready ones are a store, not a menu. Never the same set as in this person's last film.
+- **Find the thing that says the line, not the word.** "But the result?" = a present that opens and is empty. "No expertise in any" = a pocket knife whose blades all droop. "Only collecting skills" = a jar filling up. "Earn" = a plant that grows coins. "Something valuable" = a flower that opens round a diamond. It has to **do** that, not just turn.
+- **The film's own colours**, one studio light for all, and look at every model large on a test sheet before it goes into a scene.
+
 ## How many: often, but one at a time
 
 No fixed limit and no filling up: two to four in a whole film was boring, 45 in 48 seconds was tiring. The film must be easy to understand at first sight:
 
-- **Something in almost every scene, normally one thing for one idea**: the one that shows the word being said. Two when the line names two ("practice plus consistency"). Three or four only for a real list, once in a film.
+- **Something to look at in almost every scene (an object, a panel or a solid word), normally one thing for one idea**: the one that shows the word being said. Two when the line names two ("practice plus consistency"). Three or four only for a real list, once in a film.
 - Ask of each: would the line lose something without it? A second thing that says the same (lock beside the loop, medal beside the hourglass) goes.
 - After a full-screen object, or before one, the person may stand alone for a moment: that is rest, not a hole.
 
@@ -79,7 +88,7 @@ When the line is about a message, order, search, price, growth, list, place, yea
 
 ## Honest limits
 
-- Code makes things: objects, buildings, simple figures, letters, panels, charts, maps. It does not make a believable real person, a face, an animal with fur, a street scene or a film of something happening. For those ask for a clip or photo, or do without. Do not promise them.
+- Code makes things: objects, buildings, simple figures, letters, panels, charts, maps. It does not make a believable real person, a face, an animal with fur, a street scene or a film of something happening. For those ask for a clip or photo, find one with `scripts/pictures.py`, or do without. Do not promise them.
 - Never a likeness of a real person, and never a brand's logo unless the user gave you the file.
 - An object shows what was said. It never adds a fact: no number, price, date or name on it that is not spoken or given (`"text"` on the coin or calendar, `"days"` ringed).
 - A black and white film stays black and white: gold turns silver, and the look takes no colour unless the user asks for one (`"palette": 3` in `mono` is its single red).

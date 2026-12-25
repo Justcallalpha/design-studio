@@ -21,41 +21,51 @@ Rich underneath, simple on top, smooth everywhere.
 
 ## 2. Pick the path
 
-Open the guide in the right column **before** planning. Two jobs in one request: both guides.
+This table is the only place that decides. Find the row, then do the start below it. Two jobs in one request: both rows.
 
-| They say something like | Do |
-|---|---|
-| "Make me a website, app, page, dashboard, portfolio, online shop" or a full redesign | Full flow below. Portfolio: also `references/studio-work.md` |
-| "Poster, flyer, banner, menu, card, invitation, cover, something for my sale or event", new or to improve | `references/poster.md` |
-| "Packaging, label, bag" | `references/poster.md`, Packaging |
-| "Logo, brand, name, colours for my business" | `references/logo.md` |
-| "App icon, favicon" | `references/logo.md`, App icon |
-| "Post, story, carousel, thumbnail, cover for Instagram / TikTok / YouTube" | `references/studio-work.md`, Social posts. Offers and events: also `references/poster.md` (still three sketches) |
-| "Presentation, slides, assignment, report, CV, document", university or office | `references/studio-work.md` |
-| "House plan, AutoCAD, DWG, floor plan", Blender from a plan | `references/autocad.md` |
-| "Figma" | `references/studio-work.md`, Figma |
-| "Illustrator", "drawing, illustration" | `references/poster.md`, Illustration and Illustrator |
-| "Contact form, login, orders, database" on a site | Full flow, and tell them before building what would be needed and where the data would live. Never invent your own password or payment handling; use a known free service, and they make the account |
-| One change to existing work | Make exactly that change, keep everything else, check it, stop |
-| Add or fix animation | Read `references/animations.md`, then go to Build and Check |
-| Edit a video, reel or ad that has footage, motion graphics on a clip | Read `references/video.md`; a shop or product clip or a one-off scene also `references/video-by-hand.md`; things that appear when named: `references/objects.md` |
-| A raw video to edit, several raw clips or parts to make into one film, or a long video to turn into clips | Read `references/video.md`, "Raw video in, finished edit out". Several parts, or a story told in a weak order: `references/story.md` first (`scripts/story.py` hears all parts, you choose the order, it joins them). Do the whole edit yourself. The 4 directions are the same words in four of the 13 looks (`edit.py try`); skip them if they said "just do it" |
-| "Write me a script, a story, a hook, a caption", "my hook is weak", "make this text sound like me" | `references/story.md`, Words. Text only: no design options, no film unless they ask |
-| "This looks like AI", "make it better", fix an existing site or screen | `references/unslop.md` |
-| A film of a **product, app, website or logo** without a person: launch, promo, "motion graphic for my app", logo animation, "start motion design" | `references/product-motion.md` |
-| A video **without footage**: only a script, a voice, a topic, or "make me a video" | `references/video.md`, "No footage at all": words, panels and solid objects on a plain ground. Script and stills are shown before the film is made |
-| "**Cinema Mode**", or clearly an animated scene, an animated film, a 3D world | The separate skill `cinema-mode`. **Never on your own idea, and never inside a normal edit** |
-| "Go back", "I liked the old one", "mix 2 and 4" | Section 6, Versions |
+| They say something like | JOB | Guide |
+|---|---|---|
+| "Make me a website, app, page, dashboard, portfolio, online shop", a full redesign, a form, login or database on a site | `site` | `references/choose.md`. A portfolio also `references/studio-work.md` |
+| "This looks like AI", "make it better", fix or improve an **existing** site or screen | `site` | `references/unslop.md` |
+| Add or fix animation on a site | `site` | `references/choose.md`, "How it moves"; `scripts/choose.py find WORDS` |
+| "Poster, flyer, banner, menu, card, invitation, cover, something for my sale or event", packaging, label, illustration | `poster` | `references/poster.md` |
+| "Logo, brand, name, colours for my business", app icon, favicon | `logo` | `references/logo.md`. The logo should move: also `product` |
+| "Post, story, carousel, thumbnail" | `social` | `references/studio-work.md`, Social posts. Offers and events: also `references/poster.md` |
+| "Presentation, slides, assignment, report, CV, document" | `slides` | `references/studio-work.md` |
+| "House plan, AutoCAD, DWG, floor plan", Blender from a plan | `plan` | `references/autocad.md` |
+| "Figma" | the job itself | `references/studio-work.md`, Figma |
+| "Edit this": **a person talks** to the camera, one clip or several | `talk` | `references/video.md`, "Raw video in, finished edit out" |
+| A long video to turn into short ones | `clips` | `references/clips.md` |
+| Footage of a product, shop, place or work; nobody explains it to the camera | `shop` | `references/video-by-hand.md` |
+| A video **without footage** where a voice, script or topic explains something; "make me a video" | `voice` | `references/video.md`, "No footage at all" |
+| **The words themselves are the picture**: song, lyric video, poem, one strong text | `words` | `references/video-by-hand.md`, "Words and music" |
+| A film of a **product, app, website or logo** without a person: launch, promo, logo animation, "start motion design" | `product` | `references/product-motion.md` |
+| "Make one like this reel", "move like this", or a reel they admire | the kind of film theirs is | First `references/video-looks.md`, "They sent an edit they like". They only praise one: offer it in one line |
+| "Write me a script, story, hook, caption", "my hook is weak", "make this text sound like me" | `script` | `references/story.md`, Words. Text only, no design options |
+| "**Cinema Mode**", by its name | none | The separate skill `cinema-mode`, slow, and off until the user names it. An animated scene, an animated film or a 3D world asked for **without** the name: one line, "That needs Cinema Mode, which takes much longer. Shall I switch Cinema Mode on?", and wait |
+| "Go back", "I liked the old one", "mix 2 and 4" | none | Section 6, Versions |
+| One change to existing work | none | Make exactly that change, keep everything else, check it, stop |
+
+### Start every new piece of work like this
+
+1. **`python "<folder of this skill>/scripts/used.py" start JOB FOLDER`**, before any question, sketch or plan. It prints every tool and skill that could fit this job, and when each fits. Two kinds of job: `used.py add FOLDER JOB`.
+2. Open the guide and what says "always". Answer the other lines while planning, and open each chosen one **before you build with it**. Working from memory is how generic work happens.
+3. **`used.py check FOLDER` must pass before you hand over.** It fails on open lines, empty phrases and tools without a trace. It cannot see whether you read a guide: that part is your word, so do not bluff. Say in one line what was used.
+
+A tool that fits and stays unused is a fault, like a spelling mistake. **But fits means the work gets better by it:** never put something in only so that it is used, and of two tools for one task take the better.
+- The user's words win, then this file, then another skill. One direction skill at a time; stacked, they undo each other.
+- Something is missing: use our guide and mention it once at the end. Ask before installing anything. Before you say a tool does not exist, look in this skill's folders and in the list of skills.
+- **No Python:** websites, posters and logos work without it. Read the list for the job in `scripts/used.py`, write your answers into `tools.txt` by hand, and go on.
 
 ## 3. Ask, briefly
 
-For all new work. Small changes and "just do it" skip this section and the next. Video edits skip only this one.
+For all new work. Small changes and "just do it" skip this section and the next. Video edits skip only this one. Repairing an existing site: no four options; show what is wrong and the direction (`references/unslop.md`), wait for the yes, then repair.
 
 Read any files, screenshots or links first. Then ask at most five short questions in one message, only those whose answers change the design:
 who it is for, what one thing they should do, the feeling, must-have content or sizes, and one design they love or hate.
 Offer your best guess for each so "go" is a valid answer. Show a short step list and wait for a yes before building.
 
-**Facts come only from the user, their files or their own website:** names, prices, hours, addresses, contacts, clients, quotes, statistics, awards, dates. Never invent or guess one, and never draw or approximate a real logo. If one is missing, show a visible placeholder such as [PRICE], and list all placeholders when you hand over. The same goes for tools: use only commands, options and names these guides or `-h` show, and never say you used, removed or checked something without looking at the result. An imitation of a style is called an imitation.
+**Facts come only from the user, their files or their own website:** names, prices, hours, addresses, contacts, clients, quotes, statistics, awards, dates. Never invent or guess one, and never draw or approximate a real logo. **A living thing, a face, food or a place that must be seen: a real picture**, theirs first, else `scripts/pictures.py` (public domain). Never a drawn stand-in that pretends. If a fact is missing, show a visible placeholder such as [PRICE], and list all placeholders when you hand over. The same goes for tools: use only commands, options and names these guides or `-h` show, and never say you used, removed or checked something without looking at the result. An imitation of a style is called an imitation.
 
 ## 4. Show options, small first
 
@@ -69,10 +79,10 @@ Enough to choose, no more. Only the winner gets built in full.
 | Slides, documents | Three sample pages of one design (a one-page CV: three layouts) |
 | Floor plan | The picture of the plan, before the files |
 | Illustration, icon, packaging | Three small sketches on one sheet |
-| Video | One look at a few moments in different styles (`edit.py try`) |
+| Film | A person talks: one look at a few moments in four of the 13 looks (`edit.py try`). `product`: the storyboard. `shop`, `words`, `voice`: three stills with different ideas |
 | Small thing, or "just do it" | None. Make the best one |
 
-- First write one line for each: idea, layout, type, colour, signature. If two lines could describe the same piece, replace one. Different colours on one layout do not count.
+- First write one line for each: idea, layout, type, colour, signature. If two lines could describe the same piece, replace one. Different colours on one layout do not count. Sites and apps: the four differ in their *thread* (`references/choose.md`); after the choice `scripts/choose.py start FOLDER` writes the chosen direction down, and `check FOLDER` passes before you build.
 - Each has one bold idea nobody would expect from a template and matches the brand: a bakery, a law firm and a game do not share a look. Liquid glass is one material; at least one option uses none.
 - Number them, say which you would choose and why in two sentences, and that they can mix ("the type of 2 with the layout of 4").
 
@@ -83,27 +93,10 @@ All rejected: ask what felt wrong, then new ideas, not a repaint.
 Order: structure and content, type and colour, states, movement, small screens, dark mode if it suits.
 
 - Copy `assets/motion-kit.js` and `assets/motion-kit.css` into the project: springs, gestures, liquid glass and over 30 finished effects; `assets/gallery.html` shows the markup each needs. Extend it, do not rewrite it. `assets/liquid-glass-webgl.js` is for one hero; ordinary controls use `Kit.glass()`.
-- Movement: one signature moment, three to five supporting ones, quiet feedback on every control. `references/animations.md` is a long list: **read its headings and only the sections you need**. Nothing fits: its "Find an effect online", yourself.
+- Movement: one signature moment, three to five supporting ones, quiet feedback on every control. `scripts/choose.py find WORDS` prints the effects that match; nothing fits: "Find an effect online" in `references/animations.md`, yourself.
+- Orders, logins, forms, a database: tell them before building what is needed and where the data would live. Never invent your own password or payment handling; use a known free service, and they make the account.
 - React project: also `references/react-motion.md`.
 - Free tools, fonts and images only. A free account is optional, and they make it and sign in themselves.
-
-### Skills to use when installed
-Load only what the step needs. Never load them all.
-
-| Step | Skill |
-|---|---|
-| Direction | `frontend-design` for new screens (posters and logos: our own guides); `unslop` for an existing screen; `hallmark` only when the user names it |
-| Touch, springs, glass | `apple-design`, `emil-design-eng` |
-| Movement | `animate`; `gsap-*` for long scroll stories; `animation-vocabulary` to name an effect |
-| Variants, component choice | `prototype`, `pick-ui-library` |
-| Video | A talking clip: our own `edit.py` first (`references/video.md`). `hyperframes`, `media-use` for built scenes; A product, app or logo film with no footage: our own `motion-design/` engine, `references/product-motion.md`. Every film passes `scripts/flow.py` |
-| Other video jobs | `youtube-editing`: a screen recording plus a camera file. `short-editing`: only when they want the split screen with paper boards. `broll`: their own clips as a library. `studio-script`: a new script before filming, with the loop from `references/story.md` |
-| "Move like this one" | `reanimate`: a site, video or gif rebuilt and measured against the original |
-| "Make one like this reel", or a reel they admire | `reverse-engineer-reel` takes it apart (cuts, captions, beat, sound, what repeats), then **our** `edit.py` builds theirs: `references/video-looks.md`, "They sent an edit they like". **Offer it in one line** when they send or praise a reel and have not asked |
-| Final check | `impeccable` audit, `review-animations`, `web-perf` |
-| Illustrator | `adobe-illustrator-scripting` |
-
-Open the skill the table names before you build; working from memory is how generic work happens. One is missing: use our guide and mention it once at the end. Two disagree: the user's words win, then this file. Ask before installing anything.
 
 ## 6. Versions
 
@@ -133,7 +126,7 @@ Each job gets its own folder inside the folder the user opened, named after the 
 
 - Movement explains something: where it came from, what changed, that a touch was felt. Otherwise leave it out.
 - Anything touched follows the finger exactly, keeps its speed on release, and can be grabbed again mid-flight.
-- Animate transform, opacity and clip-path. Never read layout inside a pointer or scroll handler. Pause anything off screen.
+- Animate transform, opacity and clip-path (a drawn line also its stroke offset). Never read layout inside a pointer or scroll handler. Pause anything off screen.
 - Feedback ends within 300 ms, frequent actions are nearly instant, exits are quicker than entrances.
 - At most four glass pieces on screen, never glass on glass, never on a scrolling list. On weak phones fall back to a frosted fill.
 - Light to dark: never fade text and background together, the text vanishes in the middle. Reveal the new theme with a shape that carries its own text colour.
@@ -144,11 +137,12 @@ Each job gets its own folder inside the folder the user opened, named after the 
 
 Run it in a browser and look at screenshots yourself.
 
+0. `scripts/used.py check FOLDER` passes (section 2).
 1. Widths 320, 390, 768, 1280 and 1920: nothing cut off, overlapping or scrolling sideways. Look halfway through each scroll and colour change too: a travelling object must not cross text, and text must stay readable while colours change.
 2. Every button, form, empty, loading and error state. Tap, mouse and keyboard. Targets at least 44 px, text contrast at least 4.5:1.
 3. Grab moving things, reverse them, tap twice quickly. No console errors.
 4. Smoothness while the heaviest animation runs, with the processor slowed 4x. Aim for 60 frames a second. If it drops, simplify it.
-5. **One harsh review, only one**, on the screenshots you already have, as a stranger who owes this work nothing. For new sites, brands, posters and films, two or three screenshots of the best work of the same kind lie beside it at the same size. An award or a famous name proves nothing: one that is basic is no measure. Answer:
+5. **One harsh review, only one** (posters: the three rounds of `references/poster.md` instead), on the screenshots you already have, as a stranger who owes this work nothing. For new sites, brands, posters and films, two or three screenshots of the best work of the same kind lie beside it at the same size. An award or a famous name proves nothing: one that is basic is no measure. Answer:
    - Name the five weakest places (what looks cheap, generic, empty, repeated, hard to read?). "Looks good" is not an answer.
    - Which one would a stranger call the amateur's? If it is yours, say why in one sentence and repair that, not something easier.
    - What is in yours that no template and no quick AI try would have? Nothing: it is not finished. Does it still fit with another company's name on it? Then it has no idea of its own.
