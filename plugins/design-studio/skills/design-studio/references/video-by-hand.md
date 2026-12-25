@@ -97,6 +97,20 @@ Taken from edits that work, measured frame by frame.
 - Once a title has landed it does not wander by itself. The camera, the person or the next thing moves.
 - Cut on the fastest frame of a move, and keep the direction across the cut.
 - Weight: heavy things start slowly and overshoot little; light things flick. Eyes and head lead, the body follows.
+- **Before you animate a thing, say what it is.** That decides how it moves, and one film needs only two or three of these:
+
+| It is | It moves | It never |
+|---|---|---|
+| A panel, screen, card in a layout | Straight, quick, soft landing | Bounces or bends |
+| An object with weight (box, bottle, coin) | Falls, gives as it touches, stands (`J.land`) | Stops dead, or wobbles like jelly |
+| Thrown, handed over, flying | Along a curve (`arc` in `J.morph`) | A straight line at one speed |
+| Something with loose parts (tag, strap, hair, a row of icons) | The body stops first, the parts swing out after it (`J.follow`) | Everything stopping on one frame |
+
+- A large move gets a small one against it first (3 to 8% of the way, 2 to 5 frames). Small moves do not, or the film turns nervous.
+- One thing leads at a time. When a word names it, the others step back (`J.stage`); a second movement may support it, but smaller and a little later.
+- The most important move of a scene goes further than feels right, all others stay modest.
+- Something solid keeps its size, its light side and its vanishing point through the whole film, also across cuts.
+- **Before a cut something is already moving.** A scene that has come to rest and is then cut away is the most common broken flow: start the way out (or the next thing's way in) before the last word ends. `scripts/flow.py` lists these as BARE.
 - In a composed video every move sits on the paused GSAP timeline, with no timers, no unseeded random and no `motion-kit.js`.
 - To film a real web page, keep its own code and the kit. Before the page loads, replace `performance.now`, `Date`, `requestAnimationFrame` and `setTimeout` with a clock you step 1/30 s at a time, pause every `document.getAnimations()` and advance its `currentTime`, send real mouse events, and take one headless Chrome screenshot per step. `scripts/clock.js` is that clock: add it before the page's own scripts, then call `__step(1000/30)` and `await __settle()` before each screenshot.
 - Turning or scaling an SVG group: set `svgOrigin` first, or it lands far from its target.

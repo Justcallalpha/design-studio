@@ -27,7 +27,7 @@ content-skills/viral-hooks | the first line or title is ours to write or choose 
 content-skills/dumbify | something is taught or explained |
 content-skills/anti-ai-writing | we wrote text that people will read: last pass |"""
 HAND = """skill:gsap-timeline | a page made by hand moves with GSAP | \\.timeline\\(
-scripts/joins.js | scenes change into each other, page made by hand | page:joins|J\\.(swap|travel|dive|morph|drift)
+scripts/joins.js | scenes change into each other, page made by hand | page:joins|J\\.(swap|travel|dive|morph|land|follow|stage|drift)
 scripts/kinetic.js | a sentence, a list or the last word carries a scene, page made by hand | page:kinetic
 skill:cinetic-studio | many scenes: where the eye goes from one to the next |"""
 JOBS = {
@@ -123,7 +123,7 @@ scripts/music.py | there is a song |
 scripts/words.py | words are spoken or sung: when does each one come | words\\.json
 references/objects.md | a word is shown as a thing |
 motion-design/scripts/gl3d.js | cards or panels in space | page:gl3d|GL3D
-scripts/joins.js | scenes change into each other | page:joins|J\\.(swap|travel|dive|morph|drift)
+scripts/joins.js | scenes change into each other | page:joins|J\\.(swap|travel|dive|morph|land|follow|stage|drift)
 skill:cinetic-studio | many scenes: where the eye goes from one to the next |
 """ + TEXT + "\n" + FILM,
 "product": """references/product-motion.md | always |
