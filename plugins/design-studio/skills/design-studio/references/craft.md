@@ -23,6 +23,20 @@ A word belongs to the place, not to the screen. Choose by meaning, and change th
 
 The head covers 15-30 % of a word behind it, never more than a third. **When a word lands:** aim at the spoken word or just before it; good films reach 0.25 s after (M); from 0.3 s it is a fault. Hair, hands and shoulders in front of letters are what make it look filmed. Curved text is never closer to the face than a hand's width and always reads left to right.
 
+## Soft, so that everything melts together
+
+The normal look of every film, unless the style is meant to be hard (print, brutal, comic). Hard edges and separate boxes are what make an edit look cheap. Ready to use: `scripts/glow.js`; how a whole film is built this way: `glow.md`.
+
+- **Letters give off light**: a faint wide glow in their own colour, a little brighter where the light passes. Never a hard shadow or a thick outline.
+- **A line of light** is several strokes on each other: very wide and blurred, middle, thin and bright. It tapers at its ends and runs through the words, in front of some letters and behind others.
+- **Nothing starts or stops dead.** A letter arrives blurred, turned and small, and becomes sharp as it settles on a spring; it leaves the same way.
+- **Scenes flow**: the old one goes out of focus in its last 4-6 frames, the new one arrives out of focus and moving in the same direction, clear after 6-10 frames.
+- Real motion blur (several moments inside each frame), a light bloom over everything bright, fine grain, one light for the whole room.
+- Rounded letters and corners, loose ring shapes that breathe, no boxes standing beside each other.
+- **Sound the same**: rounded, low, never sharp (`video.md`, "Sound").
+
+Test: stop at any frame of a change. Two pictures side by side with an edge between them: not finished.
+
 ## The first fifteen seconds come first
 
 They decide whether anyone sees the rest, so **the biggest things go there**, not after them. Plan them before everything else:

@@ -3,6 +3,7 @@
   python sound.py moments film.mp4                 cuts and movements in the picture, with a picture sheet
   python sound.py mix film.mp4 cues.txt out.mp4    adds the effects; also writes the effects alone as a wav
         [--voice v.wav] [--music m.mp3] [--mute]   a voice or music to add; --mute drops the film's own sound
+  python sound.py heard voice.wav effects.wav      how loud is every effect beside the voice, and where is nothing; for a mix made elsewhere (Real SFX)
   python sound.py search "glass shatter" [--get 2] public domain recordings on Openverse (needs internet, 10 searches a day)
 
 cues.txt, one sound per line:   seconds  role  what you want  | options
@@ -309,6 +310,21 @@ def mix(a):
     I, P = loudness(a.out); print(f"\n{a.out}: {info(a.out)[0]:.2f} s, {I:.1f} LUFS (goal {goal:g}), true peak {P:.1f} dB{'  TOO HOT' if P > -.5 else ''}\nEffects alone: {stem}_effects.wav")
     if abs(I - goal) > 2: print("The loudness goal was not reached: the sound is mostly short peaks. That is normal for effects without music or voice.")
 
+# ---------- is it heard?
+def audible(a):
+    """Effects alone against the voice (or everything else) alone, both at the level they have in the finished film."""
+    v, x = heard(read(a.voice)), heard(read(a.effects)); n = max(len(v), len(x)); v, x = (np.concatenate([q, np.zeros((n - len(q),) + q.shape[1:])]) for q in (v, x)); step = .05
+    E, V = env(x, step), env(v, step); m = min(len(E), len(V)); E, V = E[:m], V[:m]; talk = float(np.percentile(V[V > V.max() - 30], 60)); near = lambda i: max(float(V[max(0, i - 2):i + 4].max()), talk - 18)
+    hits = [i for i in range(2, m - 1) if E[i] > talk - 34 and E[i] > E[max(0, i - 3):i].min() + 6 and E[i] >= E[i - 1] and E[i] >= E[i + 1]]; one = []
+    for i in hits:
+        if one and i - one[-1] < 3: one[-1] = max(one[-1], i, key=lambda j: E[j])
+        else: one.append(i)
+    low = 0
+    for i in one:
+        d = E[i] - near(i); low += d < -12; print(f"{i * step:6.2f} s  {d:+5.0f} dB beside the voice" + ("   TOO FAINT: nobody hears it" if d < -12 else "   LOUD over a word" if d > 1 and V[i] > talk - 6 else ""))
+    t = [0] + [i * step for i in one] + [m * step]; hole = max(zip(t, t[1:]), key=lambda q: q[1] - q[0])
+    print(f"\n{len(one)} effects in {m * step:.1f} s, one every {m * step / max(1, len(one)):.1f} s; {low} too faint. Longest stretch without one: {hole[0]:.1f}-{hole[1]:.1f} s." + ("\nNot finished: raise the faint ones, all of them, before adding new ones." if low > len(one) * .2 else ""))
+
 # ---------- recordings from the internet
 def search(a):
     u = "https://api.openverse.org/v1/audio/?" + urllib.parse.urlencode(dict(q=a.words, license="cc0,pdm", page_size=12)); H = {"User-Agent": "sound-search/1.0"}
@@ -328,7 +344,8 @@ if __name__ == "__main__":
     P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = P.add_subparsers(dest="do", required=True)
     q = s.add_parser("moments"); q.add_argument("film")
     q = s.add_parser("mix"); [q.add_argument(x) for x in ("film", "cues", "out")]; q.add_argument("--voice"); q.add_argument("--music"); q.add_argument("--mute", action="store_true"); q.add_argument("--lufs", type=float); q.add_argument("--world", choices=sorted(WORLDS), help="the family of sounds; thins the cues and never repeats one")
+    q = s.add_parser("heard"); q.add_argument("voice"); q.add_argument("effects")
     q = s.add_parser("search"); q.add_argument("words"); q.add_argument("--get", type=int, default=0); q.add_argument("--to", default="found_sounds")
     a = P.parse_args()
     if a.do == "mix" and os.path.abspath(a.film) == os.path.abspath(a.out): sys.exit("Give the finished film a new name; the original is kept.")
-    moments(a.film) if a.do == "moments" else mix(a) if a.do == "mix" else search(a)
+    moments(a.film) if a.do == "moments" else mix(a) if a.do == "mix" else audible(a) if a.do == "heard" else search(a)

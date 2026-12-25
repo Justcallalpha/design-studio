@@ -41,6 +41,7 @@ Change the words to fit your work. Put photos, videos and briefs in the folder f
 - "Never use that again" or "I love this". It remembers your taste, colours and fonts for next time, in the file `.design-studio\me.md` in your user folder. You can read, change or delete it.
 - "Just do it", when you want no questions and no options
 - "Be harsh. What is weak here?"
+- "Make a video from this script": it shows you three to five of 29 ready film designs with your own words in them, and you choose.
 - "Cinema Mode": whole animated scenes or films in one of 630 styles. It is slow, so it stays off until you say "Cinema Mode on"; normal video edits never use it.
 
 ### Good to know
@@ -67,6 +68,7 @@ Design Studio installs these skills from their authors' own repositories. Each b
 | [frontend-design](https://github.com/anthropics/skills) | Anthropic | Apache 2.0 |
 | [emil](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT |
 | [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache 2.0 |
+| [real-sfx](https://github.com/Clipwing/skills) | Clipwing | MIT (its README) |
 | [gsap-skills](https://github.com/greensock/gsap-skills) | GreenSock | MIT |
 | [unslop](https://github.com/heydamir/unslop) | Damir Sokolovsky | CC BY 4.0 |
 | [hyperframes](https://github.com/heygen-com/hyperframes) | HeyGen | Apache 2.0 |

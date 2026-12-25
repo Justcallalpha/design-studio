@@ -10,6 +10,8 @@ When someone names a thing, a solid, lit thing can arrive on that word. It is dr
 4. **A new object made of code**, when a clear, physical thing matters to the story and is not in the list (a tower, a tool, a shoe). See below.
 5. **An idea needs a picture too.** Choose the thing everyone connects with it: skill = tools, opportunity = a door that opens, being stuck = a lock, focus = a target, value = a diamond, learning = a graduation cap. If nothing fits at a glance, the word alone in a strong shot.
 
+**No clip at all?** Objects carry the film, best one that lives through all of it and changes with the story. One with a face that acts and speaks: only when they ask (`character.md`).
+
 ## A film drawn by hand has solid things too
 
 Kinetic type, flat drawing and the panel engine never replace solid things: a film without a single one feels empty to people who liked them. Leaving them out is the person's choice, not yours. Say it before you build if a look seems to need none.
@@ -18,6 +20,7 @@ Kinetic type, flat drawing and the panel engine never replace solid things: a fi
 - **New before old.** For a new film build new models first; the ready ones are a store, not a menu. Never the same set as in this person's last film.
 - **Find the thing that says the line, not the word.** "But the result?" = a present that opens and is empty. "No expertise in any" = a pocket knife whose blades all droop. "Only collecting skills" = a jar filling up. "Earn" = a plant that grows coins. "Something valuable" = a flower that opens round a diamond. It has to **do** that, not just turn.
 - **The film's own colours**, one studio light for all, and look at every model large on a test sheet before it goes into a scene.
+- **Four terms in one breath** ("functionality, responsiveness, security, performance"): one solid thing each, **in the room where the film already is**: same ground, same light, the figure or page they belong to still in the picture. They come out of it (the page's own button, its own window that narrows, its own lock) instead of standing alone on a new colour. Large, two or more in view at a time, the last still leaving when the next lands. Each one does its word: a switch flips, a page lays itself out again from wide to phone, a padlock shuts, a gauge runs up. three.js with rounded boxes, one light and a soft shadow on the wall draws them live in the film page, no 3D render needed.
 
 ## How many: often, but one at a time
 
@@ -85,6 +88,17 @@ When the line is about a message, order, search, price, growth, list, place, yea
 - Each kind once in a film, the map above all. Never two full-screen shots of the same kind in a row.
 - `"words_on": false` hides the spoken line when the panel already says it.
 - No real app's name, logo or exact look. It is a clean panel in the film's own colours.
+
+## Extra pictures and clips (b-roll): never fill a gap with what is lying around
+
+1. **Before building, one line for every place that needs a picture**: what is being said there, and what must therefore be seen. "Three people watching" is three people.
+2. **Search for exactly that.** First the user's own files, then `scripts/pictures.py`. When its daily searches are used up: Flickr with the licence filter (CC BY or public domain), Unsplash or Pexels for photos, Mixkit or Pexels for clips. Ask before downloading, and write every source and licence into `credits.txt`.
+3. **The person who speaks is never the stand-in** for a guest, a customer, a comment or a figure in the story. They stay in their own place.
+4. **One face is one person.** The same face never appears as two different people; look at all small pictures side by side.
+5. **What is named is what is seen.** Under the name of a film, place or thing stands exactly that, or the name goes. No lookalike, and no altered photo of a real person: show what belongs to them instead (the suit, the car, the poster, the object).
+6. A moving clip is better than a still in a card that stands longer than a second. Give them all the light and colour of the film.
+7. Nothing fits: leave the place out or ask. **Never put something else in silently.** Say it with the film, not after the user finds it.
+8. Before showing: one sheet of every picture in the film. Who is that, and why is it here?
 
 ## Honest limits
 

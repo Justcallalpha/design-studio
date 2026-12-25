@@ -42,6 +42,10 @@ A raw clip is material, not a duty. For every line ask what makes it hardest to 
 | Only a topic | **Ask for something that really happened to them** ("When did this last go wrong for you? What did you see, hear, do?"). An idea out of your head is the one everybody gets. Only if they have none: three ideas, two lines each: who, what goes wrong, what turns |
 | Nothing ("make me a video") | One question: "What should someone feel or do after it?" with your best guess |
 
+**How it looks:** options come from the design book, `designs.md`: 29 whole designs, drawn with the user's own lines by `scripts/designs.py`. Not three ideas of your own.
+
+**Who carries a film without a clip:** 3D objects that move with the words, from the motion engine or `things.js`. A character that acts and speaks only when they ask for one (`character.md`).
+
 No computer voice unless they ask. Facts, studies and quotes need a source you opened; without one tell a small invented story and do not call it true. A line that sounds famous probably is: search it, and write your own.
 
 `edit.py blank` makes the base; words (`line`, `behind`, `outline`, `count`, `strike`, `stack`), panels, solid objects **and real pictures** (`"shot": "card", "media": "photo.jpg"`) then stand on a plain lit ground. A script about something alive (bees, a sea, a street) with only words and icons is a weak film: find two to five pictures with `scripts/pictures.py`. Show the script and three stills with different ideas and wait for a yes. **Mention Cinema Mode once, in one line** ("I can also make this as an animated film in Cinema Mode, but that takes much longer"), and do nothing about it until they say yes.
@@ -118,7 +122,13 @@ The time is when it is **heard to land**: a whoosh peaks there, a riser ends the
 The tool starts each file early enough, sets each role's level against the voice, lowers music under speech, and finishes at -14 LUFS (-20 for effects alone). `python scripts/sound.py -h` lists the roles and options.
 
 5. **Read what it prints and fix it.** `HIDDEN` means nobody will hear it: raise it, move it off the word, or drop it. `LOUD over speech` means lower it. `GUESS` means it does not have that sound: try other words, `python -m earshot sounds --search WORD`, or leave the moment silent. A wrong real sound is worse than none.
-6. **Show the user** the film, and name two or three moments to listen to. "Too much", "too sharp", "cheap" are fixed in `cues.txt` by dropping cues, by softer words, or with `-3dB`.
+6. **Loud enough.** A user heard "far too few sounds" in a film that had 24 in 13.8 s: they lay 13-25 dB under the voice. **Measure before you count.** Small ones 6-11 dB under the voice at that moment, the few strong ones 1-5 dB under it, in a pause as loud as the voice. After a mix made elsewhere: `python scripts/sound.py heard voice.wav effects.wav` (the effects at their level in the film; Real SFX writes that as `..._sfx_ducked.wav` when there is a voice, as `..._in_mix_level.wav` when there is none; delete the files of an earlier mix first, or you measure the old one). It names every faint one and the longest empty stretch.
+7. **Enough, but not blindly.** Go along the picture and give each of these its sound: every new scene, every big word, every thing that arrives, lands, opens, is drawn or pressed, every move of a character. In a lively film that is about one every 0.5-0.8 s, none missing for longer than 1.5 s, except the one silence that is meant. Not every letter, not every helper word, not two for one event. Each belongs to something that is seen: "what makes this noise?" without an answer means take it out.
+8. **Show the user** the film, and name two or three moments to listen to. "Too much", "too sharp", "cheap" are fixed in `cues.txt` by dropping cues, by softer words, or with `-3dB`.
+
+**Soft films get soft sounds.** Take the sharp top off (`lowpass` 1500-2600 Hz), let every sound rise and fade instead of starting hard, and keep heavy hits off the bass of the music. Never build effects from tones and noise in code: they sound like a machine.
+
+**Real SFX** (skill `real-sfx`) does the placing when it is installed. Once: `python scripts/setup.py init --library NAME=FOLDER ... --index` in its folder, with every sound folder there is. Its `--voice-safe` pushed a whole film out of hearing: use `--voice-depth light` or none, then `sound.py heard`. Then write the cue sheet, mix, and read `verify.py` and `critique.py`: everything on its frame, nothing over the voice. Its "too busy" is no fault when the film they admire is that busy.
 
 **Where sounds come from**, in this order:
 - **Earshot** (free, MIT, runs on this computer): hundreds of sounds, most rebuilt from public domain recordings. If `python -m earshot --help` fails, ask, then install: `python -m pip install https://github.com/Leonxlnx/earshot/archive/refs/tags/v1.0.0.zip` (about 350 MB). Without it the mixer uses the simple built-in kit, which sounds more artificial: say so.
@@ -127,6 +137,8 @@ The tool starts each file early enough, sets each role's level against the voice
 - The user's own files: `file:PATH`.
 
 ### The voice
+
+**Judge a recorded voice before you build on it**: dull room, music baked in, mumbled or read off flatly? Say so at once, kindly and in one line, and offer a new recording with two tips (a small room with curtains, the phone a hand's width away). The best picture does not save a poor voice. If they stay with it, go on.
 
 People say the most important words too softly and swallow the ends of lines. `edit.py film` repairs that by itself (`scripts/voice.py`); your part is the meaning.
 
@@ -138,6 +150,8 @@ People say the most important words too softly and swallow the ends of lines. `e
 
 ### Music under a talking film
 
+**No music unless the user gives a song or asks for one.** Never compose or generate it yourself: it sounds cheap and spoils a good film. Hand over voice and sounds, and say that a song can go under it.
+
 The user's own file, or a free one whose licence you have read. Give it to `edit.py check` and `film` with `--music song.mp3`, or write `"music": "song.mp3"` in the plan, before the timing is final: the film follows the song.
 
 - **Volume.** The voice is 100. The song is measured: a loud, dense one gets 60 %, a normal or soft one 70 %, in between in between. That is its level while nobody speaks; under the voice it goes 8 to 18 dB lower, as much as the words need to stay clear. Another wish: `"music": {"file": "song.mp3", "level": 65}`. The effects set themselves against both.
@@ -147,7 +161,7 @@ The user's own file, or a free one whose licence you have read. Give it to `edit
 - A song with singing fights with speech. Say so once and offer the instrumental version.
 - For the one big reveal: a riser, 0.1-0.3 s of nothing, then the hit.
 
-More than 10 seconds of film: read `story.md` (order, first line, stakes, turn) and `craft.md` (words, camera, cuts, sounds) before planning.
+**How the whole becomes one movement, with letters that glow and pull the eye: `glow.md`.** More than 10 seconds of film: read `story.md` (order, first line, stakes, turn) and `craft.md` (words, camera, cuts, sounds) before planning.
 
 ## Rejected
 

@@ -34,6 +34,7 @@ This table is the only place that decides. Find the row, then do the start below
 | "Presentation, slides, assignment, report, CV, document" | `slides` | `references/studio-work.md` |
 | "House plan, AutoCAD, DWG, floor plan", Blender from a plan | `plan` | `references/autocad.md` |
 | "Figma" | the job itself | `references/studio-work.md`, Figma |
+| "Make a **character**", a thing or figure that speaks and acts, no clip of a person | the kind of film it is in | `references/character.md`. Only when they ask for one; otherwise 3D objects carry a film without footage |
 | "Edit this": **a person talks** to the camera, one clip or several | `talk` | `references/video.md`, "Raw video in, finished edit out" |
 | A long video to turn into short ones | `clips` | `references/clips.md` |
 | Footage of a product, shop, place or work; nobody explains it to the camera | `shop` | `references/video-by-hand.md` |
@@ -43,6 +44,7 @@ This table is the only place that decides. Find the row, then do the start below
 | "Make one like this reel", "move like this", or a reel they admire | the kind of film theirs is | First `references/video-looks.md`, "They sent an edit they like". They only praise one: offer it in one line |
 | "Write me a script, story, hook, caption", "my hook is weak", "make this text sound like me" | `script` | `references/story.md`, Words. Text only, no design options |
 | "**Cinema Mode**", by its name | none | The separate skill `cinema-mode`, slow, and off until the user names it. An animated scene, an animated film or a 3D world asked for **without** the name: one line, "That needs Cinema Mode, which takes much longer. Shall I switch Cinema Mode on?", and wait |
+| "**Exactly the same** as this reel, every effect", for themselves | `copy` | `references/video-looks.md`, "Exactly like this one" |
 | "Go back", "I liked the old one", "mix 2 and 4" | none | Section 6, Versions |
 | One change to existing work | none | Make exactly that change, keep everything else, check it, stop |
 
@@ -51,6 +53,8 @@ This table is the only place that decides. Find the row, then do the start below
 1. **`python "<folder of this skill>/scripts/used.py" start JOB FOLDER`**, before any question, sketch or plan. It prints every tool and skill that could fit this job, and when each fits. Two kinds of job: `used.py add FOLDER JOB`.
 2. Open the guide and what says "always". Answer the other lines while planning, and open each chosen one **before you build with it**. Working from memory is how generic work happens.
 3. **`used.py check FOLDER` must pass before you hand over.** It fails on open lines, empty phrases and tools without a trace. It cannot see whether you read a guide: that part is your word, so do not bluff. Say in one line what was used.
+
+**This is the first rule for every kind of work: website, app, poster, logo, slides, video, sound.** The skills were installed to be used. The list comes before the first file, never at the end: a list filled in afterwards only explains what was forgotten. Before you write anything of your own (a sound, an effect, a picture, a movement), look for the tool on the list that already makes it.
 
 A tool that fits and stays unused is a fault, like a spelling mistake. **But fits means the work gets better by it:** never put something in only so that it is used, and of two tools for one task take the better.
 - The user's words win, then this file, then another skill. One direction skill at a time; stacked, they undo each other.
@@ -79,7 +83,7 @@ Enough to choose, no more. Only the winner gets built in full.
 | Slides, documents | Three sample pages of one design (a one-page CV: three layouts) |
 | Floor plan | The picture of the plan, before the files |
 | Illustration, icon, packaging | Three small sketches on one sheet |
-| Film | A person talks: one look at a few moments in four of the 13 looks (`edit.py try`). `product`: the storyboard. `shop`, `words`, `voice`: three stills with different ideas |
+| Film | A person talks: one look at a few moments in four of the 13 looks (`edit.py try`). `voice`, `words`, `shop`, `product`: three to five designs from the book with their own lines (`scripts/designs.py show`, `references/designs.md`), never three made up on the spot; `product` then the storyboard |
 | Small thing, or "just do it" | None. Make the best one |
 
 - First write one line for each: idea, layout, type, colour, signature. If two lines could describe the same piece, replace one. Different colours on one layout do not count. Sites and apps: the four differ in their *thread* (`references/choose.md`); after the choice `scripts/choose.py start FOLDER` writes the chosen direction down, and `check FOLDER` passes before you build.

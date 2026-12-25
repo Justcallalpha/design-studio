@@ -71,6 +71,7 @@ The tools take care of much of this. Keep to it whenever you build or change som
 - Small panels and their words stand together near the middle.
 
 **Person and picture**
+- **Nothing trembles.** `python scripts/shake.py finished.mp4` on every film, before it is shown. A person cut out frame by frame sits a few pixels off in each picture: line all frames up on what must stand still (chair, feet, table). Camera values that were measured are smoothed before use, and no picture of a moving person is shown twice in a row. Single stills never show this.
 - After a cutout look at the hands at several moments, and at mirrors. For a cutout from elsewhere: `python cutout.py clip.mp4 cut.webm --test`, or skin turns pink.
 - iPhone clips are HDR: `clips.py` converts them. Look at the skin in the first picture before planning. Joined clips are matched by the face, not the room.
 - Clips made by code: test the first, middle and **last** frame before the long render, and limit every size that comes out of a division.

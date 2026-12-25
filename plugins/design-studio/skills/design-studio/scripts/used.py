@@ -4,10 +4,10 @@
   python used.py add FOLDER JOB       a second kind of job in the same work
   python used.py check FOLDER         before handing over
 
-JOB: site poster logo social slides plan talk clips shop voice words product script
+JOB: site poster logo social slides plan talk clips shop voice words product copy script
   talk = a person talks to the camera    shop = footage of a product, place or work, nobody explains it to the camera
   voice = a voice, script or topic without footage, explained by things, panels and words    words = the words themselves are the picture (song, poem)
-  product = an app, website or logo as a film    plan = floor plan    poster = also packaging, label, illustration, invitation    slides = also document, CV
+  product = an app, website or logo as a film    copy = exactly this reel once more, for themselves    plan = floor plan    poster = also packaging, label, illustration, invitation    slides = also document, CV
 In tools.txt turn every [ ] into
   [x] tool | when it fits | what it does in this work and where ("scene 3: the roll of words")
   [-] tool | when it fits | why it does not fit this job ("no list in the script")"""
@@ -16,8 +16,13 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HOME = os.path.expanduser("~"); HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
 # tool | when it fits | its trace in the work: a pattern in a file or file name. "page:" looks only into pages, not at copied tools. Empty: cannot be proved
 FILM = """references/keep-it-right.md | always: before the render and after it |
-scripts/sound.py | there are sound effects | cues.*\\.txt|_effects\\.wav
+scripts/sound.py | there are sound effects | cues.*\\.(txt|json)|_effects\\.wav|_sfx_ducked
+skill:real-sfx | there are sound effects: places real recordings on the frame, tunes them to the music and scores the mix; Earshot and the other sound folders are its library | resolved_cues\\.json
+skill:media-use | a sound, a colour grade or a cutout that our own tools do not have |
 scripts/flow.py | always, on the finished film |
+scripts/shake.py | always, on the finished film: nothing may tremble; its --path before the render when a figure or camera moves |
+references/glow.md | always: how the scenes flow into each other and the letters hold the eye |
+references/character.md | there is no clip of a person, or a thing or figure acts in the film |
 scripts/study.py | they sent or named a film they admire: takes it apart, first of all |
 skill:reverse-engineer-reel | after study.py, when the exact time of each caption is needed |
 skill:reanimate | one movement from a site, film or gif must be rebuilt exactly |
@@ -28,6 +33,7 @@ content-skills/dumbify | something is taught or explained |
 content-skills/anti-ai-writing | we wrote text that people will read: last pass |"""
 HAND = """skill:gsap-timeline | a page made by hand moves with GSAP | \\.timeline\\(
 scripts/joins.js | scenes change into each other, page made by hand | page:joins|J\\.(swap|travel|dive|morph|land|follow|stage|drift)
+scripts/glow.js | a film drawn on a canvas by hand: glowing letters, line of light, soft joins | page:glow|GLOW
 scripts/kinetic.js | a sentence, a list or the last word carries a scene, page made by hand | page:kinetic
 skill:cinetic-studio | many scenes: where the eye goes from one to the next |"""
 JOBS = {
@@ -98,6 +104,8 @@ scripts/edit.py | the chosen clips are edited | plan\\.json
 content-skills/viral-hooks | which clips open strongly |
 """ + FILM,
 "shop": """references/video-by-hand.md | always |
+references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
+scripts/designs.py | options are shown: draws the designs of the book with their own lines |
 references/video.md | always: "No felt cuts", "Sound", "Rejected" |
 references/craft.md | always |
 references/video-looks.md | the look is not fixed by the user, or they sent a film they like |
@@ -108,8 +116,11 @@ scripts/music.py | the user gave music |
 skill:media-use | the footage is dark, flat or dull |
 """ + HAND + "\n" + TEXT + "\n" + FILM,
 "voice": """references/video.md | always: "No footage at all" |
-scripts/edit.py | always: `blank` | plan\\.json
-references/story.md | always |
+references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
+scripts/designs.py | options are shown: draws the designs of the book with their own lines |
+scripts/edit.py | always: `blank`, unless the film is drawn by its own page (`glow.js`, motion engine) | plan\\.json
+references/story.md | always, unless the script is given and stays word for word |
+motion-design/references/engine-3d.md | always: pages, cards and the camera in space; without it a film from words is flat | page:gl3d|GL3D
 references/objects.md | always |
 references/craft.md | always |
 references/video-looks.md | the look is not fixed by the user, or they sent a film they like |
@@ -118,6 +129,8 @@ scripts/panels.py | a site, chat, map, list or number is named | "panel|panel"
 scripts/music.py | the user gave music |
 """ + TEXT + "\n" + FILM,
 "words": """references/video-by-hand.md | always: "Words and music" |
+references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
+scripts/designs.py | options are shown: draws the designs of the book with their own lines |
 scripts/kinetic.js | always | page:kinetic
 scripts/music.py | there is a song |
 scripts/words.py | words are spoken or sung: when does each one come | words\\.json
@@ -127,13 +140,26 @@ scripts/joins.js | scenes change into each other | page:joins|J\\.(swap|travel|d
 skill:cinetic-studio | many scenes: where the eye goes from one to the next |
 """ + TEXT + "\n" + FILM,
 "product": """references/product-motion.md | always |
+references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
+scripts/designs.py | options are shown: draws the designs of the book with their own lines |
 motion-design/references/style-rules.md | always, before the storyboard |
 motion-design/references/engine-3d.md | always, before you build |
 motion-design/scripts/render.mjs | always, unless HyperFrames builds it | render\\.mjs
 motion-design/scripts/gl3d.js | flat panels, cards or screens in space | page:gl3d|GL3D
 references/video-looks.md | always: "Seen too often", before the storyboard |
 references/video-by-hand.md | the film has a voice or a song: "Words and music" |
+scripts/pictures.py | an animal, person, food, place or event must be seen and the user has no picture of it | credits\\.txt
 """ + HAND + "\n" + TEXT + "\n" + FILM,
+"copy": """references/video-looks.md | always: "They sent an edit they like", with "Exactly like this one" |
+references/craft.md | always |
+references/video.md | always: "Sound" |
+references/objects.md | always: "Extra pictures and clips" |
+references/video-by-hand.md | the film is built as a page by hand |
+scripts/pictures.py | an animal, person, food, place or event must be seen and the user has no picture of it | credits\\.txt
+scripts/cutout.py | a person or thing must stand free of its background |
+scripts/words.py | words are spoken: when does each one come | words\\.json
+scripts/music.py | the user gave music |
+""" + HAND + "\n" + FILM,
 "script": """references/story.md | always |
 """ + TEXT + """
 content-skills/voice-dna | they write for themselves and have about ten posts |""",
@@ -166,6 +192,7 @@ def add(job, path):
     lost = [t[6:] for t, _, _ in rows(job) if not there(t)]
     if lost: print("Not found on disk: " + ", ".join(lost) + ". Look in your own list of skills; not there either: [-] not installed.")
     if job in RARE: print("Only when exactly this is asked: " + RARE[job])
+    if any(f.endswith((".mp4", ".html", ".psd", ".svg")) for _, _, fs in os.walk(os.path.dirname(path) or ".") for f in fs): print("There is work in this folder already. If you made it before this list, go back: open each tool that fits and use it now. Explaining afterwards why it was left out is not using it.")
     print("Now: open what says \"always\", answer every line while planning, open each [x] before building with it. Then `check`.")
 def traces(folder):
     names, page = [], []; tools = {os.path.basename(t) for j in JOBS for t, _, _ in rows(j)}

@@ -196,6 +196,22 @@
       "category": "design"
     },
     {
+      "name": "real-sfx",
+      "description": "Real recorded sound effects placed on the exact frame of a film, with a self-check. By Clipwing.",
+      "author": {
+        "name": "Clipwing"
+      },
+      "homepage": "https://github.com/Clipwing/skills",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Clipwing/skills.git",
+        "path": "skills/real-sfx",
+        "sha": "edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e"
+      },
+      "category": "design"
+    },
+    {
       "name": "video-agent-skills",
       "description": "Paper-style shorts, YouTube edits from screen and camera, scripts, B-roll. By Melvyn Malherbe.",
       "author": {

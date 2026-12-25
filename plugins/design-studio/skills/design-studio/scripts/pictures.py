@@ -22,7 +22,7 @@ def ask(u, name):
         except urllib.error.HTTPError as e: sys.exit(f"{name}: today's free searches are used up. " + OTHER if e.code == 429 else f"{name} answered {e.code}. " + OTHER)
         except OSError as e: bad = e; time.sleep(1)
     sys.exit(f"{name} cannot be reached ({bad}). " + OTHER)
-OTHER = "Try --from nature or space if one fits, or ask the user for a picture."
+OTHER = "Try --from nature or space if one fits, then by hand: Flickr with the licence filter (CC BY, public domain), Unsplash or Pexels, Mixkit for clips; or ask the user for a picture. Never fill the place with something else."
 def look(words, where):
     q = urllib.parse.quote_plus(words)
     if where == "nature":

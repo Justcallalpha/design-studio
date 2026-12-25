@@ -38,6 +38,11 @@ Then, in this order:
 4. **Follow the beat as much as they did.** The report says "cut to the beat": put your changes on it too. Otherwise only the three to six largest moments. The speed of a song can be read wrong; check it by ear or by counting.
 5. **Build theirs with our tools**: the kind of film decides the JOB (`SKILL.md`, table). Before that say in three lines what makes it good and what you would leave out. Ask what theirs is about. Take over the way it is made, never the words, marks, music or people.
 
+**"Exactly like this one", for themselves:** then it is a copy, not something similar.
+- Measure before you build: every scene change and word to the frame, the camera, the colours, the font by the proportions of its letters, the loud moments and the bass, middle and treble of its sound.
+- Put their frames above yours for every scene, eight at a time, and repair what differs until nothing does. At the end the whole film, frame by frame. Never judge from memory.
+- What you change (another picture, a corrected word, a blurred face) you say at once, not when they find it. Someone else's film stays private; made public it needs the maker's yes.
+
 `reverse-engineer-reel`, when installed, adds one thing: the exact time of each caption change in a chosen band of the picture (`region_changes.py`). Not for the cuts (it counts blur and flashes too), and its paid sound and video services are never needed. `reanimate` rebuilds a movement exactly.
 
 Before building:
@@ -47,6 +52,8 @@ Before building:
 Leave behind what does not suit this video. Several edits in one message mean "I like this range", not "mix them all".
 
 On Windows `reanimate` needs Bun (`npm install -g bun`, ask first), and if it says "ffmpeg not installed" after its setup, change `"ffmpeg"` to `"ffmpeg.exe"` in `ffmpegPath()` in its `scripts/lib.ts`.
+
+**Save it.** Notes about a film are not enough: its whole design goes into the book the same day (`designs.md`, "A user sends or praises a film").
 
 ## Let them choose
 
