@@ -21,9 +21,10 @@ skill:real-sfx | there are sound effects: places real recordings on the frame, t
 skill:media-use | a sound, a colour grade or a cutout that our own tools do not have |
 scripts/flow.py | always, on the finished film |
 scripts/shake.py | always, on the finished film: nothing may tremble; its --path before the render when a figure or camera moves |
-references/glow.md | always: how the scenes flow into each other and the letters hold the eye |
+references/glow.md | always for how scenes flow into each other and letters hold the eye; the glow itself only when the chosen style has it |
 references/character.md | there is no clip of a person, or a thing or figure acts in the film |
-scripts/study.py | they sent or named a film they admire: takes it apart, first of all |
+scripts/xray.py | they sent or named a film they admire: measures it completely, spec before building, then compares ours with it | film_1\\.jpg
+scripts/study.py | many admired films at once: a quick look, to choose from |
 skill:reverse-engineer-reel | after study.py, when the exact time of each caption is needed |
 skill:reanimate | one movement from a site, film or gif must be rebuilt exactly |
 skill:hyperframes-registry | a named effect, transition, chart, map or device that our own files do not have: search its 450 ready blocks before drawing it by hand |"""

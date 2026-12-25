@@ -25,7 +25,7 @@ The head covers 15-30 % of a word behind it, never more than a third. **When a w
 
 ## Soft, so that everything melts together
 
-The normal look of every film, unless the style is meant to be hard (print, brutal, comic). Hard edges and separate boxes are what make an edit look cheap. Ready to use: `scripts/glow.js`; how a whole film is built this way: `glow.md`.
+One choice, not the rule for every film. It suits emotion, beauty, stories, premium and night; print, comic, sport, technical and paper styles are clean or hard on purpose and then have **no glow**. The rule behind it holds always: everything on screen shares one material, and soft letters beside hard boxes look cheap. Ready to use: `scripts/glow.js`; a whole film built this way: `glow.md`.
 
 - **Letters give off light**: a faint wide glow in their own colour, a little brighter where the light passes. Never a hard shadow or a thick outline.
 - **A line of light** is several strokes on each other: very wide and blurred, middle, thin and bright. It tapers at its ends and runs through the words, in front of some letters and behind others.

@@ -29,7 +29,19 @@ These thirteen looks dress type, colour and joins of a talking video. Two videos
 
 ## They sent an edit they like
 
-**First: `python scripts/study.py reel.mp4`** (several files at once work too). It makes the whole film as one sheet, the strongest changes frame by frame, and a report: real cuts apart from blur and flashes, where the loudness tells something, and whether the changes are cut to the beat or only seem so. A file they have is best; do not get round a login.
+**The fixed order. It is the same every time, and no step is skipped because the film "is clear".** A film was once copied after a quick look; the first copy was poor, and glow, soft joins, letter timing, shaking and faint effects were found one after the other by the user, over many hours. All of that can be measured before the first line of code.
+
+1. **Many films, to choose from: `study.py`** (below). One chosen film, a copy, or a design for the book: straight to 2.
+2. **`python scripts/xray.py reel.mp4`**, well under a minute for a short reel. Read report.md and look at every sheet: `film_*` (the whole), `joins_*` (every change frame by frame), `arrivals_*` (every new word or thing, enlarged, frame by frame).
+3. **Fill in spec.md**, 14 points with numbers, then `xray.py --check FOLDER`. Nothing is built before it says yes. A point you cannot answer means: look at those frames again, not guess.
+4. **Build the hardest three seconds only**, small and quick to draw. `xray.py reel.mp4 --against test.mp4 --from 3.2` names what differs, worst first. Repair all of it in one go, compare again. Usually two or three rounds.
+5. **Only then the whole film**, with the values that won. One more `--against` over all of it, look at every `side_*` sheet, repair, then the real render. The user sees the first version after this, never before.
+
+What differs on purpose (their own words, figure, pictures) is written in the spec under "Ours is different" and may stay in the list. Everything else goes to zero. For a film that is only *inspired* by theirs: steps 2 and 3 fully, in step 4 only glow, edges, joins, movement and shaking count.
+
+**A new kind of mistake the user finds** that the comparison did not name: add the measurement to `xray.py`, or a point to its spec list, the same day. (On a user's computer: a line in `~/.design-studio/me.md`.)
+
+**`python scripts/study.py reel.mp4`** (several files at once work too) is the quick look. It makes the whole film as one sheet, the strongest changes frame by frame, and a report: real cuts apart from blur and flashes, where the loudness tells something, and whether the changes are cut to the beat or only seem so. A file they have is best; do not get round a login.
 
 Then, in this order:
 1. **Look at every picture of the sheet**, then at the moments. The numbers say when, only the eye says what and why.
@@ -39,8 +51,7 @@ Then, in this order:
 5. **Build theirs with our tools**: the kind of film decides the JOB (`SKILL.md`, table). Before that say in three lines what makes it good and what you would leave out. Ask what theirs is about. Take over the way it is made, never the words, marks, music or people.
 
 **"Exactly like this one", for themselves:** then it is a copy, not something similar.
-- Measure before you build: every scene change and word to the frame, the camera, the colours, the font by the proportions of its letters, the loud moments and the bass, middle and treble of its sound.
-- Put their frames above yours for every scene, eight at a time, and repair what differs until nothing does. At the end the whole film, frame by frame. Never judge from memory.
+- The fixed order above, all five steps. The font is found by the proportions of its letters. Never judge from memory.
 - What you change (another picture, a corrected word, a blurred face) you say at once, not when they find it. Someone else's film stays private; made public it needs the maker's yes.
 
 `reverse-engineer-reel`, when installed, adds one thing: the exact time of each caption change in a chosen band of the picture (`region_changes.py`). Not for the cuts (it counts blur and flashes too), and its paid sound and video services are never needed. `reanimate` rebuilds a movement exactly.

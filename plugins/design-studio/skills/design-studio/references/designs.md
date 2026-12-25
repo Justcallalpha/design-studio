@@ -11,7 +11,7 @@
 
 The stills are a promise about the look, not finished film scenes: build richer than the still, with depth, real pictures and their subject.
 
-**A user sends or praises a film:** `scripts/study.py`, look at it, and **save its design the same day**, not only what you learned from it: ground, letters, signature move, joins, trap, and a still drawn in code. On a user's computer into `~/.design-studio/designs.js` (one line, as in `scripts/designs.js`; updates never touch it; it shows up in `list` and `show`). Take the way it is made, never names, logos, people, words or music.
+**A user sends or praises a film:** `scripts/xray.py` and its spec (`video-looks.md`, "The fixed order"), and **save its design the same day**, not only what you learned from it: ground, letters, signature move, joins, trap, and a still drawn in code. On a user's computer into `~/.design-studio/designs.js` (one line, as in `scripts/designs.js`; updates never touch it; it shows up in `list` and `show`). Take the way it is made, never names, logos, people, words or music.
 
 ## The designs
 
@@ -72,4 +72,4 @@ The stills are a promise about the look, not finished film scenes: build richer 
 
 ## Not proved
 
-Each still was drawn and checked. **Only `stage` (and its green sister) has been built as a whole film that a user approved.** Say so when they pick another, make the short moving test first, and write what you learn into its row.
+Each still was drawn from a few frames and checked for reading, **not against the original: they are sketches of a style, not copies.** A design becomes proved when its film went through `xray.py`, a moving test was compared with `--against`, and the user approved it. Then its row gets the measured values (glow, edge, frames of blur, time between letters). **Only `stage` (and its green sister) has been built as a whole film that a user approved.** Say so when they pick another, make the short moving test first, and write what you learn into its row.

@@ -42,6 +42,32 @@ Learned the hard way; these cost more than any technical mistake.
 - When the direction was wrong, start again from what they want. Do not patch the old thing.
 - **Say what you see.** Before you tell them something is removed, done or from the library, look at the picture or the file. An imitation of a style is called an imitation.
 
+## What turned a poor copy into a film they approved
+
+One reel was rebuilt over a day of complaints. These are the changes that really made it better, and they hold for any style. (Its glow, its red, its rings and its figure were that film's taste, **not rules**. Each new film gets its own.)
+
+1. **"Like this one" is a measurement, not a mood.** The first version was "in that style" and had nothing of it. Take it apart, build three seconds, compare, then the rest (`video-looks.md`, "The fixed order").
+2. **Everything on screen is made by one hand.** The copy looked cheap because soft letters stood beside hard boxes. Choose for this film: soft or hard, matt or shining, heavy or light. Then letters, shapes, light, movement and sounds all obey. Letters get as much care as the picture: a real pair of types, found by comparing shapes, never one default font.
+3. **Something always goes across.** No scene ends and another begins; a thing, a line or a movement carries over, also in the middle of a list.
+4. **What is said is what is seen**, exactly that person, place or thing, and nobody twice (`objects.md`, Extra pictures).
+5. **The lead is a host.** Whoever or whatever carries the film steps back in about a third of it, and pages, things and words take over. It looks at the viewer when it speaks, and the camera comes to it for the strongest line.
+6. **Only what has a reason moves.** The voice moves the mouth, not the body; the figure moves, not its chair.
+7. **Pace belongs to the line.** Fast where it is easy, slow where it hurts, a rest after the big word. A speed that worked once is no setting.
+8. **A sound nobody hears is no sound.** Measure every effect beside the voice, not only count them.
+9. **What replaces something takes its exact place**: same spot, size, distance and light. Then check what it now covers.
+10. **Too basic to show:** one plain font, empty tiles, one lonely object on a flat colour. Give it real material, three depths and a word that is a picture, before the user has to say it.
+
+## When they say "it still feels wrong"
+
+- **Find the cause before you change anything.** Measure the parts apart: camera, figure, ground, light, letters, sound. One complaint usually has two or three causes. Name them, then repair all of them in one go.
+- **The same complaint twice means the method is wrong, not the setting.** A trembling cut-out was smoothed, then smoothed again, and still trembled; replacing it cured it. After one failed repair change the way it is made.
+- **A check that passed while they still see it is a bad check.** Trust their eye and repair the check.
+- **Slow work:** draw only the part of the picture that changes, keep what is finished, draw only the wrong pictures again. Before a long render draw the most extreme poses and positions first.
+
+## What may become a rule
+
+Not every sentence of theirs. Ask: did the film get better **because of it**, and would it help a film with another subject, colour and mood? Twice yes: write it here, general and short. Only this film: `look.txt`. Only this person's taste: `me.md`. An example they gave while thinking aloud is none of the three.
+
 ## Do not touch the scripts for one film
 
 Everything is in the plan's options; if one is missing, say so.

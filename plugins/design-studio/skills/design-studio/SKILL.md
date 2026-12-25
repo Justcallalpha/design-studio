@@ -45,6 +45,7 @@ This table is the only place that decides. Find the row, then do the start below
 | "Write me a script, story, hook, caption", "my hook is weak", "make this text sound like me" | `script` | `references/story.md`, Words. Text only, no design options |
 | "**Cinema Mode**", by its name | none | The separate skill `cinema-mode`, slow, and off until the user names it. An animated scene, an animated film or a 3D world asked for **without** the name: one line, "That needs Cinema Mode, which takes much longer. Shall I switch Cinema Mode on?", and wait |
 | "**Exactly the same** as this reel, every effect", for themselves | `copy` | `references/video-looks.md`, "Exactly like this one" |
+| Only the name of this skill, and a file or a link beside it | from what the file is | Raw footage: edit it. A finished, edited film: ask in one line whether to edit it or make one like it |
 | "Go back", "I liked the old one", "mix 2 and 4" | none | Section 6, Versions |
 | One change to existing work | none | Make exactly that change, keep everything else, check it, stop |
 
