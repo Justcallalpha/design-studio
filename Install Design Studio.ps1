@@ -92,6 +92,40 @@ function Confirm-Tool($Label, $WingetId, $Why, [scriptblock]$Find) {
     Add-Problem "$Label is not visible yet. Close this window, open it again and rerun."
 }
 
+function Find-Blender {
+    $found = Find-Program 'blender'
+    if ($found) { return $found }
+    $file = Get-ChildItem -Path "$env:ProgramFiles\Blender Foundation\*\blender.exe" -ErrorAction SilentlyContinue |
+        Sort-Object FullName -Descending | Select-Object -First 1
+    if ($file) { return $file.FullName }
+}
+
+# Extras: a No is fine and is not listed as a problem at the end.
+function Add-ExtraProgram($Label, $WingetId, $Why, [scriptblock]$Find) {
+    if (& $Find) { Write-Good "$Label is installed"; return }
+    if ($DryRun) { Write-Plan "ask, then run: winget install --id $WingetId -e ($Why)"; return }
+    if (-not (Read-YesNo "${Label}? $Why")) { return }
+    if (-not (Find-Program 'winget')) { Add-Problem "Windows has no winget here, so install $Label yourself."; return }
+    & winget install --id $WingetId -e --source winget --accept-source-agreements --accept-package-agreements | Out-Host
+    Update-PathFromWindows
+    if (& $Find) { Write-Good "$Label is installed" }
+    else { Add-Problem "$Label did not install, or is not visible yet. Everything else works without it; run this file again to retry." }
+}
+
+function Add-ExtraHelper($Part, $Label, $Why) {
+    $script = Join-Path $PSScriptRoot 'plugins\design-studio\skills\design-studio\scripts\extras.py'
+    if ($DryRun) { Write-Plan "ask, then run: python extras.py install $Part ($Why)"; return }
+    if (-not $python) { return }
+    if (-not (Test-Path -LiteralPath $script)) { Add-Problem "$Label was skipped: keep this file in the folder that came out of the ZIP, then run it again."; return }
+    $state = (& $python $script | Out-String)
+    if ($state -match "(?m)^installed\s+${Part}:") { Write-Good "$Label is installed"; return }
+    if (-not (Read-YesNo "${Label}? $Why")) { return }
+    Write-Host '  This can take a few minutes.'
+    & $python $script install $Part | Out-Host
+    if ($LASTEXITCODE -eq 0) { Write-Good "$Label is installed" }
+    else { Add-Problem "$Label did not install. Everything else works without it; run this file again to retry." }
+}
+
 function Read-Settings($Path) {
     if (-not (Test-Path -LiteralPath $Path)) { return (New-Object PSObject) }
     $text = [IO.File]::ReadAllText($Path)
@@ -159,7 +193,14 @@ elseif (Read-YesNo 'Install them now? The download is about 200 MB.') {
 }
 else { Add-Problem 'The helpers were skipped. Video editing and floor plans need them; run this file again when you want them.' }
 
-Write-Step '3. Installing Design Studio'
+Write-Step '3. Extras, only if you want them'
+Write-Host '  All free. You can say N to each and run this file again later.'
+Add-ExtraHelper 'voice' 'Computer voice' 'It speaks a script in English, when you do not record it yourself. About 390 MB to download, 1.2 GB on the disk.'
+Add-ExtraHelper 'vocals' 'Voice separation' 'It takes a voice out of music, so the music can be changed. About 245 MB to download, 1 GB on the disk; much less if you took the computer voice.'
+Add-ExtraProgram 'Blender' 'BlenderFoundation.Blender' 'For 3D scenes and 3D characters. About 385 MB to download, 900 MB on the disk; Windows may ask for permission.' { Find-Blender }
+Add-ExtraProgram 'Bun' 'Oven-sh.Bun' 'For rebuilding one animation from a website or video exactly. Its first use downloads about 250 MB more.' { Find-Program 'bun' }
+
+Write-Step '4. Installing Design Studio'
 if ($DryRun) {
     Write-Plan "back up $SettingsPath (if it exists)"
     Write-Plan "run: claude plugin marketplace add $Repo"
@@ -186,7 +227,7 @@ else {
     Write-Good 'Design Studio and its helper skills are installed'
 }
 
-Write-Step '4. Turning on automatic updates'
+Write-Step '5. Turning on automatic updates'
 if ($DryRun) {
     Write-Plan "set extraKnownMarketplaces.$MarketplaceName.autoUpdate to true in $SettingsPath"
     Write-Plan 'set env.FORCE_AUTOUPDATE_PLUGINS to 1 there, so updates also reach the desktop app'

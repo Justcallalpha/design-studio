@@ -6,7 +6,7 @@ A design partner that lives inside Claude Code. Ask in plain words for a website
 
 1. On this page, choose **Code**, then **Download ZIP**. Open the ZIP and choose **Extract all**.
 2. Right-click **Install Design Studio.ps1** and choose **Run with PowerShell**.
-3. Answer Y or N when it offers to install something that is missing. The helpers for videos and floor plans are about 200 MB; Git, Node, Python and FFmpeg come on top if you do not have them. The first video also downloads a speech model once.
+3. Answer Y or N when it offers to install something that is missing. The helpers for videos and floor plans are about 200 MB; Git, Node, Python and FFmpeg come on top if you do not have them. The first video also downloads a speech model once. Then it offers four free extras, each with its own Y or N: a computer voice, voice separation, Blender and Bun.
 4. Close Claude completely and open it again.
 
 It backs up your Claude settings before changing them.
@@ -47,6 +47,7 @@ Change the words to fit your work. Put photos, videos and briefs in the folder f
 ### Good to know
 
 - Posters come as PDF and PNG in screen colours (RGB). For real print colours (CMYK) it needs Adobe Illustrator on your computer.
+- The computer voice speaks English only and needs the extra from the installer. Design Studio does not copy a real person's voice; record your own instead, it always sounds better.
 - Floor plans open in AutoCAD, and drawing them does not need it.
 - Figma needs your own Figma account, and its free plan allows only a few actions a month.
 - Nothing is put online, bought or deleted without asking you.
@@ -80,4 +81,4 @@ Design Studio installs these skills from their authors' own repositories. Each b
 | [video-agent-skills](https://github.com/Melvynx/video-agent-skills) | Melvyn Malherbe | MIT |
 | [adobe-illustrator-scripting](https://github.com/github/awesome-copilot) | GitHub, awesome-copilot contributors | MIT |
 
-Product, app and logo films are made with the [Motion Design Skill](https://app.notion.com/p/Premium-Motion-Graphics-From-One-Sentence-416b5f1fde2d819b8fe7e5ba0baade1f) by PYNK Society, included unchanged with their permission; it remains theirs. The storytelling, hook and writing guides in `design-studio/content-skills/` are [content-skills](https://github.com/artemnovitckii/content-skills) by Artem Novitckii (MIT), unchanged. The recipes for 630 film styles in `cinema-mode/styles/` come from [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) by petergpt and contributors (MIT). The 100 interface sounds in `assets/sfx` are by [Kenney](https://kenney.nl), public domain (CC0). Film sounds are made by [Earshot](https://github.com/Leonxlnx/earshot) (MIT), which is installed separately. The face finder in `assets/face` is [YuNet](https://github.com/opencv/opencv_zoo) by Shiqi Yu (MIT).
+Product, app and logo films are made with the [Motion Design Skill](https://app.notion.com/p/Premium-Motion-Graphics-From-One-Sentence-416b5f1fde2d819b8fe7e5ba0baade1f) by PYNK Society, included unchanged with their permission; it remains theirs. The storytelling, hook and writing guides in `design-studio/content-skills/` are [content-skills](https://github.com/artemnovitckii/content-skills) by Artem Novitckii (MIT), unchanged. The recipes for 630 film styles in `cinema-mode/styles/` come from [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) by petergpt and contributors (MIT). The 100 interface sounds in `assets/sfx` are by [Kenney](https://kenney.nl), public domain (CC0). Film sounds are made by [Earshot](https://github.com/Leonxlnx/earshot) (MIT), which is installed separately. The optional computer voice is [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) by Kyutai (program MIT, model CC BY 4.0), with voices from VCTK (CC BY 4.0), Alba MacKenna (CC BY 4.0) and Voice-Zero (CC0). Optional voice separation is [Demucs](https://github.com/adefossez/demucs) by Alexandre Défossez (MIT). The face finder in `assets/face` is [YuNet](https://github.com/opencv/opencv_zoo) by Shiqi Yu (MIT).

@@ -62,7 +62,7 @@ Before building:
 
 Leave behind what does not suit this video. Several edits in one message mean "I like this range", not "mix them all".
 
-On Windows `reanimate` needs Bun (`npm install -g bun`, ask first), and if it says "ffmpeg not installed" after its setup, change `"ffmpeg"` to `"ffmpeg.exe"` in `ffmpegPath()` in its `scripts/lib.ts`.
+On Windows `reanimate` needs Bun (`npm install -g bun` or `winget install --id Oven-sh.Bun -e`, ask first), and if it says "ffmpeg not installed" after its setup, change `"ffmpeg"` to `"ffmpeg.exe"` in `ffmpegPath()` in its `scripts/lib.ts`.
 
 **Save it.** Notes about a film are not enough: its whole design goes into the book the same day (`designs.md`, "A user sends or praises a film").
 

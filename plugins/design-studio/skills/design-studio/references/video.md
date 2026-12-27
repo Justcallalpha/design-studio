@@ -2,7 +2,7 @@
 
 For: "edit this video", reels, ads, launch films, explainers, animated posters, logo reveals, anything exported as a video. A plain clip in, a designed edit out.
 
-This guide is for a person who talks, and for films without footage. All other films: the table in `SKILL.md`. Maths or diagrams: Manim. True 3D that `things.js` does not have: Three.js in HyperFrames, or Blender.
+This guide is for a person who talks, and for films without footage. All other films: the table in `SKILL.md`. Maths or diagrams: Manim. True 3D that `things.js` does not have: Three.js in HyperFrames, or Blender (optional; on Windows usually `C:\Program Files\Blender Foundation\*\blender.exe`, not on the PATH; missing: ask, then `winget install --id BlenderFoundation.Blender -e`).
 
 `scripts/` below is inside this skill's folder; use its full path.
 
@@ -46,7 +46,7 @@ A raw clip is material, not a duty. For every line ask what makes it hardest to 
 
 **Who carries a film without a clip:** 3D objects that move with the words, from the motion engine or `things.js`. A character that acts and speaks only when they ask for one (`character.md`).
 
-No computer voice unless they ask. Facts, studies and quotes need a source you opened; without one tell a small invented story and do not call it true. A line that sounds famous probably is: search it, and write your own.
+No computer voice unless they ask; offer to work with their own recording first. When they ask: `scripts/speak.py` (optional, English, 16 ready voices; let them choose with `try`), each line with its own pause and speed as in `product-motion.md`. Never copy a real person's voice, also not the user's own: they record it. Facts, studies and quotes need a source you opened; without one tell a small invented story and do not call it true. A line that sounds famous probably is: search it, and write your own.
 
 `edit.py blank` makes the base; words (`line`, `behind`, `outline`, `count`, `strike`, `stack`), panels, solid objects **and real pictures** (`"shot": "card", "media": "photo.jpg"`) then stand on a plain lit ground. A script about something alive (bees, a sea, a street) with only words and icons is a weak film: find two to five pictures with `scripts/pictures.py`. Show the script and three stills with different ideas and wait for a yes. **Mention Cinema Mode once, in one line** ("I can also make this as an animated film in Cinema Mode, but that takes much longer"), and do nothing about it until they say yes.
 
@@ -132,6 +132,7 @@ The tool starts each file early enough, sets each role's level against the voice
 
 **Where sounds come from**, in this order:
 - **Earshot** (free, MIT, runs on this computer): hundreds of sounds, most rebuilt from public domain recordings. If `python -m earshot --help` fails, ask, then install: `python -m pip install https://github.com/Leonxlnx/earshot/archive/refs/tags/v1.0.0.zip` (about 350 MB). Without it the mixer uses the simple built-in kit, which sounds more artificial: say so.
+- **Only the voice of a finished film stays**, music and effects are new: `scripts/vocals.py film.mp4` (optional) gives `voice.wav` and `rest.wav`. Then mix our effects under `voice.wav`. For a film the user may use.
 - **Openverse**, only when the real thing is missing in Earshot (a shopping cart, a dart board, a paint brush). Not for whooshes, clicks and hits: its recordings are often 5-25 s long, uneven and noisy, so take a short one, and ask before downloading. `python scripts/sound.py search "glass shatter" --get 2` finds public domain recordings only and saves them with a `credits.txt`. Then `file:found_sounds/NAME.mp3` in the cue. It allows few searches a day without an account. If it says no, use other words in Earshot.
 - **Interface sounds in this skill**: `kit:click_002`, `kit:switch_003`, `kit:bell-E5`; `python scripts/sfx.py --list` shows 100 (CC0).
 - The user's own files: `file:PATH`.

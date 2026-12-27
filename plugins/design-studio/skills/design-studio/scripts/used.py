@@ -19,6 +19,8 @@ FILM = """references/keep-it-right.md | always: before the render and after it |
 scripts/sound.py | there are sound effects | cues.*\\.(txt|json)|_effects\\.wav|_sfx_ducked
 skill:real-sfx | there are sound effects: places real recordings on the frame, tunes them to the music and scores the mix; Earshot and the other sound folders are its library | resolved_cues\\.json
 skill:media-use | a sound, a colour grade or a cutout that our own tools do not have |
+scripts/speak.py | they asked for a computer voice; never on our own idea, never a copy of a real voice | \\.credits\\.txt
+scripts/vocals.py | the voice of a finished film stays, its music and effects go | rest\\.wav
 scripts/flow.py | always, on the finished film |
 scripts/shake.py | always, on the finished film: nothing may tremble; its --path before the render when a figure or camera moves |
 references/glow.md | always for how scenes flow into each other and letters hold the eye; the glow itself only when the chosen style has it |
