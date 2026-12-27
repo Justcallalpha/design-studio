@@ -82,5 +82,5 @@ def check(folder):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) > 1 and a[0] == "find": find(a[1:])
-    elif len(a) == 2 and a[0] in ("start", "check"): dict(start=start, check=check)[a[0]](a[1])
+    elif len(a) == 2 and a[0] in ("start", "check"): __import__("brief").gate(a[1]); dict(start=start, check=check)[a[0]](a[1])
     else: sys.exit(__doc__)

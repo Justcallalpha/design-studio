@@ -1,7 +1,7 @@
 # AutoCAD plans, and Blender from a plan
 
 ## AutoCAD 2D plans
-- Ask for plot size, storeys, room sizes, wall thickness, door and window sizes, north, and whether sizes and names should show. Repeat unclear numbers back before drawing.
+- The questions stand in `brief.txt`: plot size, storeys, room sizes, wall thickness, door and window sizes, north, and whether sizes and names should show. Repeat unclear numbers back before drawing.
 - Set up first: architectural units, the requested precision and insertion scale, then limits (for example 0,0 to 100',100') and zoom all.
 - Separate layers with clear colours: outer walls, inner walls, doors, windows, stairs, furniture, dimensions, text. Keep dimensions and text on their own layers so they can be turned off.
 - Each room and wall should select on its own. Do not join everything into one long line. Close gaps, and remove duplicates and overlaps.

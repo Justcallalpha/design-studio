@@ -1241,6 +1241,7 @@ if __name__ == "__main__":
         if a.clip: print("Main colours of the clip: " + " ".join(colours(a.clip)))
         sys.exit()
     if a.do == "try":
+        import brief; brief.gate(os.path.dirname(os.path.abspath(a.plan)), a.proj, os.path.dirname(os.path.abspath(a.proj)))
         import cv2; rows = []; plan = json.load(open(a.plan, encoding="utf-8-sig")); here = os.path.dirname(os.path.abspath(a.plan)); names = a.looks.split(","); cut = a.cutout; done = None; made = []
         for k in names:
             st, _, n = k.partition(":"); proj = os.path.join(a.proj, st + n); os.path.exists(proj) or made.append(proj); os.makedirs(proj, exist_ok=True); logo = {q: v for q, v in (plan.get("look") or {}).items() if q == "logo"}; pp = os.path.join(here, f".try-{st}{n}.json")
@@ -1251,6 +1252,7 @@ if __name__ == "__main__":
             done = proj; c = [s for s in shots if not s.get("auto")]; pickd = [c[int(q * (len(c) - 1) / (min(5, len(c)) - 1 or 1))] for q in range(min(5, len(c)))]
             ims = shoot(proj, [still(s) for s in pickd] + ([round(total - .6, 2)] if total > dur else [])); tag = np.full((44, 324 * len(ims), 3), 255, np.uint8); cv2.putText(tag, f"{st} {look['palette']}", (12, 31), cv2.FONT_HERSHEY_SIMPLEX, .9, (20, 20, 20), 2, cv2.LINE_AA); rows += [tag, np.hstack(ims)]
         out = os.path.join(a.proj, "looks.jpg"); keep(out, np.vstack(rows)); [shutil.rmtree(q, ignore_errors=True) for q in made]; print(f"One row for each look: {out}"); sys.exit()
+    import brief; brief.gate(os.path.dirname(os.path.abspath(a.plan)), a.proj, os.path.dirname(os.path.abspath(a.proj)))
     shots, total, dur, look = build(a.clip, a.plan, a.proj, a.cutout, getattr(a, "music", None))
     if a.do == "stills":
         import cv2; ims = shoot(a.proj, [still(s) for s in shots] + ([round(total - .6, 2)] if total > dur else []))

@@ -2,7 +2,7 @@
 
 ## The mark
 
-1. **Find what is only theirs**: the name's meaning, a letter shape, the tool they use, the place, the first customer. Write three words for its character and one thing it must never look like.
+1. **Find what is only theirs** (from their answers in `brief.txt`): the name's meaning, a letter shape, the tool they use, the place, the first customer. Write three words for its character and one thing it must never look like.
 2. **Look at the neighbours.** Search the names in the same trade and list what they all do (a coffee cup, a tooth, a house roof). Leave that out, or turn it into something nobody did.
 3. **Five black marks on one sheet**, numbered, each a different *kind*: the name in a type with one changed letter; a letter as a picture; a symbol from the subject; two meanings in one shape; a stamp, pattern or system that changes. No colour yet, no mock-ups, no names of styles. Each with one line on what it says.
 4. **Swap test on all five:** say in one sentence why the mark belongs to this name or story. If it would fit the shop next door, draw another. An unknown business says what it sells, in the mark or in the line beside it.

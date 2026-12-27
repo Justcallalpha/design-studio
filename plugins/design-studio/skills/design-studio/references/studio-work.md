@@ -7,7 +7,7 @@ Keep editable originals. Deliver one clearly named folder, with only final files
 
 ## Coursework
 - Facts, dates, quotes and studies need a source you have opened. List them the way the course asks (APA, Harvard, IEEE). Not found: leave it out.
-- Ask for the brief, marking points, deadline and level. Match the level of the course: offer a simpler version if the polished one goes past what was taught.
+- Get the brief, marking points, deadline and level (`brief.txt`). Match the level of the course: offer a simpler version if the polished one goes past what was taught.
 - Follow the teacher's required tools and method, even when another way is faster. Say plainly if a required tool cannot be driven by script, and guide the user through that part.
 - Check what the course allows for AI help. Do not disguise how work was made or invent process evidence.
 - Add a short plain-English walkthrough of the steps and choices so the user can learn it and explain it.
@@ -25,7 +25,7 @@ Keep editable originals. Deliver one clearly named folder, with only final files
 - Write the argument first: one sentence for each slide that says something ("Sales fell because delivery got slow"), not a topic ("Sales"). Read only those sentences: is it a story? Then show three sample slides (title, one with a lot on it, one with a chart) before making the rest.
 - **The deck looks like its subject.** Take one device from it (a measured line, a map, a material, their own chart style) and let it do the work on every slide: divider, chart, highlight. One accent colour means one thing from first slide to last. A theme that fits any talk is a template.
 - One picture, chart or number carries a slide. No three boxes with icons. A chart has its point as the headline, the one important line in colour, the rest grey, and its source.
-- Ask which program will open them and keep the text editable. One idea per slide, large type, strong pictures, the same margins throughout.
+- Know which program will open them (`brief.txt`) and keep the text editable. One idea per slide, large type, strong pictures, the same margins throughout.
 - Export a PDF too and look at every slide. No PowerPoint or LibreOffice here? Read the file back, redraw it from the stored positions, and say plainly that it was not seen in PowerPoint. Put any fonts it needs in a folder beside the deck.
 
 ## Figma

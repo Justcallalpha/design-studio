@@ -1,6 +1,6 @@
 """The tools for each kind of job: chosen before the work, checked after it. The only list of tools and skills.
 
-  python used.py start JOB FOLDER     writes FOLDER/tools.txt: every tool that could fit this job, and when it fits
+  python used.py start JOB FOLDER     writes FOLDER/tools.txt: every tool that could fit this job, and when it fits; and FOLDER/brief.txt: the questions to ask first
   python used.py add FOLDER JOB       a second kind of job in the same work
   python used.py check FOLDER         before handing over
 
@@ -12,6 +12,7 @@ In tools.txt turn every [ ] into
   [x] tool | when it fits | what it does in this work and where ("scene 3: the roll of words")
   [-] tool | when it fits | why it does not fit this job ("no list in the script")"""
 import os, re, sys
+import brief
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HOME = os.path.expanduser("~"); HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
 # tool | when it fits | its trace in the work: a pattern in a file or file name. "page:" looks only into pages, not at copied tools. Empty: cannot be proved
@@ -40,7 +41,8 @@ scripts/glow.js | a film drawn on a canvas by hand: glowing letters, line of lig
 scripts/kinetic.js | a sentence, a list or the last word carries a scene, page made by hand | page:kinetic
 skill:cinetic-studio | many scenes: where the eye goes from one to the next |"""
 JOBS = {
-"site": """references/choose.md | always: theme, thread, signature (small repair: its movement table only) |
+"site": """references/kinds-of-3d.md | "3D" in any form is wished, offered or possible: the five names, one question |
+references/choose.md | always: theme, thread, signature (small repair: its movement table only) |
 scripts/choose.py | a new page or app, or a full redesign | direction\\.txt
 references/unslop.md | an existing page is improved |
 skill:unslop | an existing page is improved: the main tool, and then no other direction skill beside it |
@@ -62,7 +64,8 @@ content-skills/anti-ai-writing | we write headlines or page text |
 skill:reanimate | "move like this one" |
 skill:impeccable | final check of a new page: only its `audit`, without its setup and without saving reports in the project |
 skill:web-perf | a public site, before it goes online |""",
-"poster": """references/poster.md | always |
+"poster": """references/kinds-of-3d.md | "3D" in any form is wished, offered or possible: the five names, one question |
+references/poster.md | always |
 scripts/pictures.py | an animal, person, food, place or event must be seen and the user has no picture of it | credits\\.txt
 content-skills/viral-hooks | the title is ours to write |
 content-skills/anti-ai-writing | there is a sentence of ours on it |
@@ -83,7 +86,8 @@ content-skills/dumbify | a hard subject |
 content-skills/anti-ai-writing | we write the text |""",
 "plan": """references/autocad.md | always |
 skill:blender | the plan is also shown in 3D |""",
-"talk": """references/video.md | always |
+"talk": """references/kinds-of-3d.md | "3D" in any form is wished, offered or possible: the five names, one question |
+references/video.md | always |
 references/craft.md | always |
 scripts/edit.py | always | plan\\.json
 references/video-looks.md | the look is not fixed by the user, or they sent a film they like |
@@ -106,7 +110,8 @@ references/video.md | the chosen clips are edited |
 scripts/edit.py | the chosen clips are edited | plan\\.json
 content-skills/viral-hooks | which clips open strongly |
 """ + FILM,
-"shop": """references/video-by-hand.md | always |
+"shop": """references/kinds-of-3d.md | "3D" in any form is wished, offered or possible: the five names, one question |
+references/video-by-hand.md | always |
 references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
 scripts/designs.py | options are shown: draws the designs of the book with their own lines |
 references/video.md | always: "No felt cuts", "Sound", "Rejected" |
@@ -118,12 +123,13 @@ scripts/clips.py | phone clips: evens out the colour (HDR) and takes out silence
 scripts/music.py | the user gave music |
 skill:media-use | the footage is dark, flat or dull |
 """ + HAND + "\n" + TEXT + "\n" + FILM,
-"voice": """references/video.md | always: "No footage at all" |
+"voice": """references/kinds-of-3d.md | "3D" in any form is wished, offered or possible: the five names, one question |
+references/video.md | always: "No footage at all" |
 references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
 scripts/designs.py | options are shown: draws the designs of the book with their own lines |
 scripts/edit.py | always: `blank`, unless the film is drawn by its own page (`glow.js`, motion engine) | plan\\.json
 references/story.md | always, unless the script is given and stays word for word |
-motion-design/references/engine-3d.md | always: pages, cards and the camera in space; without it a film from words is flat | page:gl3d|GL3D
+motion-design/references/engine-3d.md | always, unless they chose only words and pictures: pages, cards and the camera in space (Flying Screens) | page:gl3d|GL3D
 references/objects.md | always |
 references/craft.md | always |
 references/video-looks.md | the look is not fixed by the user, or they sent a film they like |
@@ -131,7 +137,8 @@ scripts/pictures.py | an animal, person, food, place or event must be seen and t
 scripts/panels.py | a site, chat, map, list or number is named | "panel|panel"
 scripts/music.py | the user gave music |
 """ + TEXT + "\n" + FILM,
-"words": """references/video-by-hand.md | always: "Words and music" |
+"words": """references/kinds-of-3d.md | "3D" in any form is wished, offered or possible: the five names, one question |
+references/video-by-hand.md | always: "Words and music" |
 references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
 scripts/designs.py | options are shown: draws the designs of the book with their own lines |
 scripts/kinetic.js | always | page:kinetic
@@ -142,7 +149,8 @@ motion-design/scripts/gl3d.js | cards or panels in space | page:gl3d|GL3D
 scripts/joins.js | scenes change into each other | page:joins|J\\.(swap|travel|dive|morph|land|follow|stage|drift)
 skill:cinetic-studio | many scenes: where the eye goes from one to the next |
 """ + TEXT + "\n" + FILM,
-"product": """references/product-motion.md | always |
+"product": """references/kinds-of-3d.md | "3D" in any form is wished, offered or possible: the five names, one question |
+references/product-motion.md | always |
 references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
 scripts/designs.py | options are shown: draws the designs of the book with their own lines |
 motion-design/references/style-rules.md | always, before the storyboard |
@@ -197,13 +205,14 @@ def add(job, path):
     if job in RARE: print("Only when exactly this is asked: " + RARE[job])
     if any(f.endswith((".mp4", ".html", ".psd", ".svg")) for _, _, fs in os.walk(os.path.dirname(path) or ".") for f in fs): print("There is work in this folder already. If you made it before this list, go back: open each tool that fits and use it now. Explaining afterwards why it was left out is not using it.")
     print("Now: open what says \"always\", answer every line while planning, open each [x] before building with it. Then `check`.")
+    brief.start(job, os.path.dirname(path) or ".")
 def traces(folder):
     names, page = [], []; tools = {os.path.basename(t) for j in JOBS for t, _, _ in rows(j)}
     for d, ds, fs in os.walk(folder):
         ds[:] = [x for x in ds if x not in ("node_modules", "_versions", ".git", "references", "content-skills")]
         for f in fs:
             p = os.path.join(d, f)
-            if f == "tools.txt": continue
+            if f in ("tools.txt", "brief.txt"): continue
             names.append(f)
             if f not in tools and f.endswith((".html", ".js", ".mjs", ".jsx", ".tsx", ".css", ".json", ".py", ".sh")) and os.path.getsize(p) < 4_000_000: page.append(re.sub(r"<!--.*?-->|/\*.*?\*/|(?<!:)//[^\n]*", "", open(p, encoding="utf-8", errors="ignore").read(), flags=re.S) if f.endswith((".html", ".js", ".jsx", ".tsx")) else open(p, encoding="utf-8", errors="ignore").read())
     return "\n".join(names), "\n".join(page)
@@ -229,6 +238,7 @@ def check(folder):
                 work = work or traces(folder); p = proof[t]; hay = work[1] if p.startswith("page:") else "\n".join(work)
                 if not re.search(p.removeprefix("page:"), hay): bad.append(f"{t}: marked as used, but there is no trace of it in the work")
     bad += [f"the same words for {len(v)} tools ({', '.join(v[:3])} ...): look at each one" for v in said.values() if len(v) > 2]
+    b = brief.faults(folder); bad += ["brief.txt is missing: what this person wants was never asked"] if b is None else ["brief.txt: " + x for x in b]
     bad += [f"{t}: its line is gone" for j in jobs for t, _, _ in rows(j) if f"] {t} |" not in text]
     if not jobs: bad.append("no kind of job named: start again")
     print("Used: " + (", ".join(used) or "nothing"))

@@ -1,4 +1,6 @@
-# Product motion: an app, website, brand or logo as a short film
+# Flying Screens: an app, website, brand or logo as a short film
+
+**Flying Screens** is the name for this kind of 3D (`kinds-of-3d.md`).
 
 No footage, no person: the real interface, logo or product moves through space. 8-20 seconds. For a launch, an app, a website, a logo sting. A talking video is `video.md`; a place, a character or a story is Cinema Mode, and only when the user switches that on by its name.
 
@@ -11,7 +13,7 @@ No footage, no person: the real interface, logo or product moves through space. 
 
 ## Order, with their yes at two places
 
-1. **One line back to them:** product, who watches, length, where it plays, what the viewer does at the end. Guess what is missing and say so.
+1. **One line back to them:** product, who watches, length, where it plays, what the viewer does at the end. It comes from `brief.txt`.
 2. **Real material:** logo as SVG or large PNG, real screens, brand font and colours. Search their folder and website first. Too small for how near the camera comes: ask, or redraw it as shapes and lay both side by side. Never a logo from memory. Remove names, photos and notification dots of real people from screens.
 3. **The ending first:** site, store, sign-up, a search box that types the address. The film is built backwards from it.
 4. **Storyboard as a picture:** 5-10 numbered frames made with the real material, and under each: what moves, and **what it turns into**. *Wait for their yes.* Nothing is cheaper to change than this.

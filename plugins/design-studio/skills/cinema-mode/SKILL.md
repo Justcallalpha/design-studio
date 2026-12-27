@@ -10,7 +10,7 @@ Whole pictures made by code: a place, a thing or a figure in one of 630 styles, 
 ## The wall between this and the normal edit
 
 - **Off until the user switches it on by its name**: "Cinema Mode", "Cinema Mode on", in any language or spelling. A film made here takes far longer than a normal edit, so nobody gets it by surprise.
-- **They ask for an animated scene, an animated film or a 3D world without the name:** say one line and wait: "That needs Cinema Mode, which takes much longer than a normal edit. Shall I switch Cinema Mode on?" Only a clear yes to that counts. No answer: the normal edit. "Make it better", "more exciting", "3D objects", "motion graphics" are not even worth the question: solid objects, panels and big words belong to the normal edit (`design-studio`).
+- **They ask for an animated scene, an animated film or a 3D world without the name:** say one line and wait: "That needs Cinema Mode, which takes much longer than a normal edit. Shall I switch Cinema Mode on?" Only a clear yes to that counts, or choosing it by name or number from the five kinds of 3D (`../design-studio/references/kinds-of-3d.md`), where its slowness stands. No answer: the normal edit. "Make it better", "more exciting", "3D objects", "motion graphics" are not even worth the question: solid objects, panels and big words belong to the normal edit (`design-studio`).
 - **Only where they asked.** One scene asked for one place in a talking video: that place gets it, every other shot stays exactly what the normal edit made it. Do not restyle, recolour or shorten the rest.
 - **Rare, and where the video is weak.** They asked for scenes but not where? Look for the worst places first: a bad shot, a rough cut, an ugly or empty stretch. Suggest one or two, with the time and the reason, and leave good footage alone. The scene must fit the line spoken there, else it looks like a patch; does no line fit, repair the cut the normal way. This never opens Cinema Mode by itself.
 - **It ends with the job.** The next video is a normal edit again, for the same person too, unless they ask again.
@@ -24,7 +24,7 @@ Whole pictures made by code: a place, a thing or a figure in one of 630 styles, 
 | Choosing the look, light, movement, slop or craft | `references/look.md`, always first |
 | Making the scene, films without footage, plan format | `references/scenes.md` |
 | One spoken line becomes pictures; must it look real; things already made (`night`) | the parts with these names in `references/scenes.md` |
-| A face, only when they ask for one | `references/people.md` |
+| **3D Person**: a face, only when they ask for one | `references/people.md` |
 
 Story, craft, sound and the harsh review are shared: `../design-studio/references/` holds `story.md`, `craft.md`, `video.md`, `keep-it-right.md` and `objects.md`; `edit.py` and the sound tools are in `../design-studio/scripts/`. Here: `scripts/styles.py` (the library) and `scripts/scenes.js` (a kit for scenes of your own).
 

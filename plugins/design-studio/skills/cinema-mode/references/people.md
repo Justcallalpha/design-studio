@@ -1,4 +1,4 @@
-# A person, close: the face kit
+# 3D Person: a person, close, the face kit
 
 **Only when they ask for a face, or the story dies without one.** A back, an outline, an object or a library style (`look.md`) is quicker and mostly stronger. Honest level: 5.5 out of 10 beside a film that gets 9. The lowered, half-dark face holds for a second or two; raised and fully lit it looks like a hobby project. Use it short and dark, say so when you offer it, and never build another person from nothing.
 

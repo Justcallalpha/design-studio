@@ -1,9 +1,11 @@
-# No raw clip: who carries the film, and a character that is alive
+# No raw clip: who carries the film, and the Talking Object
+
+**Talking Object** is the name for a thing with a face that speaks (`kinds-of-3d.md`). A human figure is a 3D Person and belongs to Cinema Mode.
 
 ## Choose in this order
 
 1. **Their own footage** of a person, place or product. Nothing below replaces it.
-2. **3D objects that move with the words**: the motion engine (`motion-design/`), `things.js`, solid words, panels. This is the normal answer when there is no clip. The lead can be one object that lives through the whole film and changes with the story.
+2. **3D objects that move with the words**: the motion engine (`motion-design/`), `things.js`, solid words, panels. This is the normal answer when there is no clip, unless they chose only words and pictures. The lead can be one object that lives through the whole film and changes with the story.
 3. **A character: a thing with a face, or one that acts and speaks. Only when the person asks for one.** Otherwise offer it in one line and go on with 2. Never build it unasked: it takes long, and a weak one spoils the film.
 
 Never a cut-out person who sits a little differently in every frame, and never a doll or mannequin.

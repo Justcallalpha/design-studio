@@ -1,4 +1,6 @@
-# Things made of code: objects, solid words, panels
+# 3D Objects, solid words and panels, made of code
+
+The quick kind of 3D (`kinds-of-3d.md` has the names of all five).
 
 When someone names a thing, a solid, lit thing can arrive on that word. It is drawn by code inside the film: no download, no picture rights, almost no space, and it takes the film's own colours by itself.
 

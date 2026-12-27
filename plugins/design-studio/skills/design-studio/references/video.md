@@ -10,7 +10,7 @@ This guide is for a person who talks, and for films without footage. All other f
 
 ## Raw video in, finished edit out
 
-A talking video and little more than "edit this": do all of it yourself. Do not ask for shots, fonts or effects (showing finished looks to choose from is not asking). The look is chosen for this video each time (`video-looks.md`, before the plan). Use their brand colour or logo if they have one.
+A talking video and little more than "edit this": first the questions of `brief.txt` (what for, feeling, how much may be added, length, sound), in one message with your guesses; then do all of it yourself. Do not ask for shots, fonts or effects (showing finished looks to choose from is not asking). The look is chosen for this video each time (`video-looks.md`, before the plan). Use their brand colour or logo if they have one.
 
 0. **Several raw clips, or a talk whose order can be better:** `story.md` first. It gives you `clip.mp4`. Decide the order yourself from what is said.
 1. **Long video, or they want clips:** `clips.md`. **One short raw clip:** `python scripts/clips.py tidy raw.mp4 --out clip.mp4` takes out silences and "um" and reports repeated takes.

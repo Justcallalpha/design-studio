@@ -43,7 +43,7 @@ This table is the only place that decides. Find the row, then do the start below
 | A film of a **product, app, website or logo** without a person: launch, promo, logo animation, "start motion design" | `product` | `references/product-motion.md` |
 | "Make one like this reel", "move like this", or a reel they admire | the kind of film theirs is | First `references/video-looks.md`, "They sent an edit they like". They only praise one: offer it in one line |
 | "Write me a script, story, hook, caption", "my hook is weak", "make this text sound like me" | `script` | `references/story.md`, Words. Text only, no design options |
-| "**Cinema Mode**", by its name | none | The separate skill `cinema-mode`, slow, and off until the user names it. An animated scene, an animated film or a 3D world asked for **without** the name: one line, "That needs Cinema Mode, which takes much longer. Shall I switch Cinema Mode on?", and wait |
+| "**Cinema Mode**", by its name | none | The separate skill `cinema-mode`, slow, and off until the user names it. Only "3D" without a kind: `references/kinds-of-3d.md`. An animated scene, an animated film or a 3D world asked for **without** the name: one line, "That needs Cinema Mode, which takes much longer. Shall I switch Cinema Mode on?", and wait |
 | "**Exactly the same** as this reel, every effect", for themselves | `copy` | `references/video-looks.md`, "Exactly like this one" |
 | Only the name of this skill, and a file or a link beside it | from what the file is | Raw footage: edit it. A finished, edited film: ask in one line whether to edit it or make one like it |
 | "Go back", "I liked the old one", "mix 2 and 4" | none | Section 6, Versions |
@@ -51,7 +51,7 @@ This table is the only place that decides. Find the row, then do the start below
 
 ### Start every new piece of work like this
 
-1. **`python "<folder of this skill>/scripts/used.py" start JOB FOLDER`**, before any question, sketch or plan. It prints every tool and skill that could fit this job, and when each fits. Two kinds of job: `used.py add FOLDER JOB`.
+1. **`python "<folder of this skill>/scripts/used.py" start JOB FOLDER`**, before any question, sketch or plan. It prints every tool and skill that could fit this job, when each fits, and the questions to ask (section 3). Two kinds of job: `used.py add FOLDER JOB`.
 2. Open the guide and what says "always". Answer the other lines while planning, and open each chosen one **before you build with it**. Working from memory is how generic work happens.
 3. **`used.py check FOLDER` must pass before you hand over.** It fails on open lines, empty phrases and tools without a trace. It cannot see whether you read a guide: that part is your word, so do not bluff. Say in one line what was used.
 
@@ -60,15 +60,19 @@ This table is the only place that decides. Find the row, then do the start below
 A tool that fits and stays unused is a fault, like a spelling mistake. **But fits means the work gets better by it:** never put something in only so that it is used, and of two tools for one task take the better.
 - The user's words win, then this file, then another skill. One direction skill at a time; stacked, they undo each other.
 - Something is missing: use our guide and mention it once at the end. Ask before installing anything. Before you say a tool does not exist, look in this skill's folders and in the list of skills.
-- **No Python:** websites, posters and logos work without it. Read the list for the job in `scripts/used.py`, write your answers into `tools.txt` by hand, and go on.
+- **No Python:** websites, posters and logos work without it. Read the list for the job in `scripts/used.py`, write your answers into `tools.txt` by hand, and go on. The questions stand in `scripts/brief.py`.
 
 ## 3. Ask, briefly
 
-For all new work. Small changes and "just do it" skip this section and the next. Video edits skip only this one. Repairing an existing site: no four options; show what is wrong and the direction (`references/unslop.md`), wait for the yes, then repair.
+**For every kind of new work: site, poster, logo, slides, plan, film.** What is made must fit the person it is for, so their wishes come first and nobody is asked "which one shall I build?" after something was built. Only small changes and "just do it" skip this section and the next.
 
-Read any files, screenshots or links first. Then ask at most five short questions in one message, only those whose answers change the design:
-who it is for, what one thing they should do, the feeling, must-have content or sizes, and one design they love or hate.
-Offer your best guess for each so "go" is a valid answer. Show a short step list and wait for a yes before building.
+1. **Look first:** their files, screenshots, links and `me.md`. What is known is not asked.
+2. **`used.py start` has printed the questions for this job** and written them into `brief.txt`. Ask what is still open in **one message, five at most**, in their words and for their subject, each with your best guess, so that "go" is enough. Then stop and wait. Never ask for effects, fonts or techniques: ask for the feeling, and let the options (section 4) show the rest.
+3. **"3D" is five different things** with fixed names: `references/kinds-of-3d.md`. They said only "3D": show `assets/kinds-of-3d.jpg` and ask which.
+4. Write their answers into `brief.txt`. `scripts/brief.py check FOLDER` passes before the first still, sketch or page; the film editor, the design sheet and `choose.py` refuse to start on open questions. "Just do it" counts as `free`: decide yourself and say in two lines what you decided.
+5. One round only. A new doubt later: take the likelier way and say so, unless it would cost them a lot of work or money.
+
+Order: questions, then small options, one choice, then build that one. With the options comes a short step list. Repairing an existing site: no four options; show what is wrong and the direction (`references/unslop.md`), wait for the yes, then repair.
 
 **Facts come only from the user, their files or their own website:** names, prices, hours, addresses, contacts, clients, quotes, statistics, awards, dates. Never invent or guess one, and never draw or approximate a real logo. **A living thing, a face, food or a place that must be seen: a real picture**, theirs first, else `scripts/pictures.py` (public domain). Never a drawn stand-in that pretends. If a fact is missing, show a visible placeholder such as [PRICE], and list all placeholders when you hand over. The same goes for tools: use only commands, options and names these guides or `-h` show, and never say you used, removed or checked something without looking at the result. An imitation of a style is called an imitation.
 

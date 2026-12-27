@@ -4,7 +4,7 @@ For a new poster, flyer, banner, menu, card or book cover, and for improving one
 
 ## Start
 
-1. Know the **size, where it hangs or gets seen, the one thing people should do, and whether it is printed or posted**. Missing: put your guess in the question (A3 upright for a wall, 1080 x 1350 for a feed). Venue, times and prices are never guessed: [VENUE].
+1. Know the **size, where it hangs or gets seen, the one thing people should do, and whether it is printed or posted**. They answer that in `brief.txt`; put your guess in the question (A3 upright for a wall, 1080 x 1350 for a feed). Venue, times and prices are never guessed: [VENUE].
 2. **Show four small sketches, not four finished posters**: one picture with four numbered thumbnails, each a different idea, real headline, each poster about 600 px high. With a product or object also a different camera; with type only, a different way the words behave (overprinted, peeled, pressed, stacked). Make them in one HTML page and take a picture with the browser that is there (Chrome or Edge: `--headless --screenshot=sheet.png --window-size=1840,700 page.html`). At least one of the four has no picture and no trick, only type and space. The title must be the first thing read in all four, also in the quiet one. The user picks, or mixes two. Only the winner is built in full.
 3. Build it large, look at it full size and as a thumbnail, do three rounds, then deliver.
 

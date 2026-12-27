@@ -49,5 +49,5 @@ if __name__ == "__main__":
         only, job, pics = opt("--only"), opt("--for"), opt("--pics"); all_ = [n for n, f, s in B if not job or job in f.split()]; names = [n.strip() for n in only.split(",")] if only else all_
         bad = [n for n in names if n not in [b[0] for b in B]]
         if bad or not names: sys.exit(f"Not in the book: {', '.join(bad) or job}. python designs.py list")
-        show(a[1], a[2:], names, [p for p in pics.split(",") if p])
+        __import__("brief").gate(os.path.dirname(os.path.abspath(a[1])), "."); show(a[1], a[2:], names, [p for p in pics.split(",") if p])
     else: print(__doc__)

@@ -1,6 +1,6 @@
 # Design Studio
 
-A design partner that lives inside Claude Code. Ask in plain words for a website, poster, logo, social post, slides, floor plan or video edit. For bigger jobs it asks a few short questions and shows you small options first. You choose or mix them, then it builds and checks the one you want.
+A design partner that lives inside Claude Code. Ask in plain words for a website, poster, logo, social post, slides, floor plan or video edit. For every new piece of work it first asks a few short questions made for that kind of work, each with its own suggestion, and then shows you small options. You choose or mix them, then it builds and checks the one you want.
 
 ## Install (Windows)
 
