@@ -38,6 +38,9 @@ content-skills/anti-ai-writing | we wrote text that people will read: last pass 
 HAND = """skill:gsap-timeline | a page made by hand moves with GSAP | \\.timeline\\(
 scripts/joins.js | scenes change into each other, page made by hand | page:joins|J\\.(swap|travel|dive|morph|land|follow|stage|drift)
 scripts/glow.js | a film drawn on a canvas by hand: glowing letters, line of light, soft joins | page:glow|GLOW
+scripts/parts.py | a film or picture drawn by code: words that stand in space, a leading point, pale living ground, one thing becoming the next, letter walls, short joins. `list`, `show`, then `code NAME` before drawing it by hand | page:parts|PARTS\\.|PARTS3D
+scripts/glass.js | a glass button, pill, tile or word in a film, poster or hero picture: a real block that bends what is behind it | page:glass|GLASS\\(
+scripts/lettering.py | something is matched or copied, or words look stuck on the picture: nearest font, edge softness, glow, grain |
 scripts/kinetic.js | a sentence, a list or the last word carries a scene, page made by hand | page:kinetic
 skill:cinetic-studio | many scenes: where the eye goes from one to the next |"""
 JOBS = {
@@ -141,6 +144,9 @@ scripts/music.py | the user gave music |
 references/video-by-hand.md | always: "Words and music" |
 references/designs.md | the look is not fixed by the user: always, before any still or storyboard |
 scripts/designs.py | options are shown: draws the designs of the book with their own lines |
+scripts/parts.py | a film or picture drawn by code: words that stand in space, a leading point, pale living ground, one thing becoming the next, letter walls, short joins. `list`, `show`, then `code NAME` before drawing it by hand | page:parts|PARTS\\.|PARTS3D
+scripts/glass.js | a glass button, pill, tile or word in a film, poster or hero picture: a real block that bends what is behind it | page:glass|GLASS\\(
+scripts/lettering.py | something is matched or copied, or words look stuck on the picture: nearest font, edge softness, glow, grain |
 scripts/kinetic.js | always | page:kinetic
 scripts/music.py | there is a song |
 scripts/words.py | words are spoken or sung: when does each one come | words\\.json

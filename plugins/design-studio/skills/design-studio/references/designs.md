@@ -1,6 +1,6 @@
 # The design book
 
-29 whole designs for films without a talking person, taken from films a user collected and loved, looked at frame by frame. **Options come from here first, not out of your head.** A user sent about 50 reels as examples, was then shown three designs made up on the spot, and refused them: "Why did I give you the references?" An idea of your own may stand beside the book's, named as your own, never instead of it.
+34 whole designs for films without a talking person, taken from films a user collected and loved, looked at frame by frame. **Options come from here first, not out of your head.** A user sent about 50 reels as examples, was then shown three designs made up on the spot, and refused them: "Why did I give you the references?" An idea of your own may stand beside the book's, named as your own, never instead of it.
 
 ## Use it
 
@@ -15,7 +15,7 @@ The stills are a promise about the look, not finished film scenes: build richer 
 
 ## The designs
 
-*Move* = the signature, what the viewer remembers. *Join* = how one scene becomes the next. *With* = what builds it. "Engine" is `motion-design/` (`gl3d.js`), "glow" `scripts/glow.js`, "kinetic" `scripts/kinetic.js`, "joins" `scripts/joins.js`.
+*Move* = the signature, what the viewer remembers. *Join* = how one scene becomes the next. *With* = what builds it. "Engine" is `motion-design/` (`gl3d.js`), "glow" `scripts/glow.js`, "kinetic" `scripts/kinetic.js`, "joins" `scripts/joins.js`, "parts" `scripts/parts.py` (working code by name).
 
 ### Words lead
 
@@ -32,6 +32,8 @@ The stills are a promise about the look, not finished film scenes: build richer 
 | **archive** | history, big ideas, a brand's belief | Quiet page with an old photo, then ONE word fills everything on red, cut by hand | Hard change on the hit, silence before it | `pictures.py`, glow | Red more than two or three times |
 | **things** | wit, objects, food, tools | A letter or word turns out to be a thing that means it: a tin is "can", a wheel the o | The thing rolls or falls into the next word | `objects.md`, engine | A picture beside the word instead of in it |
 | **measure** | precision, watches, architecture | Hair lines and circles fit themselves to each new word | Lines run on, only the word changes | glow | Fine lines vanish on a phone: 1.5 px at least on 1080 |
+| **standing** | energy, youth, jokes, launches with a voice | Each word stands in the room on its own four corners (tilt 2-19 degrees, a solid side of 6-10 px, no glow); colour runs through its letters | Squares in the film's colours cover the picture in 6 frames; the word falls apart into the same squares | parts `standing`, `crumble`, `squares`, `sprite` | Every word tilted the same way. One basic shape (the square) must make figure, room and join |
+| **room** | anger, pressure, a claim that surrounds you | Walls and ceiling are the sentence; the camera goes in | A letter wall swings past and is the next scene's ground | parts `room`, `pinch`, `wall` | More than 5-6 letters on a wall. A second colour beside the red |
 
 ### A voice explains
 
@@ -40,13 +42,15 @@ The stills are a promise about the look, not finished film scenes: build richer 
 | **line** | how something works, science, psychology | One bright point with one glowing line draws each idea, and undraws it into the next | The line never ends: clock hand becomes road, road becomes curve | glow (draw the path by hand) | Two objects at once. Small caption stays at one height all film |
 | **threads** | several steps or features | A line of light comes from the edge and the phrase begins where it ends | Lines gather in a point, the next bundle leaves from there | glow `light`, `path` | The glow on the floor must breathe, not flicker |
 | **pages** | a brand with an argument | Plain word plus one italic word; pages turn like a card index until one opens into a landscape | We go into the page | engine | Italic on more than one or two words |
-| **ember** | tech, courage, night | A small burning ball leads: it underlines, becomes the full stop, the cursor, the button | The ball hits the next thing and lights it | engine, glow | Glow under every scene: let it go out once |
+| **ember** | tech, courage, night | A small burning ball leads: it underlines, becomes the full stop, the cursor, the button | The ball hits the next thing and lights it | parts `leader`, `silk`, `curve`; glow | Glow under every scene: let it go out once. The point hops in .255 s on a curve, the word dips and is back after .155 s, yellow to white in .3 s |
 | **stage** | a story told by someone, a turn | Letters come one by one, swell and glow; loose rings and stars point at the word | Everything melts, sharp within .35 s | glow, `glow.md` | Hard edges anywhere |
 | **theatre** | essays on film, culture, methods | Black and white wall of pictures, one lights up; a yellow line joins the ideas | Camera goes into the lit picture | engine, `pictures.py` | Yellow twice in one scene |
 | **curve** | big claims, portraits | The sentence swims round the figure on a curve, in front and behind | The curve straightens into the next line | glow `path` | Words crossing the face |
 | **desktop** | teaching, nostalgia | An old window in a meadow: each lesson plays inside, very simply | Title bar changes, the thing in the window stays and gets the next task | joins, `panels.py` | Real brands' marks and wallpapers: draw your own |
 | **flower** | beauty, health, calm voices | One hue from white to near black, one living motif grows through every scene | Petals close over the picture and open on the next | glow, `craft.md` (one motif) | A second motif |
 | **lamp** | value, money, a single thing | One lamp cone, the thing sits in it. One word turns from grey to the accent when the meaning turns | The lamp goes out and on | engine, glow | Lime on black is worn out: take the thing's own colour |
+| **pale** | software, health, calm explanations | The ground moves like slow light, a band of light runs through the resting word, lists turn like a wheel with one sharp line | The word goes out of focus and the next stands in its place; one dark scene in the middle | parts `sweep`, `wheel`, `picked`, `planet` | White on white: the word needs a strong blue or near black |
+| **carrier** | apps, search, anything with one clear action | One mark is line, dot, caret and frame in turn; pictures rise out of it and sink back | The mark itself. Write the hand-over table first (`craft.md`) | parts `carrier`, `fan`, `search` | A second thing moving while the mark changes |
 
 ### A product or brand
 
@@ -60,6 +64,7 @@ The stills are a promise about the look, not finished film scenes: build richer 
 | **wall** | photos, ideas, shops | A small search field, then the wall rushes past and one picture is taken out | The picture taken out is the next scene | engine `field` | Fewer than twelve different pictures |
 | **widget** | apps, health, music | One black tile changes size and content without ever leaving | The tile itself: it stretches into the next | joins `morph` | Two tiles moving at once |
 | **dots** | AI, data, sound | Little lamps form letters, then a wave, then a figure | The dots regroup | glow | More than one word at a time |
+| **desk** | software, tools, services without a picture | A real lens: one glossy thing sharp, all else soft; coloured shadows, never black | The sharp thing changes: pointer, then pen, then paper; black bars close in for one click | `scripts/parts3d.js` (slow: hero shots only) | Everything sharp: then it is a cheap render |
 
 "Talk" designs for a person on camera are the 13 looks (`video-looks.md`); `lamp`, `stage`, `curve`, `theatre` and `flower` also work with a cut-out person.
 
@@ -72,4 +77,4 @@ The stills are a promise about the look, not finished film scenes: build richer 
 
 ## Not proved
 
-Each still was drawn from a few frames and checked for reading, **not against the original: they are sketches of a style, not copies.** A design becomes proved when its film went through `xray.py`, a moving test was compared with `--against`, and the user approved it. Then its row gets the measured values (glow, edge, frames of blur, time between letters). **Only `stage` (and its green sister) has been built as a whole film that a user approved.** Say so when they pick another, make the short moving test first, and write what you learn into its row.
+Each still was drawn from a few frames and checked for reading, **not against the original: they are sketches of a style, not copies.** A design becomes proved when its film went through `xray.py`, a moving test was compared with `--against`, and the user approved it. Then its row gets the measured values (glow, edge, frames of blur, time between letters). `standing`, `room`, `pale`, `carrier`, `desk` and `ember` were rebuilt still by still beside their originals: their looks are measured, a whole moving film is not. **Only `stage` (and its green sister) has been built as a whole film that a user approved.** Say so when they pick another, make the short moving test first, and write what you learn into its row.

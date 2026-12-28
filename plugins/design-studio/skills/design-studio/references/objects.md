@@ -94,13 +94,17 @@ When the line is about a message, order, search, price, growth, list, place, yea
 ## Extra pictures and clips (b-roll): never fill a gap with what is lying around
 
 1. **Before building, one line for every place that needs a picture**: what is being said there, and what must therefore be seen. "Three people watching" is three people.
-2. **Search for exactly that.** First the user's own files, then `scripts/pictures.py`. When its daily searches are used up: Flickr with the licence filter (CC BY or public domain), Unsplash or Pexels for photos, Mixkit or Pexels for clips. Ask before downloading, and write every source and licence into `credits.txt`.
-3. **The person who speaks is never the stand-in** for a guest, a customer, a comment or a figure in the story. They stay in their own place.
-4. **One face is one person.** The same face never appears as two different people; look at all small pictures side by side.
-5. **What is named is what is seen.** Under the name of a film, place or thing stands exactly that, or the name goes. No lookalike, and no altered photo of a real person: show what belongs to them instead (the suit, the car, the poster, the object).
-6. A moving clip is better than a still in a card that stands longer than a second. Give them all the light and colour of the film.
-7. Nothing fits: leave the place out or ask. **Never put something else in silently.** Say it with the film, not after the user finds it.
-8. Before showing: one sheet of every picture in the film. Who is that, and why is it here?
+2. **Ask once where pictures come from**, when the work needs any: **their own, Pinterest, or copyright-free**. They choose, you follow it for the whole job. Drawing the person, food or place instead is not one of the choices, unless they want an illustrated look.
+   - *Their own:* ask for the files, and say which ones are needed ("a face from the side, three thumbnails").
+   - *Pinterest:* find the pictures in the browser, show them on one sheet with their links, download the ones they pick. Say once, in one line, that the makers still own them, which matters in paid adverts; then it is their decision.
+   - *Copyright-free:* `scripts/pictures.py`, then the places in step 3.
+3. **Search for exactly what the line says.** When the daily searches of `scripts/pictures.py` are used up: Flickr with the licence filter (CC BY or public domain), Unsplash or Pexels for photos, Mixkit or Pexels for clips. Ask before downloading, and write every source and licence into `credits.txt`.
+4. **The person who speaks is never the stand-in** for a guest, a customer, a comment or a figure in the story. They stay in their own place.
+5. **One face is one person.** The same face never appears as two different people; look at all small pictures side by side.
+6. **What is named is what is seen.** Under the name of a film, place or thing stands exactly that, or the name goes. No lookalike, and no altered photo of a real person: show what belongs to them instead (the suit, the car, the poster, the object).
+7. A moving clip is better than a still in a card that stands longer than a second. Give them all the light and colour of the film.
+8. Nothing fits: leave the place out or ask. **Never put something else in silently.** Say it with the film, not after the user finds it.
+9. Before showing: one sheet of every picture in the film. Who is that, and why is it here?
 
 ## Honest limits
 

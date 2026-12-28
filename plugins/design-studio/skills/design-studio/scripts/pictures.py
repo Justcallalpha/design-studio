@@ -8,7 +8,7 @@
 
 Without --from it asks Openverse: the best photos of everything, but only 10 searches a day for each internet connection, sounds included. So think of good words first, and use nature or space when they fit.
 Public domain (CC0 or expired rights): free for paid work too, no account. At NASA a few pictures belong to someone named beside them: read the page in credits.txt. LOOK at the sheet first and choose by the picture: titles are sometimes wrong (two of twenty "honey bees" were hoverflies), which matters when the work teaches something.
-The user's own pictures always come first. Not for products, logos or named people of today: public domain says nothing about their marks or their faces."""
+Which source is the user's choice: their own, Pinterest, or these. Not for products, logos or named people of today: public domain says nothing about their marks or their faces."""
 import argparse, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

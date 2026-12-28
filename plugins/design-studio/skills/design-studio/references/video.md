@@ -42,7 +42,7 @@ A raw clip is material, not a duty. For every line ask what makes it hardest to 
 | Only a topic | **Ask for something that really happened to them** ("When did this last go wrong for you? What did you see, hear, do?"). An idea out of your head is the one everybody gets. Only if they have none: three ideas, two lines each: who, what goes wrong, what turns |
 | Nothing ("make me a video") | One question: "What should someone feel or do after it?" with your best guess |
 
-**How it looks:** options come from the design book, `designs.md`: 29 whole designs, drawn with the user's own lines by `scripts/designs.py`. Not three ideas of your own.
+**How it looks:** options come from the design book, `designs.md`: 34 whole designs, drawn with the user's own lines by `scripts/designs.py`. Not three ideas of your own.
 
 **Who carries a film without a clip:** 3D objects that move with the words, from the motion engine or `things.js`. A character that acts and speaks only when they ask for one (`character.md`).
 

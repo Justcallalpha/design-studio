@@ -37,6 +37,8 @@ A song, a voice or a script, no person. From 16 such films (3-69 s), taken apart
 
 `scripts/kinetic.js`: copy it into the project, call it after the fonts are ready (`document.fonts.ready`); the top of the file shows every call. All of it stands on the paused timeline.
 
+Ready to copy, each with working code: `python scripts/parts.py show sheet.jpg`, then `code NAME`. Look there before you draw a word, a light or a join yourself.
+
 **3. Build it like music.** Small and alone at the start; it grows; just before the end nearly nothing; then the largest word (`K.slam`) on the strongest beat, and a hold. A film that is full from the first second has nowhere to go.
 
 **4. What makes it look made by hand**

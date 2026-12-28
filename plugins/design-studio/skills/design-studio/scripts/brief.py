@@ -14,6 +14,8 @@ FEEL = "What should it feel like (calm, bold, playful, warm, premium ...), or wh
 SOUND = "Sound: whose voice, is there music of yours, and few or many sound effects?"
 KIND = "What should be on the screen besides that: only words and pictures, 3D Objects, Flying Screens, a Talking Object, or Cinema Mode? (names: references/kinds-of-3d.md)"
 MUST = "What must be in it, word for word (names, prices, dates, logo), and what must not?"
+PICS = "Pictures (people, places, food, small ones on cards and screens too): your own, from Pinterest, or copyright-free ones? None needed: say so."
+PICTURED = ("site", "poster", "social", "slides", "talk", "clips", "shop", "voice", "words", "product", "copy")   # asked beside the five
 # at most five each; every one changes the design. Nothing here asks for fonts, effects or techniques: that is our work, and stills show it better.
 ASK = {
 "site": ["Whose is it, and who will visit it?", "What is the one thing a visitor should do (buy, book, call, read, sign up, use it every day)?", FEEL, "What do you have already: logo, colours, photos, texts, an old site?", "Which pages or functions does it need, and should it stay quiet or be a show (movement, 3D)?"],
@@ -36,15 +38,16 @@ EMPTY = re.compile(r"^(\?+|-+|n/?a|none given|unknown|tbd|todo|later|not asked|n
 def questions(job, had=""):
     print(f"\nASK FIRST ({job}). One message, before any still, sketch or page:")
     for i, q in enumerate([q for q in ASK[job] if q not in had], 1): print(f"  {i}. {q}")
+    if job in PICTURED and PICS not in had: print(f"  + {PICS}")
     print("""  How: read their files, links and me.md first and leave out what those answer. Put each question in their words and for their subject, with your guess behind it,
-  so that "go" is enough. Never more than five, never twice.
+  so that "go" is enough. Never more than five and the one about pictures, never twice.
   Two kinds of work at once: still five in all, the ones that change most; put your guesses for the rest under them in two lines, so their "go" covers those too.
   They said "3D" without a kind: show assets/kinds-of-3d.jpg and ask which. Then stop and wait.
   "Just do it", or one small change to finished work: ask nothing, write "free" and decide.""")
 def start(job, folder):
     os.makedirs(folder, exist_ok=True); p = os.path.join(folder, "brief.txt")
     had = open(p, encoding="utf-8-sig").read() if os.path.isfile(p) else "Asked before the work.   [x] question | answer | said, me, go or free\nTheir words: \n"
-    new = [q for q in ASK[job] if q not in had]
+    new = [q for q in ASK[job] + [PICS] * (job in PICTURED) if q not in had]
     if new: open(p, "w", encoding="utf-8").write(had.rstrip("\n") + f"\n# {job}\n" + "".join(f"[ ] {q} | | \n" for q in new))
     questions(job, had)
 def faults(folder):
@@ -54,7 +57,7 @@ def faults(folder):
     text = open(p, encoding="utf-8-sig").read(); bad = []; words = re.search(r"^Their words:[ \t]*(.*)$", text, re.M)
     if not words or len(re.sub(r"\W", "", words[1])) < 2: bad.append('"Their words:" is empty: what did they answer?')
     jobs = [l[2:].strip() for l in text.splitlines() if l.startswith("# ") and l[2:].strip() in ASK]; bad += [] if jobs else ["no kind of job is named"]
-    for q in dict.fromkeys(q for j in jobs for q in ASK[j]):
+    for q in dict.fromkeys([q for j in jobs for q in ASK[j]] + [PICS] * (PICS in text)):
         l = next((l for l in text.splitlines() if q in l), None)
         if l is None: bad.append(f"its line is gone: {q}"); continue
         parts = [x.strip() for x in l.split(q, 1)[1].strip().strip("|").rsplit("|", 1)]; a, src = parts if len(parts) == 2 else (parts[0], "")

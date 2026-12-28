@@ -23,11 +23,42 @@ A word belongs to the place, not to the screen. Choose by meaning, and change th
 
 The head covers 15-30 % of a word behind it, never more than a third. **When a word lands:** aim at the spoken word or just before it; good films reach 0.25 s after (M); from 0.3 s it is a fault. Hair, hands and shoulders in front of letters are what make it look filmed. Curved text is never closer to the face than a hand's width and always reads left to right.
 
+**A word that stands in the room is not turned text.** It has its own four corners (2-19 degrees of tilt, another for each word), a slight bend and the light of the room; a solid side (6-10 px at 720) only when the style is solid. It is dimmed or blurred by distance like everything else there. Three depths in one shot (word behind, person, word in front) look expensive and cost little. Code: `scripts/parts.py code standing`, `wall`, `room`, `ribbon`.
+
+## Why letters look stuck on
+
+(53 stills rebuilt beside their originals: ours had the right place and colour and still looked like stickers. These were the reasons, most frequent first.)
+- **The font is chosen by its telling letters** (t, f, a, e, g, y, the dot, the comma) at three times the size, never by its general air, and **never pressed into a box**: more than 7 % wider or narrower means another font or its own narrow or wide cut. Fit by size and spacing. Fonts with an optical size hold two designs: for big words the large cut (Inter at 32, Bricolage at 96). Nothing fits a loud square word: draw its letters.
+- **Glow, outline, shadow, solid side: each is off until you can say why it is there.** Added by habit they are the first sign of a cheap edit. Write one line per word: side, shadow, glow, rim, yes or no, how many px.
+- **A letter is as soft as the things at its distance.** Drawn at double size, shrunk once, then blurred to match: 2-3 px from ground to full for the sharp one, 8-20 px for those behind or in front. One word may go from sharp to soft along its length. One razor-sharp letter in a soft picture gives everything away.
+- **Order:** ground, light, dust, grain, glass, letters, the one thing in front. No haze, vignette or grain over the letters by accident; grain only as strong as the footage has it, often none.
+- **One light over the whole word**, not a gradient that starts again in every letter. The side nearer the lamp is lighter, the shadow has the colour of the ground and lies away from the lamp.
+- **Nothing real is even.** A rim, a streak, a trail, a pen line gets its strength from the lamp and its thickness from the form: thin here, gone there, bright in one place.
+
+Copying or matching something: `scripts/lettering.py font` finds the nearest font, `lettering.py blend` measures edge, glow, weight and grain in both pictures. Look at every word at 2-3 times the size **beside** the other; a small overview hides all of this.
+
+## Glass and shine
+
+Glass is seen by what it does to the things behind it. An even fill with an even white outline is a sticker.
+- **Something must be behind it.** On an empty ground glass is dull: give it edges and colours to bend.
+- **A solid piece** (button, pill, tile, word): `scripts/glass.js` sends light through a real block: bent background, lit edge toward the lamp, deep underside, letters inside with a side. Example: `parts.py code glass`. Websites: `Kit.glass()`.
+- **A thin pane seen from the front**: the picture behind it blurred and 4-7 % larger, a little darker or lighter, the border zone 10-14 px paler, the rim 1-2 px and only visible near the lamp.
+- **Plastic, chrome, lacquer** mirror a room: one set of soft windows for all objects in the shot. Without it they are painted balls.
+
+## One world, one hand-over
+
+(Nine admired films, rebuilt still by still.)
+- **One basic shape builds everything**: the square is figure, floor, letters and join; or the dot; or the line. That holds a film together better than a shared colour.
+- **One thing travels through the whole film** and becomes the next thing: line, dot, caret, frame. Before building, write the table: from, to, frames, how it moves. Arriving things slow down at the end, leaving things speed up, one thing that only changes does both.
+- **Hide every exchange** under the fastest frame, a flash, a blur or the moving thing itself.
+- **One change at a time** when several pictures or panels are on screen.
+- One thing is sharp. The rest is softer the further it is from it, in pale and in dark films.
+
 ## Soft, so that everything melts together
 
 One choice, not the rule for every film. It suits emotion, beauty, stories, premium and night; print, comic, sport, technical and paper styles are clean or hard on purpose and then have **no glow**. The rule behind it holds always: everything on screen shares one material, and soft letters beside hard boxes look cheap. Ready to use: `scripts/glow.js`; a whole film built this way: `glow.md`.
 
-- **Letters give off light**: a faint wide glow in their own colour, a little brighter where the light passes. Never a hard shadow or a thick outline.
+- **At most one or two words give off light**, the ones the light belongs to: wide and faint, on the ground around them, not as an outline. The others have soft edges and no glow. Never a hard shadow or a thick outline.
 - **A line of light** is several strokes on each other: very wide and blurred, middle, thin and bright. It tapers at its ends and runs through the words, in front of some letters and behind others.
 - **Nothing starts or stops dead.** A letter arrives blurred, turned and small, and becomes sharp as it settles on a spring; it leaves the same way.
 - **Scenes flow**: the old one goes out of focus in its last 4-6 frames, the new one arrives out of focus and moving in the same direction, clear after 6-10 frames.
@@ -110,7 +141,7 @@ Shot `eyes`: the room goes dark, everything falls away, the camera jumps to the 
 
 - The cut falls on the first word of the new thought (M, 327 cuts: the middle value is exactly on a word's start, half within .09 s). In the small pause before it is just as good. Never on the last syllable.
 - Something always carries over it: the direction of the movement, an object, a colour, a line running on, or the person staying while the world changes round them.
-- A flash of white (1 to 4 frames, falling back in .2 s) means "new chapter". Two in a film at most.
+- A flash of white (1 to 4 frames, falling back in .2 s) means "new chapter". Two in a film at most. Only in fast talking films may a few single words get their own 1-4 frames (light leak, printed dots, negative, white cut-out: `parts.py code joins`), brightest one frame before the word, each kind once.
 - World changes alternate: dark, pale, coloured. Neighbours of one brightness melt together.
 - Fast, fast, fast, **hold**. After three quick shots one of two seconds or longer, with less in it. That is where the point goes.
 

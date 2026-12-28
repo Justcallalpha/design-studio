@@ -51,7 +51,7 @@ Then, in this order:
 5. **Build theirs with our tools**: the kind of film decides the JOB (`SKILL.md`, table). Before that say in three lines what makes it good and what you would leave out. Ask what theirs is about. Take over the way it is made, never the words, marks, music or people.
 
 **"Exactly like this one", for themselves:** then it is a copy, not something similar.
-- The fixed order above, all five steps. The font is found by the proportions of its letters. Never judge from memory.
+- The fixed order above, all five steps. The font is found by the proportions of its letters (`scripts/lettering.py font`), how the letters sit in the picture by measuring (`lettering.py blend`), glass and shine with `scripts/glass.js` (`craft.md`, "Why letters look stuck on"). Compare full size, one moment at a time, theirs beside yours: small tiles side by side hide every fault. Never judge from memory.
 - What you change (another picture, a corrected word, a blurred face) you say at once, not when they find it. Someone else's film stays private; made public it needs the maker's yes.
 
 `reverse-engineer-reel`, when installed, adds one thing: the exact time of each caption change in a chosen band of the picture (`region_changes.py`). Not for the cuts (it counts blur and flashes too), and its paid sound and video services are never needed. `reanimate` rebuilds a movement exactly.
