@@ -74,13 +74,13 @@ Plan it before drawing: write under each sentence loud, quiet or silent.
 
 ## Shots worth building
 
-Taken from edits that work, measured frame by frame.
+Taken from edits that work, measured frame by frame. They are ideas: colour, font and size become those of the film you make.
 
 | Shot | How |
 | --- | --- |
 | Hit word behind the head | World, then huge condensed word 60-86% of the width, then the cutout in front. The word still reads (`craft.md`). Put `data-layout-allow-occlusion` on the cutout so `check` accepts it |
 | Room of letters | The word stretched along the left wall, right wall and ceiling in perspective, person in the middle, slow push in |
-| Silhouette | Cutout at `brightness(0)` on a flat paper or red ground, one line of type. One per film |
+| Silhouette | Cutout at `brightness(0)` on one flat colour that suits the film, one line of type. One per film |
 | Card fan | 5-14 cards spring out in an arc from behind the shoulders, each carrying something real |
 | Words on a curve | Linking words follow an arc round the person, one per spoken word |
 | Subtitle to scene | The spoken word becomes the next set: it grows until its letter is the new background |
@@ -89,6 +89,19 @@ Taken from edits that work, measured frame by frame.
 | Phone or panel behind | A soft glass card behind the person holds the headline; one small chip breaks its edge |
 | Strike-through | The old word is struck out by hand and the new one replaces it |
 | Extreme empty | After two busy shots: one word, black, half a second |
+| Solid word on the wall | Condensed letters with lit sides on the wall behind the person, about 67 % wide, one lamp over the whole word, one letter a frame. It cracks when the meaning breaks. A small thin helper word sits on its top edge (`parts.py code wall`) |
+| Cards round the body | Real pictures or thumbnails in a ring at the waist: back cards, person, front cards. Says "many" and leaves the face free (`parts.py code ring`) |
+| Paper face | The face cut into pieces (eye, eye, mouth), a clean cut edge about 5 px wide, soft shadow, on a quiet ground with a huge blurred word behind. Only the user's own photo or one they chose |
+| Huge profile, tiny people | A face in profile fills one edge, three or four whole figures stand small on the other side, the words between them. A pale rest after dark shots |
+| Words from blocks | The word builds itself out of small squares of its own colour in .3-.6 s, a few stray ones vanish (`parts.py code built`) |
+
+**Three whole films with one person**, as starting points (seen in admired edits, rebuilt as stills; no full film made yet):
+
+| Film | Suits | How it holds together |
+| --- | --- | --- |
+| **On the set** | business, a story of quitting and starting | The same words at three depths: on the wall, in front, on the chest or the road. World changes hide under a light streak of 3-7 frames, brightest one frame before the next word |
+| **A material for each line** | creative work, "everyone does the same" | Every sentence has its own stuff: cards, paper, glass folders, tiny people. One accent colour and one person carry it all. Joins of 2-4 frames (`parts.py code joins`) |
+| **Four looks at once** | designers, "same words, other style" | A 2×2 wall, the same seated person, thin line over a heavy word (3:1 to 6:1), one accent each. Something lands in one corner at a time, never in all; it loops instead of growing to one ad |
 
 **Four ads at once** (a 2×2 wall): build each ad as its own scene with its own idea, camera, colour world and type, and the same product or person recognisable in all four. Start them together, but land the hits at different moments so there is always one thing arriving. About two thirds of the way through, let all four hit on one beat and let that hit start the ending: one ad grows to the full frame. Every headline finishes at least 1 s before it. Small round logo on the centre crossing. Keep every ad's text big enough to read at half size. Render each alone first, then the wall. 3D panels: render to frames, then a clip; the ad that takes over at full size. Take a still that turns into a clip from the clip's own first frame, or the colour jumps.
 

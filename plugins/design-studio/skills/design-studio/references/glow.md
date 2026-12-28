@@ -15,11 +15,11 @@ Tool: `scripts/glow.js` draws all of this on a canvas (letters, line of light, r
 
 ## Letters that hold the eye
 
-- **One word is the picture, the others help.** It is 14-23 % of the width high (100-166 on 720), the helpers a third of that. Three sizes on one screen, not more.
+- **When one word is the picture, the others help** (not every scene has one). It is 14-23 % of the width high (100-166 on 720), the helpers a third of that. Three sizes on one screen, not more.
 - **One family, four weights**, tight letters (space -4 to -5 % of the size). The helper sits in a small filled label in the film's colour, or thin above it, near enough to touch. The block reads as one shape.
 - **Letters come one after the other, .035-.07 s apart**, from small, turned and out of focus. Then a swell runs through the word: each letter grows to 1.27-1.36 for a moment and settles. That wave is what pulls the eye.
 - **Not the same way twice in a row.** Swell for the word of the scene, drop, swing, a run along a curve, one word replacing another on the same spot for quick speech ("I'll - show - you - exactly").
-- **If this film glows at all** (many should not): in its own colour, wide and faint, **deeper in colour the further out** (white, cream, yellow, orange, brown, black; one pale colour fading out looks like fog; `PARTS.dot.RAMP` has the measured steps), stronger where the accent shines from inside the word. **The accent light belongs to one idea** (here green = the change) and comes only where that idea is spoken: at the turn and at the end. The end then answers the turn.
+- **If this film glows at all** (many should not): in its own colour, wide and faint, **deeper in colour the further out**, whatever the colour is (a warm example: white, cream, yellow, orange, brown, black, measured in `PARTS.dot.RAMP`; a blue one goes white, pale blue, blue, navy, black; one pale colour fading out looks like fog), stronger where the accent shines from inside the word. **The accent light belongs to one idea** (in that film: the change) and comes only where that idea is spoken: at the turn and at the end. The end then answers the turn.
 - **Words on pictures**: draw them last, with a soft dark patch of the room's colour behind them. Pages that fly past the lens cover every word drawn before them.
 - The word lands on the voice, never after it. Its size follows its meaning, not its length.
 

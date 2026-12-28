@@ -1,4 +1,4 @@
-/* One working example for each group in parts.js, on a 1280 x 720 canvas. `parts.py code NAME` prints one: copy it, put your own words, colours and times in. t = seconds. */
+/* One working example for each group in parts.js, on a 1280 x 720 canvas. `parts.py code NAME` prints one: copy it, put your own words, colours, fonts and times in: the ones here are only examples. t = seconds. */
 const EX = {
 standing: {say: "Words that stand in space: own tilt, bend and a solid side; the letters arrive in a wave of colour", draw(c, t = .42) { const P = PARTS.stand, f = {font: "Inter Tight", weight: 900};
   bg(c, "#ff7a1a", "#3a0d02");

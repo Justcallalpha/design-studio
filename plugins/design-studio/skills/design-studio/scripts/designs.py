@@ -40,6 +40,7 @@ t.querySelectorAll("[data-fit]").forEach(e=>{{e.style.fontSize="100px";const w=e
         from PIL import Image
         Image.open(png).convert("RGB").save(out, quality=90)
     print(f"{out}: {', '.join(names)}. Look at it before you send it: every word readable, nothing cut off that should not be. Letters look like Times or Arial: the fonts did not load (no internet).")
+    print("Tell them: these are ideas. Colour, font and pictures become theirs; the one they choose is shown again in their colours.")
 if __name__ == "__main__":
     a = sys.argv[1:]; B = book(); opt = lambda k: (a.pop(a.index(k) + 1), a.remove(k))[0] if k in a else ""
     if len(a) > 0 and a[0] == "list":

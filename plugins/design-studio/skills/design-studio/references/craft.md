@@ -1,6 +1,6 @@
 # Words, camera, cuts and sound together
 
-**(M)** = measured in 40 finished films. The rest was seen. Technique only: never copy anyone's words, mark or pictures. These films are quick and made for a feed; for a calm film read the table "choose the pace" in `video.md` first.
+**(M)** = measured in 40 finished films. The rest was seen. Technique only: never copy anyone's words, mark or pictures. **Numbers and colours here show what worked in those films; start there, then change them for this one.** Only what a viewer would notice as a fault (late words, unreadable type, trembling, covered faces) is fixed. These films are quick and made for a feed; for a calm film read the table "choose the pace" in `video.md` first.
 
 The main thing: **voice, word, camera and sound are one event.** The word appears as it is spoken, the camera is already moving toward it, one small sound lands with it. When one of the four comes alone, it feels cheap.
 
@@ -105,9 +105,9 @@ Shot `eyes`: the room goes dark, everything falls away, the camera jumps to the 
 - **Two voices in one phrase**: the hit word heavy and very large, the words around it small and light or in italic or script. Large to small is 4:1 or more. 2:1 looks like a mistake.
 - Small words sit **in the gaps of the big one**: top left before it, bottom right after it. Together they form one shape, tight, almost touching.
 - Tight letters, tight lines (line height .85 to .95 for big caps).
-- **Colour on one word only**, the one with the meaning. White or black for the rest.
+- **Colour on one word** is the safe start: the one with the meaning, the rest in one quiet colour that reads well on the ground. More colours are fine when colour itself is the idea.
 - One family of forms for the film: condensed caps with script, or grotesque with italic serif, or pixel with a marker. A new pair in every shot looks like a template pack.
-- Dark film: soft light from the letters. Pale film: black letters, hardly any shadow. Never outline plus shadow plus glow.
+- Dark film: light letters. Pale film: dark letters, hardly any shadow. Never outline plus shadow plus glow.
 
 ## What is written
 

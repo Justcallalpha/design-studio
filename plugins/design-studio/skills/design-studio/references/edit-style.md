@@ -62,7 +62,7 @@ Seconds are for the entrance. Layers: background, type, `cut.webm` on top. Sound
 ## Type
 
 - **Hit:** extra-condensed heavy caps, one word, accent, thin light edge, dark extruded shadow.
-- **Voice:** rounded or geometric sans, bold on curves, light for captions, white.
+- **Voice:** rounded or geometric sans, bold on curves, light for captions, in the quiet colour of the film.
 - **Feeling:** script or italic serif for one or two words.
 - Three voices at most, two in a shot, one accent word in a phrase.
 - If a word behind the head no longer reads, move or stretch it.

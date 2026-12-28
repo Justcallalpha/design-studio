@@ -66,7 +66,7 @@ One reel was rebuilt over a day of complaints. These are the changes that really
 
 ## What may become a rule
 
-Not every sentence of theirs. Ask: did the film get better **because of it**, and would it help a film with another subject, colour and mood? Twice yes: write it here, general and short. Only this film: `look.txt`. Only this person's taste: `me.md`. An example they gave while thinking aloud is none of the three.
+Not every sentence of theirs. Ask: did the film get better **because of it**, and would it help a film with another subject, colour and mood? Twice yes: write it here, general and short, **without the colour, font or thing of the film it came from**. An example film is an idea; "red text" in it is never the lesson, "one word stands out clearly" may be. Only this film: `look.txt`. Only this person's taste: `me.md`. An example they gave while thinking aloud is none of the three.
 
 ## Do not touch the scripts for one film
 
@@ -93,7 +93,7 @@ The tools take care of much of this. Keep to it whenever you build or change som
 
 **Objects**
 - Only words that mean the thing itself call one ("key point" is no key). Nothing on it that was not said: no $ for rupees.
-- One thing for one idea; `check` counts. Its action repeats and is large enough for a phone. Always a soft glow behind it on black.
+- One thing for one idea; `check` counts. Its action repeats and is large enough for a phone. On a dark ground it needs something that lifts it off: light from one side, a lit edge, or a soft glow.
 - Small panels and their words stand together near the middle.
 
 **Person and picture**
