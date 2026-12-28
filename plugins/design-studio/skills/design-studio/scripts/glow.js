@@ -49,7 +49,7 @@ function GLOW(o) {
     melt(t) { const i = G.at(t), S = scenes[i], N = scenes[i + 1], soft = s => s[2]?.keep ? 0 : s[2]?.melt ?? 1, m = i && soft(S), n = N && soft(N); return Math.max(m ? 6 * m * (1 - oe(seg(t, S[0], S[0] + .35))) : 0, n ? 4.6 * n * seg(t, N[0] - .2, N[0]) ** 2 : 0); },
     scene(i) { const t = G.t, S = scenes[i], q = i && S[2]?.keep ? (t - S[0]) / .36 : 1, x = two.getContext("2d"); if (q < 1) { c.save(); scenes[i - 1][1](t, G); c.restore(); reset(x); x.clearRect(0, 0, PW, PH); x.drawImage(one, 0, 0); }
       S[1](t, G); if (q < 1) { c.save(); reset(c); c.globalAlpha = 1 - sm(cl(q)); c.drawImage(two, 0, 0); c.restore(); } },
-    frame(out, t) { const a = sum.getContext("2d"), x = tmp.getContext("2d"); reset(a); const home = G.at(t + 1e-6), last = home + 1 < scenes.length ? scenes[home + 1][0] - 1e-6 : 1e9;
+    frame(out, t) { const a = sum.getContext("2d"), x = tmp.getContext("2d"); reset(a); G.now = t; const home = G.at(t + 1e-6), last = home + 1 < scenes.length ? scenes[home + 1][0] - 1e-6 : 1e9;
       for (let i = 0; i < steps; i++) { G.t = Math.min(last, t + i / steps * shutter / fps); reset(c); c.clearRect(0, 0, PW, PH); c.setTransform(k, 0, 0, k, 0, 0); c.save(); G.scene(home); c.restore(); a.globalAlpha = 1 / (i + 1); a.filter = blur(G.melt(G.t)); a.drawImage(one, 0, 0); }
       reset(out); out.fillStyle = o.ground || "#000"; out.fillRect(0, 0, PW, PH); out.drawImage(sum, 0, 0);
       if (bloom) { reset(x); x.clearRect(0, 0, PW, PH); x.filter = `brightness(.8) contrast(1.7) blur(${15 * k}px)`; x.drawImage(sum, 0, 0); out.globalCompositeOperation = "screen"; out.globalAlpha = bloom; out.drawImage(tmp, 0, 0); }

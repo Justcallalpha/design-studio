@@ -51,6 +51,7 @@ Glass is seen by what it does to the things behind it. An even fill with an even
 - **One basic shape builds everything**: the square is figure, floor, letters and join; or the dot; or the line. That holds a film together better than a shared colour.
 - **One thing travels through the whole film** and becomes the next thing: line, dot, caret, frame. Before building, write the table: from, to, frames, how it moves. Arriving things slow down at the end, leaving things speed up, one thing that only changes does both.
 - **Hide every exchange** under the fastest frame, a flash, a blur or the moving thing itself.
+- Ready movements of this kind, and when not to use them: `moves.md`.
 - **One change at a time** when several pictures or panels are on screen.
 - One thing is sharp. The rest is softer the further it is from it, in pale and in dark films.
 

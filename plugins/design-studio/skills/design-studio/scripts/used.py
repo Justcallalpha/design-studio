@@ -36,6 +36,8 @@ content-skills/viral-hooks | the first line or title is ours to write or choose 
 content-skills/dumbify | something is taught or explained |
 content-skills/anti-ai-writing | we wrote text that people will read: last pass |"""
 HAND = """skill:gsap-timeline | a page made by hand moves with GSAP | \\.timeline\\(
+scripts/moves.js | something stays on screen while the rest changes: a dot that leads, a line that becomes a field, a card that turns, a flight through a letter. When and when not: `references/moves.md` | page:moves|M\\.(seed|lead|shelf|wire|turn|through|open)
+assets/flight.html | a film without footage that must hold attention: one unbroken flight through real pictures, led by one light. `references/moves.md` | gl3d.*glow|DOT=
 scripts/joins.js | scenes change into each other, page made by hand | page:joins|J\\.(swap|travel|dive|morph|land|follow|stage|drift)
 scripts/glow.js | a film drawn on a canvas by hand: glowing letters, line of light, soft joins | page:glow|GLOW
 scripts/parts.py | a film or picture drawn by code: words that stand in space, a leading point, pale living ground, one thing becoming the next, letter walls, short joins. `list`, `show`, then `code NAME` before drawing it by hand | page:parts|PARTS\\.|PARTS3D
@@ -152,6 +154,8 @@ scripts/music.py | there is a song |
 scripts/words.py | words are spoken or sung: when does each one come | words\\.json
 references/objects.md | a word is shown as a thing |
 motion-design/scripts/gl3d.js | cards or panels in space | page:gl3d|GL3D
+scripts/moves.js | something stays on screen while the rest changes: a dot that leads, a line that becomes a field, a card that turns, a flight through a letter. When and when not: `references/moves.md` | page:moves|M\\.(seed|lead|shelf|wire|turn|through|open)
+assets/flight.html | a film without footage that must hold attention: one unbroken flight through real pictures, led by one light. `references/moves.md` | gl3d.*glow|DOT=
 scripts/joins.js | scenes change into each other | page:joins|J\\.(swap|travel|dive|morph|land|follow|stage|drift)
 skill:cinetic-studio | many scenes: where the eye goes from one to the next |
 """ + TEXT + "\n" + FILM,

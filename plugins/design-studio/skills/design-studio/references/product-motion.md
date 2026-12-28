@@ -25,6 +25,7 @@ No footage, no person: the real interface, logo or product moves through space. 
 - **Every shot becomes the next.** Something in this shot (the round logo, a card, a button, a file) grows, flattens or turns until it *is* the next shot. No cross-fades. Before it grows it draws back a little. Let the growing shape fill with the next shot's colour first, then let the content settle in.
 - **One camera, one direction.** Quick at first, then slow for a long time. It never goes in and straight out again, never swings back, never speeds up in the middle. One curve for the whole move: two joined ones show a kink.
 - **The eye never searches.** What matters stands in the exact centre, also at the moment of change. The end card is centred by what is visible, not by the edges of the file, and stands still.
+- **Default: one unbroken flight through real pictures** (`moves.md`, `assets/flight.html`), never a bare word on a flat ground.
 - **Something always lives**, if only a slow drift. The end card is the exception.
 - **Slower than the first draft.** The first version is nearly always too fast to read.
 - **Swap things when they cannot be seen:** go round a card and change it while it stands edge-on.

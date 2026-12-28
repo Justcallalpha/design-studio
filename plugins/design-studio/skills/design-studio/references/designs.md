@@ -17,7 +17,7 @@ The stills are a promise about the look, not finished film scenes: build richer 
 
 ## The designs
 
-*Move* = the signature, what the viewer remembers. *Join* = how one scene becomes the next. *With* = what builds it. "Engine" is `motion-design/` (`gl3d.js`), "glow" `scripts/glow.js`, "kinetic" `scripts/kinetic.js`, "joins" `scripts/joins.js`, "parts" `scripts/parts.py` (working code by name).
+*Move* = the signature, what the viewer remembers. *Join* = how one scene becomes the next. *With* = what builds it. "Engine" is `motion-design/` (`gl3d.js`), "glow" `scripts/glow.js`, "kinetic" `scripts/kinetic.js`, "joins" `scripts/joins.js`, "moves" `scripts/moves.js`, "parts" `scripts/parts.py` (working code by name).
 
 ### Words lead
 
@@ -78,6 +78,7 @@ The stills are a promise about the look, not finished film scenes: build richer 
 - One accent, for one idea.
 
 **Why the good ones hold the eye** (all designs of the book laid beside the films they came from; use the reasons, not the looks):
+- How they move, and which movement suits which moment: `moves.md`.
 - **You want to see the end of it.** Something is begun and not finished: a line on its way, a word that still turns, a thing cut by the edge. The next moment finishes it and begins another.
 - **The eye never has to search.** The new thing appears where you were looking already.
 - **Where big and small stand together, they sit tight.** The small line touches the big word, they are one shape. Three lines with even gaps are a list.

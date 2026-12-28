@@ -1,0 +1,69 @@
+<!-- One unbroken flight, 16.4 s, upright. Guide: references/moves.md. Needs glow.js, gl3d.js, render.mjs, font.ttf and the pictures beside it. -->
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Inter;src:url(font.ttf);font-weight:100 900}body{margin:0;background:#000}</style><canvas id="c"></canvas>
+<script src="glow.js"></script><script src="gl3d.js"></script><script>
+const Q=new URLSearchParams(location.search),K=+(Q.get("scale")||1),W=720,H=1280,out=document.getElementById("c");out.width=W*K;out.height=H*K;
+let G,S3,T={},c;const HOT=[255,122,48],INK="#fbf3e4",FOV=38;
+// ---- FILL THIS. Never deliver these sample words. Pictures: upright 9:16, about 720 x 1280, the user's own; 16 is good, fewer repeat ----
+const PICTURES=["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg"];   // seen in the spiral, in the wall and at the end; the first one is taken out
+const TURNS=["1.jpg","2.jpg","3.jpg","4.jpg"];                                       // the taken card: first what it was, then what it turns into, three turns
+const HUE=[0,0,0,0];                                                                 // turn the colours of those four, in degrees
+const SAY={fly:["It starts","with one","small idea"],spiral:"say it many ways",pick:"pick the one that fits",turn:"change the words",wall:"and make all of it",word:"yours",end:"What will you make?"};   // word: needs an o
+const NAMES=Array.from({length:16},(_,i)=>PICTURES[i%PICTURES.length]),VAR=TURNS;
+// ---- also yours: HOT (the light), INK, the colours in gate(...), cam (path of the camera), DOT (path of the light) ----
+const PICK=16,HC=-5200,R=640,CARD=[360,640];           // the helix; card number PICK is the one that is taken out
+const Z1=HC+R+40;                                      // where the chosen card stands, later the wall
+const sm=x=>x*x*(3-2*x),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,seg=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,q)=>a+(b-a)*q,oe=x=>1-(1-x)**4,ease=(t,a,b)=>sm(seg(t,a,b));
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const mk=(w,h,f)=>{const q=document.createElement("canvas");q.width=w;q.height=h;f(q.getContext("2d"),w,h);return S3.texture(q)};
+const petals=(x,cx,cy,r,n=8)=>{x.beginPath();for(let a=0;a<n;a++){const v=(a+.5)/n*6.28318,p=r*.3,d=r-p;x.moveTo(cx+Math.cos(v)*d+p,cy+Math.sin(v)*d);x.arc(cx+Math.cos(v)*d,cy+Math.sin(v)*d,p,0,7)}x.moveTo(cx+r*.72,cy);x.arc(cx,cy,r*.72,0,7)};
+// a gate: a glowing flower rim with a hole to fly through
+const gate=(a,b,d)=>mk(1200,1200,(x)=>{const g=x.createLinearGradient(100,300,1100,900);g.addColorStop(0,a);g.addColorStop(.5,b);g.addColorStop(1,d);
+ x.filter="blur(26px)";petals(x,600,600,540);x.fillStyle=g;x.fill();x.filter="blur(5px)";petals(x,600,600,520);x.fillStyle=g;x.fill();x.globalCompositeOperation="destination-out";x.filter="blur(34px)";petals(x,600,600,462);x.fill();x.fill();x.filter="none"});
+const word=(s,size=300,color=INK)=>{const q=document.createElement("canvas").getContext("2d");q.font=`650 ${size}px Inter`;q.letterSpacing=-size*.035+"px";const w=Math.ceil(q.measureText(s).width)+80,h=Math.ceil(size*1.35);const t=mk(w,h,x=>{x.font=`650 ${size}px Inter`;x.letterSpacing=-size*.035+"px";const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,"#fffaf0");g.addColorStop(1,"#f3d9b4");x.fillStyle=color===INK?g:color;x.fillText(s,40,size*1.0)});return{t,w,h}};
+// index of the helix that stands in front: rushes in, brakes, then creeps on
+const u=t=>G.key([[1.7,3.2],[2.6,5.2],[3.7,8.2],[4.9,12],[6.1,15.55],[7.0,16.15],[10.2,17.6]],t)[0];
+const cam=t=>{const z=G.key([[0,1330],[.9,480],[1.7,-370],[2.5,-1400],[3.5,-3080],[6.3,-3270],[8.9,-3330],[10.6,Z1+2350],[12.4,Z1+2050],[13.05,Z1+500],[16.4,Z1-60]],t)[0],x=G.key([[0,-70],[1.2,60],[2.5,-40],[3.6,120],[6.2,0],[9,0],[10.8,420],[12.6,160],[13.1,0],[16.4,0]],t)[0],y=G.key([[0,30],[1.4,-50],[2.6,30],[3.6,200],[6.2,30],[9,30],[10.8,-160],[12.6,0],[16.4,0]],t)[0],roll=G.key([[0,-.03],[1.3,.05],[2.6,-.05],[4,.04],[6.2,0],[9,0],[10.8,-.17],[12.4,-.09],[13.1,0],[16.4,0]],t)[0];
+ return{eye:[x,y,z],target:[x*.25,y*.3,z-1000],up:[Math.sin(roll),Math.cos(roll),0],fov:FOV,fog:{near:1500,far:4300,color:[.02,.062,.055]}}};
+const FL=[[SAY.fly[0],100,-10,75,.25],[SAY.fly[1],-760,10,-70,.24],[SAY.fly[2],-1720,0,40,.215]];
+const GATES=[[-520,.9,0],[-1650,1.0,1],[-2700,1.15,2],[-3000,1.4,0]];
+// how far the chosen card has turned: three half turns, each fast in the middle, and it never quite stands still
+const TURN=[7.35,8.0,8.65],turned=t=>TURN.reduce((s,a)=>s+G.spring(cl(t-a,0,2),.72,9),0);
+const taps=[6.35];
+function world(t){const P=[],o=cam(t),wall=t>9.15,ez=o.eye[2];
+ if(t<4.2)FL.forEach(([s,z,x,y,k],i)=>{const q=T.w[i],d=ez-z;if(d<230||d>1620)return;const a=cl((1620-d)/380)*cl((d-230)/330);P.push({tex:q.t,w:q.w,h:q.h,pos:[x+18*Math.sin(t*1.7+i),y,z],rot:[0,(i%2?-.16:.16)*Math.min(1,d/900),0],scale:k,alpha:a})});
+ GATES.forEach(([z,k,j],i)=>{const d=ez-z;if(t>5||d<70)return;P.push({tex:T.g[j],w:1200,h:1200,pos:[0,0,z],rot:[0,0,t*(i%2?-.35:.3)+i],scale:k,alpha:cl((3300-d)/1200)*cl((d-70)/260)*.95,bias:-40})});
+ if(t>1.7&&t<10.1){const c0=u(t),gone=ease(t,8.7,9.9);for(let i=-6;i<34;i++){const v=i-c0;if(Math.abs(v)>11||(i===PICK&&t>6.2))continue;const a=v*.66,back=Math.cos(a),A=cl(1-(Math.abs(v)-7)/4)*(1-gone);
+   P.push({tex:T.c[((i%16)+16)%16],w:360,h:640,pos:[R*Math.sin(a),-v*178-gone*900,HC+R*Math.cos(a)],rot:[0,a,0],scale:.86,alpha:A,light:mix(.22,1,cl(back*1.4+.25))*mix(1,.42,ease(t,6.2,6.9)),blur:mix(0,2.6,ease(t,6.2,7))+(back<0?1.2:0)})}}
+ if(t>6.2&&t<13.4){const q=oe(seg(t,6.2,7.0)),n=turned(t),half=Math.round(n),ang=(n-half)*Math.PI,c0=u(6.2),a=(PICK-c0)*.66*(1-q),off=t>9.4?wallY(0,t):0,sway=(1-ease(t,9,9.8));
+   P.push({tex:T.v[Math.min(3,half)],w:360,h:640,pos:[mix(R*Math.sin(a),0,q)+Math.sin(t*1.6)*9*sway,mix(-(PICK-c0)*178,0,q)+Math.sin(t*2.1)*10*sway-67*q*sway+off,mix(HC+R*Math.cos(a),Z1,q)],rot:[Math.sin(t*1.3)*.05*sway,ang+a+Math.sin(t*1.1)*.13*sway*q,0],scale:mix(.86,1,q)+.05*Math.sin(Math.PI*cl((t-6.35)/.28))*-1,alpha:wallA(t),light:wallL(t),bias:t<9.3?300:0,sheen:.35*sway,sheenPos:((t*.55)%1.6)-.3})}
+ if(wall)for(let x=-3;x<=3;x++)for(let y=-7;y<=7;y++){const yy=wallY(x,t)+y*676;if(!x&&!y)continue;if(Math.abs(yy)>2300)continue;const far=Math.hypot(x*1.3,y),q=oe(seg(t,9.25+far*.085,10.0+far*.085));if(q<=0)continue;
+   P.push({tex:T.c[(((x*5+y*3+ (x&1))%16)+16)%16],w:360,h:640,pos:[x*396,yy*mix(1.25,1,q),Z1-(1-q)*1500],rot:[(1-q)*.7,(1-q)*(x>0?-.9:.9),0],scale:1,alpha:q*wallA(t),light:wallL(t)})}
+ return[P,o]}
+const wallY=(x,t)=>{const v=t<9.6?0:(t-9.6)**2/(t-9.6+.7)*150;return (x&1?1:-1)*v},wallA=t=>1-ease(t,12.85,13.15),wallL=t=>mix(1,.45,ease(t,10.95,11.3));
+// the leader: one glowing point, on screen from the first frame to the last
+const DOT=[[0,150,860],[.5,250,770],[1.0,470,700],[1.5,560,560],[1.95,300,520],[2.4,330,650],[2.9,470,760],[3.4,250,860],[3.9,140,640],[4.4,520,520],[5.0,600,790],[5.6,300,930],[6.05,250,800],[6.35,360,740],[6.6,372,650],[7.2,610,470],[7.75,640,820],[8.2,110,860],[8.7,90,470],[9.2,430,300],[9.8,640,560],[10.4,330,900],[10.85,200,700],[11.15,300,640]];
+const hole={x:0,y:0};const dot=t=>{const p=G.key(DOT,Math.min(t,11.15)),q=ease(t,11.0,11.4),e=ease(t,13.0,13.7);let x=mix(p[0],hole.x,q),y=mix(p[1],hole.y+Math.sin(t*3)*4*q,q);x=mix(x,360,e);y=mix(y,560,e);return[x,y]};
+const dust=(t,o)=>{const z0=o.eye[2],m=2600;for(let i=0;i<150;i++){let z=z0-100-(((i*173.3+z0*1)%m+m)%m);const d=z0-z,x=(rnd(i)-.5)*2200,y=(rnd(i+500)-.5)*2600+Math.sin(t*.7+i)*20,p=S3.project([x,y,z],o),s=cl(2600/d*.62,.6,9),a=cl((d-100)/300)*cl((m-d)/900)*(.25+.5*rnd(i+90));if(p[0]<-50||p[0]>W*K+50)continue;c.globalAlpha=a;c.fillStyle=i%7?"#cfe8dc":"#ff9a55";c.beginPath();c.arc(p[0]/K,p[1]/K,s,0,7);c.fill()}c.globalAlpha=1};
+const glow=(x,y,r,col,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
+function leader(t){c.save();c.globalCompositeOperation="lighter";c.lineCap="round";for(let i=12;i>0;i--){const a=dot(t-i*.016),b=dot(t-(i-1)*.016);c.strokeStyle=`rgba(${HOT},${.42*(1-i/13)})`;c.lineWidth=13*(1-i/14);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}const[x,y]=dot(t),p=1+.12*Math.sin(t*7);glow(x,y,120*p,HOT,.34);glow(x,y,38*p,HOT,.8);c.fillStyle="#fff0dc";c.beginPath();c.arc(x,y,8.5,0,7);c.fill();
+ for(const a of taps){const u=(t-a)/.6;if(u>0&&u<1){c.strokeStyle=`rgba(${HOT},${(1-u)**1.5})`;c.lineWidth=mix(12,1,u);petals(c,360,740,mix(20,330,oe(u)));c.stroke()}}c.restore()}
+// a line of words at the foot: soft to sharp one after the other, leaves faster than it came
+function say(s,t,a,b,y,size=50){if(t<a||t>b+.25)return;const ws=s.split(" ");c.save();c.font=`620 ${size}px Inter`;c.letterSpacing=-size*.028+"px";const sp=size*.26,L=ws.map(w=>c.measureText(w).width);let x=360-(L.reduce((p,q)=>p+q,0)+sp*(ws.length-1))/2;ws.forEach((w,i)=>{const q=t-a-i*.115,e=oe(cl(q/.4)),o=cl((t-b-i*.02)/.2)**2;if(q>0){c.save();c.globalAlpha=sm(cl(q/.2))*(1-o);const z=(1-cl(q/.24))*7+o*8;if(z>.2)c.filter=`blur(${z*K}px)`;c.shadowColor="rgba(2,10,8,.9)";c.shadowBlur=22*K;c.fillStyle=INK;c.fillText(w,x+(1-e)*34,y-o*26);c.restore()}x+=L[i]+sp});c.restore()}
+// YOURS: comes so near that the wall is seen through its o, stands, and lets us out the same way
+function yours(t){const a=11.0,b=12.62;if(t<a||t>13.3)return;const f=(t-a)*30,g=cl((t-b)/.6),size=196;c.save();c.font=`820 ${size}px Inter`;c.letterSpacing=-size*.045+"px";const s=SAY.word,w=c.measureText(s).width,l=c.measureText(s.slice(0,Math.max(0,s.indexOf("o")))).width,o=c.measureText("o"),hx=-w/2+l+(o.width+size*.045)/2-size*.022,hy=-(o.actualBoundingBoxAscent-o.actualBoundingBoxDescent)/2;
+ const z=(1+13*Math.exp(-f*.42)+.05*(t-a))*Math.exp(4.1*g*g),e=1-Math.exp(-f*.42),ox=mix(mix(360,360+hx,e),360,sm(g)),oy=mix(mix(640,640+size*.26+hy,e),640,sm(g));hole.x=ox;hole.y=oy;c.translate(ox,oy);c.scale(z,z);c.shadowColor="rgba(0,0,0,.45)";c.shadowBlur=g>0?0:30*K;c.fillStyle=INK;c.globalAlpha=(1-ease(t,13.1,13.24))*ease(t,11.0,11.12);c.fillText(s,-w/2-hx,-hy);c.restore()}
+function scene(t){c=G.c;const[P,o]=world(t);c.fillStyle="#051311";c.fillRect(0,0,W,H);
+ glow(360+220*Math.sin(t*.5),420+160*Math.cos(t*.43),720,"20,110,92",.5);glow(240+200*Math.cos(t*.37),1120+80*Math.sin(t*.6),560,"190,74,26",.3);
+ const endG=t>12.8?ease(t,12.85,13.3):0;dust(t,o);
+ if(endG)for(let i=0;i<16;i++){const p=((t-13)*.17+i/16)%1,a=i*2.399+t*.22,rr=60+p**1.5*900;P.push({tex:T.c[i],w:360,h:640,pos:[Math.cos(a)*rr,80+Math.sin(a)*rr,cam(t).eye[2]-1500],rot:[Math.sin(a)*.5,-Math.cos(a)*.7,a*.1],scale:.05+.62*p,alpha:endG*cl(p/.12)*cl((1-p)/.15),light:mix(1,.6,p),blur:.4})}
+ if(endG){[[.95,.16,0],[.6,-.24,1],[.36,.34,2]].forEach(([k,v,j])=>P.push({tex:T.g[j],w:1200,h:1200,pos:[0,80,cam(t).eye[2]-1450+j*60],rot:[0,0,t*v],scale:k*mix(2.2,1,oe(seg(t,12.85,14.2)))*(1+.02*Math.sin(t*1.4+j)),alpha:endG*.9}))}
+ const cv=S3.render(P,o);c.drawImage(cv,0,0,W,H);
+ const sh=c.createLinearGradient(0,0,0,330);sh.addColorStop(0,"rgba(3,12,10,.92)");sh.addColorStop(.55,"rgba(3,12,10,.72)");sh.addColorStop(1,"rgba(3,12,10,0)");const A=ease(t,3.2,3.7)*(1-ease(t,10.8,11.1));if(A){c.globalAlpha=A;c.fillStyle=sh;c.fillRect(0,0,W,330);c.globalAlpha=1}
+ yours(t);if(t>13.6){c.globalAlpha=ease(t,13.6,14)*.8;const q=c.createRadialGradient(360,965,20,360,965,330);q.addColorStop(0,"rgba(3,12,10,.95)");q.addColorStop(1,"rgba(3,12,10,0)");c.save();c.translate(0,540);c.scale(1,.44);c.fillStyle=q;c.fillRect(0,600,W,730);c.restore();c.globalAlpha=1}say(SAY.spiral,t,3.35,5.75,212);say(SAY.pick,t,6.0,7.15,212);say(SAY.turn,t,7.35,8.95,212);say(SAY.wall,t,9.6,10.95,212);
+ say(SAY.end,t,13.75,99,985,56);leader(t)}
+window.ready=(async()=>{await Promise.all(["650 40px Inter","620 40px Inter","820 40px Inter"].map(f=>document.fonts.load(f)));const load=n=>new Promise((r,x)=>{const m=new Image;m.onload=()=>r(m);m.onerror=x;m.src=n});
+ S3=GL3D.create(W*K,H*K);const card=(m,hue=0)=>mk(736,1296,x=>{x.beginPath();x.roundRect(8,8,720,1280,54);x.clip();x.filter=hue?`hue-rotate(${hue}deg)`:"none";x.drawImage(m,8,8,720,1280)});
+ T.c=(await Promise.all(NAMES.map(load))).map(m=>card(m));T.v=(await Promise.all(VAR.map(load))).map((m,i)=>card(m,HUE[i]));T.w=FL.map(q=>word(q[0]));T.g=[gate("#0f7a66","#e2a33b","#ff6a3d"),gate("#1d9b86","#0f6b5c","#ffb35c"),gate("#ff7a3d","#c9803a","#17806c")];
+ G=GLOW({w:W,h:H,k:K,steps:+(Q.get("steps")||12),shutter:.5,bloom:.12,grain:.03,ground:"#051311",scenes:[[0,scene]]});const o=out.getContext("2d");window.renderAt=t=>G.frame(o,t);window.TOTAL=16.4;return true})();
+window.renderAt=null;
+</script>
