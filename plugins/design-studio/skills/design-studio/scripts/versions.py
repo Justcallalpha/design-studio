@@ -4,20 +4,22 @@
   python versions.py list FOLDER
   python versions.py back FOLDER 3                       brings number 3 back; the present state is kept first
 
-Copies lie in FOLDER/_versions. Program folders and files over 60 MB (raw films) are not copied, only named.
+Copies lie in FOLDER/_versions. Program folders, rendered picture sequences (0001.jpg, 0002.jpg ...) and files over 60 MB (raw films) are not copied and never touched.
 """
 import sys; sys.dont_write_bytecode = True
 import plain
 import argparse, datetime, filecmp, json, os, re, shutil, sys
-SKIP = {"_versions", "node_modules", ".git", "__pycache__", ".next", "dist", ".cache", ".venv"}; BIG = 60e6
+SKIP = {"_versions", "node_modules", ".git", "__pycache__", ".next", "dist", ".cache", ".venv"}; BIG = 60e6; FRAME = re.compile(r"\d{3,}\.(jpe?g|png|webp|exr|tiff?)$", re.I)
 def files(top):
     for d, ds, fs in os.walk(top):
-        ds[:] = [q for q in ds if q not in SKIP]
+        ds[:] = [q for q in ds if q not in SKIP]; many = [f for f in fs if FRAME.search(f)]; fs = sorted(set(fs) - set(many)) if len(many) > 120 else fs   # the frames of a render: made again from the files that are kept
         for f in fs: p = os.path.join(d, f); yield os.path.relpath(p, top), p
 def book(top):
     p = os.path.join(top, "_versions", "versions.json"); return json.load(open(p, encoding="utf-8")) if os.path.isfile(p) else []
 def save(top, note, quiet=False):
     B = book(top); now = {r: p for r, p in files(top)}; small = {r: p for r, p in now.items() if os.path.getsize(p) <= BIG}
+    left = [d for d, ds, fs in os.walk(top) if not set(os.path.relpath(d, top).split(os.sep)) & SKIP and sum(bool(FRAME.search(f)) for f in fs) > 120]
+    if left and not quiet: print("Not copied, more than 120 numbered pictures: " + ", ".join(os.path.relpath(d, top) for d in left) + ". If they are originals and not a render, keep a copy yourself.")
     if not now: sys.exit(f"Nothing to keep: {top} is empty.")
     if B:
         old = os.path.join(top, "_versions", B[-1]["dir"]); was = {r for r, _ in files(old)}

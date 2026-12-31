@@ -11,7 +11,7 @@ JOB: site poster logo social slides plan talk clips shop voice words product cop
 In tools.txt turn every [ ] into
   [x] tool | when it fits | what it does in this work and where ("scene 3: the roll of words")
   [-] tool | when it fits | why it does not fit this job ("no list in the script")"""
-import os, re, sys
+import glob, json, os, re, sys
 import brief
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HOME = os.path.expanduser("~"); HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
@@ -21,6 +21,7 @@ scripts/sound.py | there are sound effects | cues.*\\.(txt|json)|_effects\\.wav|
 skill:real-sfx | there are sound effects: places real recordings on the frame, tunes them to the music and scores the mix; Earshot and the other sound folders are its library | resolved_cues\\.json
 skill:media-use | a sound, a colour grade or a cutout that our own tools do not have |
 scripts/speak.py | they asked for a computer voice; never on our own idea, never a copy of a real voice | \\.credits\\.txt
+scripts/ears.py | a voice was cut, joined, shortened or made, or sounds were laid by hand: before the film is shown |
 scripts/vocals.py | the voice of a finished film stays, its music and effects go | rest\\.wav
 scripts/flow.py | always, on the finished film |
 scripts/shake.py | always, on the finished film: nothing may tremble; its --path before the render when a figure or camera moves |
@@ -226,6 +227,23 @@ def traces(folder):
             names.append(f)
             if f not in tools and f.endswith((".html", ".js", ".mjs", ".jsx", ".tsx", ".css", ".json", ".py", ".sh")) and os.path.getsize(p) < 4_000_000: page.append(re.sub(r"<!--.*?-->|/\*.*?\*/|(?<!:)//[^\n]*", "", open(p, encoding="utf-8", errors="ignore").read(), flags=re.S) if f.endswith((".html", ".js", ".jsx", ".tsx")) else open(p, encoding="utf-8", errors="ignore").read())
     return "\n".join(names), "\n".join(page)
+def opened(path, tools):
+    """Which of these tools were really opened, read from Claude Code's own record of the work on this computer. None: no record, so nothing can be said."""
+    s = os.stat(path); since = min(getattr(s, "st_birthtime", s.st_mtime), s.st_ctime if os.name == "nt" else s.st_mtime) - (3600 if os.name == "nt" or hasattr(s, "st_birthtime") else 3 * 86400)
+    logs = [f for f in glob.glob(os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(HOME, ".claude"), "projects", "**", "*.jsonl"), recursive=True) if os.path.getmtime(f) >= since]
+    left, any_call = {t: t[6:] if t.startswith("skill:") else os.path.basename(t) for t in tools}, False
+    for f in logs:
+        for line in open(f, encoding="utf-8", errors="ignore"):
+            if '"tool_use"' not in line: continue
+            try: calls = [json.dumps(b.get("input"), ensure_ascii=False) for b in json.loads(line)["message"]["content"] if b.get("type") == "tool_use"]
+            except (ValueError, KeyError, TypeError, AttributeError): continue
+            for c in calls:
+                any_call = True
+                if "tools.txt" in c or "used.py" in c:   # writing down the answers names every tool; only a real reading or running in the same call counts
+                    c = "\n".join(re.findall(r"(?:\b(?:cat|head|tail|sed|awk|grep|less|type|python3?|node|Get-Content)\b)[^\\\n;|&]*", c))
+                for t in [t for t, n in left.items() if n in c]: del left[t]
+            if not left: return set(tools)
+    return set(tools) - set(left) if any_call else None
 def check(folder):
     path = os.path.join(folder, "tools.txt")
     if not os.path.isfile(path): sys.exit("No tools.txt: nobody looked which tools fit. First: python used.py start JOB " + folder)
@@ -247,13 +265,15 @@ def check(folder):
             if t in proof:
                 work = work or traces(folder); p = proof[t]; hay = work[1] if p.startswith("page:") else "\n".join(work)
                 if not re.search(p.removeprefix("page:"), hay): bad.append(f"{t}: marked as used, but there is no trace of it in the work")
+    seen = opened(path, used) if used else None
+    if seen is not None: bad += [f"{t}: marked as used, but it was never opened in this work. Open it now and act on it, or write [-] and say honestly that it was not opened" for t in used if t not in seen]
     bad += [f"the same words for {len(v)} tools ({', '.join(v[:3])} ...): look at each one" for v in said.values() if len(v) > 2]
     b = brief.faults(folder); bad += ["brief.txt is missing: what this person wants was never asked"] if b is None else ["brief.txt: " + x for x in b]
     bad += [f"{t}: its line is gone" for j in jobs for t, _, _ in rows(j) if f"] {t} |" not in text]
     if not jobs: bad.append("no kind of job named: start again")
     print("Used: " + (", ".join(used) or "nothing"))
     if bad: sys.exit("NOT FINISHED:\n  " + "\n  ".join(bad))
-    print("Every tool that could fit has an answer. Traces were found for " + (", ".join(t for t in used if t in proof) or "none") + "; for the rest it is your word.")
+    print("Every tool that could fit has an answer. Traces were found for " + (", ".join(t for t in used if t in proof) or "none") + ("; for the rest it is your word." if seen is None else "; all marked ones were opened."))
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) == 3 and a[0] == "start" and a[1] in JOBS: os.makedirs(a[2], exist_ok=True); add(a[1], os.path.join(a[2], "tools.txt"))

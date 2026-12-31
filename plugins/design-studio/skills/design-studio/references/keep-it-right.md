@@ -106,6 +106,19 @@ The tools take care of much of this. Keep to it whenever you build or change som
 - Every object has its own real sound, another one when it returns. Typing takes keyboard sounds.
 - People drop their voice at the end of a line: mark strong lines in the plan.
 
+- **You cannot hear, so never explain a sound away.** Something is heard where no word stands: look it up in the original, or tell the user. Once two such spots were called breaths; it was the last word, played twice, and the user found it in the finished film.
+- Cutting a voice: a pause is made longer with silence, never with a piece of the recording. After every cut `python scripts/ears.py voice voice.wav words.json`, with words made from the cut file. It must find nothing played twice.
+- "No sound twice" is about the sound, not the name: two names can be one recording. `python scripts/ears.py sounds used.json` before the mix.
+- Speech recognition can write a word a fifth of a second too early after a pause. `ears.py` names those words; picture and effect follow the sound.
+
+**Checks and the last step**
+- **A check that says something strange is tested first**, on a case where the answer is known. A filter that measured the wrong pitches once called clear words covered.
+- Every finishing step (glow, curves, grain) can move the brand colour. Measure one brand surface before and after it. Light and glow are blended in RGB (`format=gbrp` in FFmpeg), never in YUV.
+- A hit shakes once and swings out, two to three swings a second at most. Faster than that, 30 pictures a second turn it into trembling.
+- Word times, checks and looks are made again after **every** later change of the voice, not carried over.
+- `used.py`: `[x]` only for what was opened in this work. It checks.
+- Every number you report or write into a rule was measured in this work and can be found again. Not found: leave it out.
+
 **Order on the disk**
 - Look whether a file name is taken before you write.
 - Rendering by hand: set `HYPERFRAMES_EXTRACT_CACHE_DIR` to a folder of your own (a 49 s film unpacks 6 GB) and delete it afterwards. Close every job by deleting the test files you made, never the user's; ask when unsure.

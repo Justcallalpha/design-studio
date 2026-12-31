@@ -49,6 +49,12 @@ No footage, no person: the real interface, logo or product moves through space. 
 
 **What this engine is for:** panels, cards, logos, interface, rings of cards, one camera. **Not for:** a talking person (`edit.py`), words only (`kinetic.js`), rooms and figures (Cinema Mode).
 
+## A film about a company
+
+- **It shows what they do, for whom, and what somebody gets**, with their own facts, places and people. A logo that moves is a sting, not an introduction. Take the logo away in your head: is it still clearly about them?
+- **The first moving test already stands beside what they admire.** One still of it and one of their reference, same size, before anybody sees it. Clearly weaker: do not show it, change the way it is made. A test that is far below costs their trust, not only time.
+- A promise in the script is only as strong as on their own site: "can lead to", not "you get".
+
 ## Which design
 
 `designs.md`, "A product or brand": eight designs ready to show with the user's own words and pictures. Choose there before the storyboard.
@@ -57,6 +63,7 @@ No footage, no person: the real interface, logo or product moves through space. 
 
 - **Voice first, picture second.** Write the start and end of every line into a file; every movement in the page reads its time from there. A faster voice then moves the whole film, and nothing is timed twice.
 - A free computer voice (`scripts/speak.py`, only when they ask for one, see `video.md`) is often too slow as it comes: about 3.4 spoken words a second, measured on the finished voice, suits a short film (a person: `story.md`). That is an average, not a setting: **every line gets its own speed and its own pause before it**. Lists and action run fast, the sad or surprising line slower, a rest before the turn. One speed for the whole script is what sounds like a machine. **Feeling comes from choosing:** speak each line by itself, 4 to 8 takes (`speak.py` does this and sorts them), throw out the ones speech recognition gets wrong, and take the one whose pitch moves most and whose length fits. Let speech recognition write it down afterwards; a word it mishears, a listener mishears too ("A.I." was heard as "a I", "AI" was right).
+- The user brings the voice: `words.py`, then `ears.py voice`, before anything is timed to it. Again after every cut.
 - A place without words, about 2.5 seconds, belongs to the strongest picture.
 - Effects 6-11 dB under the voice, the strong ones 1-5 dB: fainter is not heard (`video.md`, "Loud enough").
 

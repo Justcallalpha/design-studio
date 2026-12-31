@@ -53,7 +53,7 @@ This table is the only place that decides. Find the row, then do the start below
 
 1. **`python "<folder of this skill>/scripts/used.py" start JOB FOLDER`**, before any question, sketch or plan. It prints every tool and skill that could fit this job, when each fits, and the questions to ask (section 3). Two kinds of job: `used.py add FOLDER JOB`.
 2. Open the guide and what says "always". Answer the other lines while planning, and open each chosen one **before you build with it**. Working from memory is how generic work happens.
-3. **`used.py check FOLDER` must pass before you hand over.** It fails on open lines, empty phrases and tools without a trace. It cannot see whether you read a guide: that part is your word, so do not bluff. Say in one line what was used.
+3. **`used.py check FOLDER` must pass before you hand over.** It fails on open lines, empty phrases, tools without a trace, and guides or tools ticked but never opened in this work. Say in one line what was used.
 
 **This is the first rule for every kind of work: website, app, poster, logo, slides, video, sound.** The skills were installed to be used. The list comes before the first file, never at the end: a list filled in afterwards only explains what was forgotten. Before you write anything of your own (a sound, an effect, a picture, a movement), look for the tool on the list that already makes it.
 
